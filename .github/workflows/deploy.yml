@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6
         with:
-          build-cmd: npm run build -- --site https://aquilox-hq.github.io --base /${{ github.event.repository.name }}
+          build-cmd: npm run build -- --site https://wayfare.aquilox.com
 
   deploy:
     needs: build
