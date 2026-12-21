@@ -30,8 +30,8 @@ import overlay from '@/assets/scenes/footer-overlay.svg?raw';
       </div>
     </div>
     <div class="bottom">
-      <span>Built by {site.author}</span>
-      <span>Wayfare © 2026. Free software under GPL-3.0-or-later</span>
+      <span>A Product by <a href={site.company.href}><b>{site.company.name}</b></a></span>
+      <span>Wayfare © 2026. All rights reserved.</span>
     </div>
   </div>
 </footer>
@@ -57,17 +57,17 @@ import overlay from '@/assets/scenes/footer-overlay.svg?raw';
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    min-height: 1080px;
+    min-height: 970px;
     overflow: hidden;
     background: var(--bg-footer);
-    color: var(--ink-deep);
+    color: var(--footer-ink);
   }
   /* Reserve room under the links for the scene. */
   .content {
     position: relative;
     width: 100%;
     padding: 56px max(88px, calc(50% - 621px)) 0;
-    margin-bottom: calc(var(--art) * 0.477 + 34px);
+    margin-bottom: calc(var(--art) * 0.4 + 50px);
   }
   .content,
   .scene,
@@ -118,8 +118,8 @@ import overlay from '@/assets/scenes/footer-overlay.svg?raw';
   }
   .brand p {
     margin-top: 16px;
-    color: var(--lead);
-    font-size: 24px;
+    color: var(--footer-text);
+    font-size: 19px;
     line-height: 1.35;
   }
   .pills {
@@ -135,7 +135,7 @@ import overlay from '@/assets/scenes/footer-overlay.svg?raw';
     padding: 0 22px;
     border: 1.5px solid var(--ink-deep);
     border-radius: 999px;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 500;
   }
   .pills a:hover {
@@ -150,30 +150,54 @@ import overlay from '@/assets/scenes/footer-overlay.svg?raw';
   .columns nav {
     display: flex;
     flex-direction: column;
-    font-size: 19px;
+    font-size: 14px;
   }
   .columns b {
     margin-bottom: 8px;
-    font-size: 20px;
-    font-weight: 600;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 500;
   }
   .columns a {
+    color: var(--footer-text);
     display: flex;
     align-items: center;
     min-height: 44px;
   }
   .columns a:hover {
+    color: var(--footer-ink);
     text-decoration: underline;
+  }
+  /* Mouse users get a tighter list; touch keeps the 44px targets. */
+  @media (pointer: fine) {
+    .columns b {
+      margin-bottom: 14px;
+    }
+    .columns a {
+      min-height: 28px;
+    }
   }
   .bottom {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 16px;
-    margin-top: 64px;
-    padding-top: 26px;
-    border-top: 1px solid rgba(12, 22, 54, 0.28);
-    font-size: 17px;
+    margin-top: 8px;
+    padding-top: 0;
+    border-top: 1px solid rgba(15, 16, 19, 0.12);
+    color: var(--footer-meta);
+    font-size: 14px;
+  }
+  .bottom a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+  }
+  .bottom span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
   }
   @media (max-width: 1000px) {
     footer {

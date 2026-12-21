@@ -42,6 +42,11 @@
   --method-post: #0560d6;
   --brand-dot: #cc7744;
 
+  /* footer: neutral tones */
+  --footer-ink: #0f1013;
+  --footer-text: #585c65;
+  --footer-meta: #33363d;
+
   /* navy panels */
   --navy: #0b1440;
   --navy-top: #14246a;
