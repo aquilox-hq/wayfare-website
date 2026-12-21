@@ -1,0 +1,305 @@
+---
+import Eyebrow from '../ui/Eyebrow.astro';
+import Icon from '../ui/Icon.astro';
+import { site } from '@/config/site';
+import { goPoints } from '@/data/features';
+
+const files = [
+  { method: 'POST', name: 'Create Post', file: 'create-post.yaml' },
+  { method: 'GET', name: 'Filter', file: 'filter.yaml' },
+  { method: 'GET', name: 'Get Post', file: 'get-post.yaml' },
+  { method: 'GET', name: 'Get Posts', file: 'get-posts.yaml' },
+];
+---
+
+<section class="section why">
+  <div class="wrap">
+    <div class="center">
+      <Eyebrow><i class="dot"></i>Why Wayfare</Eyebrow>
+      <h2 class="h2">Your requests are files.<br />Your machine is the server.</h2>
+    </div>
+
+    <div class="showcase">
+      <div class="visual">
+        <div class="files">
+          <div class="head"><b>Blogpost</b><span>4 requests</span></div>
+          <div class="list">
+            <div class="folder">▾ Posts</div>
+            {
+              files.map(({ method, name, file }) => (
+                <div class="file">
+                  <b class={method.toLowerCase()}>{method}</b>
+                  <span>{name}</span>
+                  <code>{file}</code>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+        <span class="tag"><i class="dot"></i>plain files on your disk</span>
+      </div>
+      <div class="text">
+        <span class="icon"><Icon name="folder" size={22} /></span>
+        <h3>Why should Wayfare<br />hold your work?</h3>
+        <p>
+          Each saved request is one readable YAML file in a collection folder, with environments, scripts, tests and
+          history kept beside it. They are easy to diff and to keep in git.
+        </p>
+        <p>
+          It is a native desktop app for macOS, Windows and Linux, written in Go with Wails v3, with no account, no
+          cloud and no sign-up, and free software under the GPL.
+        </p>
+        <a class="outline" href={site.repo}>View on GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="core">
+      <div class="intro">
+        <span class="label">Built in Go</span>
+        <h3>A fast core,<br />written in Go.</h3>
+        <p>
+          The part of Wayfare that sends your requests and runs your collections is Go, wrapped in a native window.
+          It stays small and starts quickly.
+        </p>
+        <code>core logic: plain Go, no Node builds</code>
+      </div>
+      <div class="points">
+        {
+          goPoints.map(({ icon, title, text }) => (
+            <div class="point">
+              <span class="badge"><Icon name={icon} size={17} /></span>
+              <div>
+                <b>{title}</b>
+                <p>{text}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .why {
+    padding-top: 56px;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  code {
+    font-family: var(--font-mono);
+  }
+  .showcase {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px;
+    margin-top: 56px;
+    padding: clamp(20px, 4vw, 56px);
+    border-radius: 36px;
+    background: linear-gradient(135deg, #e2e5fb 0%, #f3e7ee 55%, #fde6d6 100%);
+  }
+  .visual {
+    position: relative;
+    flex: 1 1 440px;
+    min-width: 0;
+    max-width: 520px;
+    margin-inline: auto;
+    padding-bottom: 22px;
+  }
+  .files {
+    padding: 18px;
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow:
+      0 20px 50px rgba(40, 50, 110, 0.14),
+      0 0 0 1px rgba(14, 26, 63, 0.06);
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 4px 14px;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 15px;
+  }
+  .head span {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--surface-count);
+    color: var(--body-soft);
+    font-size: 12px;
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 4px 4px;
+    font-size: 13px;
+  }
+  .folder {
+    padding: 4px 6px;
+    color: var(--body-soft);
+  }
+  .file {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+  }
+  .folder + .file {
+    background: var(--surface-row);
+  }
+  .file b {
+    width: 38px;
+    font: 700 11px var(--font-mono);
+  }
+  .post {
+    color: var(--accent);
+  }
+  .get {
+    color: var(--method-get);
+  }
+  .file span {
+    flex: 1;
+    font-weight: 500;
+  }
+  .file code {
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .tag {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--on-dark);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .tag .dot {
+    background: var(--accent-dot);
+  }
+  .text {
+    flex: 1 1 420px;
+    min-width: 0;
+  }
+  .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: 0 6px 18px rgba(40, 50, 110, 0.12);
+  }
+  .text h3 {
+    margin-top: 22px;
+    font-size: clamp(34px, 3.6vw, 48px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+  }
+  .text p {
+    max-width: 460px;
+    margin-top: 12px;
+    color: var(--body);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .outline {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 24px;
+    padding: 0 20px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .core {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-top: 24px;
+    padding: clamp(24px, 4vw, 48px);
+    border: 1px solid var(--line);
+    border-radius: 32px;
+    background: var(--surface-warm);
+  }
+  .intro {
+    flex: 1 1 280px;
+    min-width: 0;
+  }
+  .label {
+    padding: 4px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .intro h3 {
+    margin-top: 20px;
+    font-size: clamp(34px, 3.6vw, 46px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+  }
+  .intro p {
+    max-width: 380px;
+    margin-top: 16px;
+    color: var(--body);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .intro code {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: var(--navy-code);
+    font-size: 12px;
+  }
+  .points {
+    display: flex;
+    flex: 2 1 280px;
+    flex-wrap: wrap;
+    gap: 28px 32px;
+    min-width: 0;
+  }
+  .point {
+    display: flex;
+    flex: 1 1 220px;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .badge {
+    display: flex;
+    flex: 0 0 34px;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: var(--on-dark);
+  }
+  .point p {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+</style>

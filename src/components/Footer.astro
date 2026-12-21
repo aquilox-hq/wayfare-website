@@ -1,0 +1,186 @@
+---
+import Logo from './Logo.astro';
+import { footerColumns, site } from '@/config/site';
+import scene from '@/assets/scenes/footer-scene-wide.png';
+import overlay from '@/assets/scenes/footer-overlay.svg?raw';
+---
+
+<footer>
+  <img class="scene" src={scene.src} width={scene.width} height={scene.height} alt="" loading="lazy" />
+  <div class="overlay" aria-hidden="true" set:html={overlay} />
+  <div class="content">
+    <div class="top">
+      <div class="brand">
+        <a class="home" href="#top" aria-label="Wayfare home"><Logo height={17} /></a>
+        <p>{site.tagline}</p>
+        <div class="pills">
+          <a href={site.repo}>GitHub</a>
+          <a href={site.releases}>Releases</a>
+        </div>
+      </div>
+      <div class="columns">
+        {
+          footerColumns.map(({ title, links }) => (
+            <nav aria-label={title}>
+              <b>{title}</b>
+              {links.map(({ label, href }) => <a href={href}>{label}</a>)}
+            </nav>
+          ))
+        }
+      </div>
+    </div>
+    <div class="bottom">
+      <span>Built by {site.author}</span>
+      <span>Wayfare © 2026. Free software under GPL-3.0-or-later</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const svg = document.querySelector<SVGSVGElement>('footer .overlay svg');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function applyMotion() {
+    if (reduced.matches) svg?.pauseAnimations();
+    else svg?.unpauseAnimations();
+  }
+
+  reduced.addEventListener('change', applyMotion);
+  applyMotion();
+</script>
+
+<style>
+  footer {
+    /* Width of the 350-cell artwork: it grows with the page, then stops at its design size. */
+    container-type: inline-size;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 1080px;
+    overflow: hidden;
+    background: var(--bg-footer);
+    color: var(--ink-deep);
+  }
+  /* Reserve room under the links for the scene. */
+  .content {
+    position: relative;
+    width: 100%;
+    padding: 56px max(88px, calc(50% - 621px)) 0;
+    margin-bottom: calc(var(--art) * 0.477 + 34px);
+  }
+  .content,
+  .scene,
+  .overlay {
+    --art: min(100cqw, 1400px);
+  }
+  .scene,
+  .overlay {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    translate: -50%;
+  }
+  /* 1280 cells wide: the original scene in the middle, extra scenery either side. */
+  .scene {
+    width: calc(var(--art) * 1280 / 350);
+    max-width: none;
+    height: auto;
+    image-rendering: pixelated;
+    mask-image: linear-gradient(180deg, transparent 0, #000 14%);
+  }
+  .overlay {
+    width: var(--art);
+    aspect-ratio: 1400 / 960;
+    pointer-events: none;
+  }
+  .overlay :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .overlay :global(text) {
+    font-family: var(--font-mono);
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 48px;
+  }
+  .brand {
+    max-width: 440px;
+  }
+  .home {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .brand p {
+    margin-top: 16px;
+    color: var(--lead);
+    font-size: 24px;
+    line-height: 1.35;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .pills a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border: 1.5px solid var(--ink-deep);
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .pills a:hover {
+    background: var(--ink-deep);
+    color: var(--cream);
+  }
+  .columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 72px;
+  }
+  .columns nav {
+    display: flex;
+    flex-direction: column;
+    font-size: 19px;
+  }
+  .columns b {
+    margin-bottom: 8px;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .columns a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .columns a:hover {
+    text-decoration: underline;
+  }
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 64px;
+    padding-top: 26px;
+    border-top: 1px solid rgba(12, 22, 54, 0.28);
+    font-size: 17px;
+  }
+  @media (max-width: 1000px) {
+    footer {
+      min-height: 0;
+    }
+    .content {
+      padding-inline: 32px;
+    }
+  }
+</style>

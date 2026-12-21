@@ -1,0 +1,210 @@
+---
+import Icon from '../ui/Icon.astro';
+
+const points = ['A live log while it runs, then a results page', 'Test history keeps your last 50 runs', 'Export any run as JSON or JUnit XML'];
+const results = [
+  { method: 'POST', name: 'Create Post', status: '201 Created', time: '465 ms', passed: true },
+  { method: 'GET', name: 'Get Post', status: '200 OK', time: '211 ms', passed: true },
+  { method: 'GET', name: 'Get Posts', status: '200 OK', time: '230 ms', passed: true },
+  { method: 'GET', name: 'Filter', status: '404 Not Found', time: '170 ms', passed: false },
+];
+---
+
+<section class="section runner" id="test-runner">
+  <div class="wrap panel">
+    <div class="text">
+      <span class="icon"><Icon name="play" size={20} /></span>
+      <h2>Run a whole folder,<br />in order</h2>
+      <p>
+        A Normal test runs a folder or a collection one request after the next, so a value from one request can feed
+        the request after it. Set a delay and iterations, pause or stop at any time.
+      </p>
+      <ul>
+        {points.map((point) => <li>{point}</li>)}
+      </ul>
+    </div>
+    <div class="report" role="img" aria-label="Results of a finished test run: 3 passed, 1 failed">
+      <div class="muted carried">postId = 101 carried on</div>
+      <div class="title"><b>Normal test · Blogpost / Posts</b><span>Finished</span></div>
+      {
+        results.map(({ method, name, status, time, passed }) => (
+          <div class:list={['result', { failed: !passed }]}>
+            <span class="mark">{passed ? '✓' : '✕'}</span>
+            <b class={method.toLowerCase()}>{method}</b>
+            <span class="name">{name}</span>
+            <span class="mark">{status}</span>
+            <span class="muted time">{time}</span>
+          </div>
+        ))
+      }
+      <div class="summary">
+        <span>3 passed · 1 failed</span>
+        <span class="exports"><span>Export JSON</span><span>Export JUnit</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .runner {
+    padding-top: 60px;
+  }
+  .panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px;
+    padding: clamp(20px, 4vw, 56px);
+    border-radius: 36px;
+    background: linear-gradient(150deg, var(--navy-runner) 0%, var(--navy) 70%);
+    color: var(--on-dark);
+  }
+  .text {
+    flex: 1 1 420px;
+    min-width: 0;
+  }
+  .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.12);
+  }
+  h2 {
+    margin-top: 24px;
+    font-size: clamp(40px, 4.6vw, 60px);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+  .text p {
+    max-width: 440px;
+    margin-top: 18px;
+    color: var(--navy-body);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  ul {
+    max-width: 440px;
+    margin: 26px 0 0;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    font-size: 14px;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+  }
+  li + li {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  li::before {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+  .report {
+    flex: 1 1 440px;
+    min-width: 0;
+    padding: 18px;
+    border-radius: 20px;
+    background: var(--navy-deep);
+    box-shadow:
+      0 30px 70px rgba(0, 0, 0, 0.35),
+      0 0 0 1px rgba(255, 255, 255, 0.1);
+    color: var(--navy-text);
+    font: 400 12px/1.5 var(--font-mono);
+  }
+  .muted {
+    color: var(--navy-muted);
+  }
+  .carried {
+    padding-bottom: 12px;
+  }
+  .title,
+  .summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid var(--navy-line);
+    font-family: var(--font-sans);
+  }
+  .title {
+    margin-bottom: 6px;
+    padding: 10px 0;
+    font-size: 13px;
+  }
+  .title span {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--green) 16%, transparent);
+    color: var(--green);
+    font-size: 12px;
+  }
+  .result {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 2px;
+    padding: 10px 8px;
+    border-radius: 8px;
+  }
+  .title + .result {
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .result.failed {
+    background: color-mix(in srgb, var(--red) 12%, transparent);
+  }
+  .mark {
+    color: var(--green);
+  }
+  .failed .mark {
+    color: var(--red);
+  }
+  .result b {
+    width: 40px;
+  }
+  .post {
+    color: var(--orange);
+  }
+  .get {
+    color: var(--green);
+  }
+  .name {
+    flex: 1;
+  }
+  .time {
+    width: 54px;
+    text-align: right;
+  }
+  .summary {
+    margin-top: 14px;
+    padding-top: 14px;
+    color: var(--navy-body);
+  }
+  .exports {
+    display: flex;
+    gap: 8px;
+    color: var(--navy-text);
+  }
+  .exports span {
+    padding: 7px 12px;
+    border: 1px solid var(--navy-border);
+    border-radius: 8px;
+  }
+  @media (max-width: 500px) {
+    .time {
+      display: none;
+    }
+  }
+</style>

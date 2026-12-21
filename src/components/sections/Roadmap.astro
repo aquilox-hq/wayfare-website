@@ -1,0 +1,91 @@
+---
+import Eyebrow from '../ui/Eyebrow.astro';
+import Icon from '../ui/Icon.astro';
+import { roadmap } from '@/data/features';
+---
+
+<section class="section roadmap" id="roadmap">
+  <div class="wrap">
+    <div class="center">
+      <Eyebrow>Roadmap</Eyebrow>
+      <h2 class="h2">Further down the road</h2>
+      <p class="sub">Two things are planned and not built yet. The beta is honest about it, and so is this page.</p>
+    </div>
+    <div class="row cards">
+      {
+        roadmap.map(({ icon, title, text }) => (
+          <article>
+            <div class="top">
+              <span class="icon"><Icon name={icon} /></span>
+              <span class="badge">Planned</span>
+            </div>
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .roadmap {
+    padding-top: 80px;
+  }
+  .sub {
+    max-width: 480px;
+  }
+  .cards {
+    margin-top: 48px;
+  }
+  article {
+    display: flex;
+    flex: 1 1 320px;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: 240px;
+    padding: 30px;
+    border: 1px solid var(--peach-line);
+    border-radius: 28px;
+    background: linear-gradient(160deg, var(--surface) 0%, var(--peach) 100%);
+  }
+  .top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--peach-icon-line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--accent);
+  }
+  .badge {
+    padding: 4px 12px;
+    border: 1px solid var(--peach-badge-line);
+    border-radius: 999px;
+    background: var(--peach-badge);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  h3 {
+    font-size: 36px;
+    line-height: 1.1;
+  }
+  article p {
+    max-width: 380px;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+</style>

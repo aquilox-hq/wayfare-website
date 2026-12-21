@@ -1,0 +1,77 @@
+/* Colours and type from the design. The design is light only. */
+:root {
+  --font-serif: var(--font-instrument);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+
+  /* page */
+  --bg: #f4f6fb;
+  --bg-fade: rgba(244, 246, 251, 0);
+  --bg-footer: #f3f5f9;
+  --surface: #ffffff;
+  --surface-warm: #fbfaf7;
+  --surface-hero: #f8f6f1;
+  --surface-chip: #ece7dc;
+  --surface-row: #f3f1ec;
+  --surface-count: #f1f2f6;
+  --line: #ebe8e1;
+  --line-strong: #e3e0d8;
+  --line-hero: #dcd6ca;
+  --line-soft: #eceae4;
+  --sky: #8fcbff;
+  --sky-top: #4a93ff; /* top row of the hero artwork */
+
+  /* text */
+  --ink: #0e1a3f;
+  --ink-deep: #0c1636;
+  --ink-title: #0a1330;
+  --ink-nav: #08112b;
+  --body: #33405f;
+  --body-soft: #4a5572;
+  --muted: #566077;
+  --chip-ink: #2a3350;
+  --lead: #2f3850;
+  --tab-ink: #4a4f60;
+  --on-dark: #ffffff;
+  --cream: #f6f0e7;
+
+  /* accents */
+  --accent: #a8430b;
+  --accent-dot: #ee6a2a;
+  --method-get: #0b7a45;
+  --method-post: #0560d6;
+  --brand-dot: #cc7744;
+
+  /* navy panels */
+  --navy: #0b1440;
+  --navy-top: #14246a;
+  --navy-runner: #16286f;
+  --navy-panel: #0e1a45;
+  --navy-deep: #0a1235;
+  --navy-line: #1d2a66;
+  --navy-border: #3a4a8c;
+  --navy-text: #c9d1ee;
+  --navy-body: #b9c3e6;
+  --navy-muted: #8f9bc8;
+  --navy-label: #9fb0e0;
+  --navy-code: #dfe6ff;
+  --navy-tag: #c7d0f0;
+  --green: #4ade9b;
+  --orange: #ffa066;
+  --blue: #7aa7ff;
+  --blue-light: #9bbcff;
+  --purple: #c4a1ff;
+  --red: #ff8a8f;
+  --cyan: #5fd6dd;
+
+  /* roadmap and warning */
+  --peach: #fde9db;
+  --peach-line: #f3dccb;
+  --peach-icon-line: #f0d6c2;
+  --peach-badge: #fff1e6;
+  --peach-badge-line: #f6c9a8;
+  --warn-bg: #fff4e0;
+  --warn-line: #f1d9a8;
+  --warn-text: #5a3a06;
+  --warn-icon: #a8630b;
+}

@@ -1,0 +1,313 @@
+---
+import AppWindow from '../ui/AppWindow.astro';
+import Icon from '../ui/Icon.astro';
+import Logo from '../Logo.astro';
+import { nav, site } from '@/config/site';
+import back from '@/assets/scenes/hero-back.png';
+import front from '@/assets/scenes/hero-front.png';
+---
+
+<header id="top">
+  <div class="hero">
+    <img class="scene" src={back.src} width={back.width} height={back.height} alt="" />
+    <img class="scene mirror" src={back.src} width={back.width} height={back.height} alt="" />
+    <div class="window"><AppWindow /></div>
+    <img class="scene front" src={front.src} width={front.width} height={front.height} alt="" />
+    <img class="scene front mirror" src={front.src} width={front.width} height={front.height} alt="" />
+    <div class="fade" aria-hidden="true"></div>
+
+    <nav aria-label="Main">
+      <a class="home" href="#top" aria-label="Wayfare home"><Logo /></a>
+      <div class="links">
+        {nav.map(({ label, href }) => <a href={href}>{label}</a>)}
+      </div>
+      <div class="actions">
+        <a class="github" href={site.repo}>GitHub</a>
+        <a class="button" href={site.releases}>Download <Icon name="external" size={16} /></a>
+      </div>
+    </nav>
+
+    <div class="copy">
+      <h1>Send, test and<br />load-test your APIs<br />in one place.</h1>
+      <p class="lead">
+        A fast, native API client for macOS, Windows and Linux, with scripts, tests and a collection runner.
+        Everything stays on your computer.
+      </p>
+      <div class="card">
+        <div class="url"><b>POST</b><span>https://api.example.com/posts</span></div>
+        <div class="card-row">
+          <div class="tabs" aria-hidden="true"><span class="on">Params</span><span>Headers</span><span>Body</span></div>
+          <a class="button" href={site.releases}>Download the beta <Icon name="arrow" size={16} /></a>
+        </div>
+      </div>
+      <p class="note">Free, open source (GPL-3.0-or-later), and kept on your computer.</p>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 960px;
+    background: var(--sky);
+  }
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 78% 100%;
+    image-rendering: pixelated;
+  }
+  .front {
+    z-index: 3;
+    pointer-events: none;
+  }
+  .mirror {
+    display: none;
+  }
+  /* Wider than the artwork: keep it at its own size on the right and mirror it to fill the left. */
+  @media (min-width: 1441px) {
+    .scene {
+      left: auto;
+      width: 1400px;
+    }
+    .mirror {
+      display: block;
+      right: 1400px;
+      transform: scaleX(-1);
+    }
+  }
+  .window {
+    position: absolute;
+    z-index: 2;
+    top: 372px;
+    right: 55px;
+    width: 720px;
+    transform: perspective(1800px) rotateY(-6deg);
+    transform-origin: 100% 50%;
+  }
+  .fade {
+    position: absolute;
+    z-index: 3;
+    inset: auto 0 0;
+    height: 110px;
+    background: linear-gradient(180deg, var(--bg-fade), var(--bg) 96%);
+  }
+  nav {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 40px max(64px, calc(50% - 645px)) 0;
+    color: var(--ink-nav);
+    font-weight: 500;
+  }
+  .home {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink-deep);
+  }
+  .links {
+    display: flex;
+    gap: 40px;
+  }
+  .links a,
+  .github {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 48px;
+    padding: 0 26px;
+    border-radius: 999px;
+    background: var(--ink-deep);
+    color: var(--cream);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .copy {
+    position: relative;
+    z-index: 4;
+    padding: 52px max(88px, calc(50% - 621px)) 0;
+  }
+  h1 {
+    color: var(--ink-title);
+    font-size: clamp(46px, 6.3vw, 92px);
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+  }
+  .lead {
+    max-width: 540px;
+    margin-top: 26px;
+    color: var(--ink-deep);
+    font-size: 20px;
+  }
+  .card {
+    max-width: 540px;
+    margin-top: 32px;
+    padding: 20px 24px 18px;
+    border-radius: 20px;
+    background: var(--surface-hero);
+    box-shadow: 0 24px 60px rgba(10, 19, 48, 0.28);
+  }
+  .url {
+    display: flex;
+    gap: 14px;
+    padding-bottom: 16px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line-hero);
+    color: var(--ink-deep);
+    font: 400 15px/1.3 var(--font-mono);
+    white-space: nowrap;
+  }
+  .url b {
+    color: var(--method-post);
+  }
+  .url span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    color: var(--tab-ink);
+    font-size: 14px;
+  }
+  .tabs span {
+    padding: 7px 12px;
+    border-radius: 8px;
+  }
+  .tabs .on {
+    background: var(--surface-chip);
+    color: var(--ink-deep);
+  }
+  .note {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(10, 19, 48, 0.82);
+    color: var(--cream);
+    font-size: 14px;
+  }
+
+  /* Shrink the app window so it stays clear of the headline. */
+  @media (max-width: 1400px) {
+    .window {
+      top: 410px;
+      scale: 0.82;
+      transform-origin: 100% 0;
+    }
+  }
+  @media (max-width: 1200px) {
+    .window {
+      top: 470px;
+      scale: 0.64;
+    }
+  }
+  /* Keep the links on one line and the window clear of the text. */
+  @media (max-width: 1100px) {
+    nav,
+    .copy {
+      padding-inline: 40px;
+    }
+    .links {
+      gap: 22px;
+    }
+    .links a {
+      white-space: nowrap;
+    }
+    .lead,
+    .card {
+      max-width: 460px;
+    }
+    .window {
+      scale: 0.55;
+    }
+  }
+  @media (max-width: 1000px) {
+    .window,
+    .links {
+      display: none;
+    }
+    nav,
+    .copy {
+      padding-inline: 24px;
+    }
+    .lead,
+    .card {
+      max-width: 540px;
+    }
+  }
+  @media (max-width: 700px) {
+    .github {
+      display: none;
+    }
+    nav {
+      gap: 12px;
+      padding: 24px 20px 0;
+    }
+    nav .button {
+      padding-inline: 18px;
+    }
+    .copy {
+      padding: 40px 20px 0;
+    }
+    h1 {
+      font-size: clamp(38px, 12vw, 46px);
+    }
+    .lead {
+      font-size: 18px;
+    }
+    .card {
+      padding-inline: 16px;
+    }
+    .url {
+      gap: 10px;
+      font-size: 13px;
+    }
+    /* Keep the artwork below the text so balloons don't cross the headline. */
+    .hero {
+      min-height: 0;
+      padding-bottom: 300px;
+      background: var(--sky-top);
+    }
+    .scene {
+      inset: auto 0 0;
+      height: 340px;
+      mask-image: linear-gradient(180deg, transparent, #000 22%);
+    }
+  }
+  @media (max-width: 360px) {
+    nav {
+      padding-inline: 14px;
+    }
+    nav .button {
+      padding-inline: 14px;
+      font-size: 14px;
+    }
+  }
+</style>

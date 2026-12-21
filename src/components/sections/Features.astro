@@ -1,0 +1,336 @@
+---
+import Eyebrow from '../ui/Eyebrow.astro';
+
+const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'QUERY'];
+const bodies = ['JSON', 'Text', 'Form', 'File', 'Binary'];
+const timings = [
+  { label: 'DNS', width: 10, time: '18 ms', colour: 'var(--cyan)' },
+  { label: 'TCP', width: 22, time: '42 ms', colour: 'var(--blue)' },
+  { label: 'TLS', width: 38, time: '96 ms', colour: 'var(--purple)' },
+  { label: 'TTFB', width: 84, time: '387 ms', colour: 'var(--orange)' },
+];
+const history = [
+  { method: 'POST', path: '/posts', status: 201 },
+  { method: 'GET', path: '/posts/4', status: 200 },
+  { method: 'GET', path: '/posts', status: 200 },
+];
+---
+
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="center">
+      <Eyebrow>Features</Eyebrow>
+      <h2 class="h2">Everything a request needs,<br />from first send to last run</h2>
+      <p class="sub">Dense on purpose: more of your request and its response on screen, less chrome around them.</p>
+    </div>
+
+    <div class="grid">
+      <article class="hero-card">
+        <div class="chips" aria-hidden="true">
+          <div class="methods">{methods.map((m) => <span class={m.toLowerCase()}>{m}</span>)}</div>
+          <div class="bodies">{bodies.map((b) => <span>{b}</span>)}</div>
+        </div>
+        <div>
+          <h3>Every method, every body</h3>
+          <p>
+            Send HTTP requests, including QUERY, with JSON, text, form, file and binary bodies. Methods are
+            colour-coded so you spot them at a glance.
+          </p>
+        </div>
+      </article>
+
+      <article>
+        <div class="mock timings" aria-hidden="true">
+          {
+            timings.map(({ label, width, time, colour }) => (
+              <div class="timing">
+                <span class="muted label">{label}</span>
+                <span class="track"><i style={`width:${width}%;background:${colour}`} /></span>
+                <span class="time">{time}</span>
+              </div>
+            ))
+          }
+        </div>
+        <div>
+          <h3>See the whole response</h3>
+          <p>Status, time and size at a glance, a timing breakdown from DNS to first byte, headers, cookies, test results and the body.</p>
+        </div>
+      </article>
+
+      <article>
+        <div class="mock tree" aria-hidden="true">
+          <div>▾ Blogpost</div>
+          <div class="in1">▾ posts</div>
+          <div class="in2 muted">create-post.yaml</div>
+          <div class="in2 muted">get-posts.yaml</div>
+        </div>
+        <div>
+          <h3>Collections and folders</h3>
+          <p>One YAML file per request, kept where you can read it. Rename, move and duplicate, and set sign-in once on a folder.</p>
+        </div>
+      </article>
+
+      <article>
+        <div class="mock tree" aria-hidden="true">
+          <div><b class="green">GET</b> {'{{base_url}}/posts'}</div>
+          <div class="muted">token <span class="plain">··········</span></div>
+          <div class="muted">Active: <span class="orange">staging</span></div>
+        </div>
+        <div>
+          <h3>Environments</h3>
+          <p>Fill <code>{'{{variables}}'}</code> from environments shared across every collection. Secret values stay hidden on screen and are left out of exports.</p>
+        </div>
+      </article>
+
+      <article>
+        <div class="mock" aria-hidden="true">
+          <div class="muted">// after the response</div>
+          <div>{'pm.test("created", () => {'}</div>
+          <div class="in1">pm.response.to.have.status(201);</div>
+          <div>{'});'}</div>
+        </div>
+        <div>
+          <h3>Scripts and tests</h3>
+          <p>Run JavaScript before a request and test the response after it with the wa.* API. Postman's pm.* scripts run as they are, in a sandbox with a 5-second limit.</p>
+        </div>
+      </article>
+
+      <article>
+        <div class="mock" aria-hidden="true">
+          <div><span class="muted">$</span> curl -X POST \</div>
+          <div class="in1">-d @post.json \</div>
+          <div class="in1">https://api.example.com/posts</div>
+        </div>
+        <div>
+          <h3>cURL, Postman and more</h3>
+          <p>Import Postman, OpenAPI 3, Bruno and cURL. Export Postman v2.1 or Wayfare JSON. Paste a cURL command, or copy any request as one.</p>
+        </div>
+      </article>
+
+      <article>
+        <div class="mock history" aria-hidden="true">
+          {
+            history.map(({ method, path, status }) => (
+              <div>
+                <span><b class={method === 'GET' ? 'green' : 'orange'}>{method}</b> {path}</span>
+                <span class="green">{status}</span>
+              </div>
+            ))
+          }
+        </div>
+        <div>
+          <h3>Look back at what you sent</h3>
+          <p>History keeps the newest 200 sends for each collection, with secrets such as Authorization headers stripped out.</p>
+        </div>
+      </article>
+
+      <article>
+        <div class="mock keys" aria-hidden="true"><kbd>Ctrl K</kbd><i class="swatch light"></i><i class="swatch"></i></div>
+        <div>
+          <h3>Keyboard first</h3>
+          <p>Do most things from the command palette, with a shortcut for nearly everything. Dark and light themes, with several colour palettes for each.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 52px;
+  }
+  article {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: var(--surface-warm);
+  }
+  h3 {
+    font-size: 28px;
+    line-height: 1.1;
+  }
+  p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  code,
+  kbd {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+  }
+  .hero-card {
+    grid-column: span 2;
+    justify-content: space-between;
+    gap: 36px;
+    min-height: 340px;
+    padding: 32px;
+    border: 0;
+    background: linear-gradient(160deg, var(--navy-top) 0%, var(--navy) 100%);
+    color: var(--on-dark);
+  }
+  .hero-card h3 {
+    font-size: 38px;
+  }
+  .hero-card p {
+    max-width: 440px;
+    margin-top: 10px;
+    color: var(--navy-body);
+    font-size: 14.5px;
+  }
+  .chips {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .methods,
+  .bodies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .methods {
+    font: 700 11px var(--font-mono);
+  }
+  .methods span {
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: color-mix(in srgb, currentcolor 15%, transparent);
+  }
+  .get {
+    color: var(--green);
+  }
+  .post {
+    color: var(--orange);
+  }
+  .put {
+    color: var(--blue-light);
+  }
+  .patch {
+    color: var(--purple);
+  }
+  .delete {
+    color: var(--red);
+  }
+  .query {
+    color: var(--cyan);
+  }
+  .bodies {
+    color: var(--navy-tag);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .bodies span {
+    padding: 5px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+  }
+  .mock {
+    padding: 16px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--navy-panel);
+    color: var(--navy-text);
+    font: 400 12px/1.7 var(--font-mono);
+    overflow-wrap: anywhere;
+  }
+  .muted {
+    color: var(--navy-muted);
+  }
+  .plain {
+    color: var(--navy-text);
+  }
+  .green {
+    color: var(--green);
+  }
+  .orange {
+    color: var(--orange);
+  }
+  .in1 {
+    padding-left: 14px;
+  }
+  .in2 {
+    padding-left: 28px;
+  }
+  .timings,
+  .history {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .timing {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .label {
+    width: 44px;
+  }
+  .track {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--navy-line);
+  }
+  .track i {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+  }
+  .time {
+    width: 48px;
+    text-align: right;
+  }
+  .history div {
+    display: flex;
+    justify-content: space-between;
+  }
+  .keys {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .keys kbd {
+    padding: 7px 12px;
+    border: 1px solid var(--navy-border);
+    border-radius: 8px;
+    font-weight: 700;
+  }
+  .swatch {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--navy-border);
+    border-radius: 8px;
+    background: var(--navy);
+  }
+  .swatch.light {
+    background: var(--surface);
+  }
+  @media (max-width: 1000px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    article:last-child {
+      grid-column: span 2;
+    }
+  }
+  @media (max-width: 700px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    article:last-child {
+      grid-column: auto;
+    }
+    .hero-card {
+      grid-column: auto;
+      padding: 24px;
+    }
+  }
+</style>

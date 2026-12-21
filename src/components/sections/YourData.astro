@@ -1,0 +1,150 @@
+---
+import Eyebrow from '../ui/Eyebrow.astro';
+import Icon from '../ui/Icon.astro';
+
+const folders = [
+  { os: 'macOS', path: '~/Library/Application Support/wayfare' },
+  { os: 'Windows', path: '%AppData%/wayfare' },
+  { os: 'Linux', path: '~/.config/wayfare' },
+];
+---
+
+<section class="section" id="your-data">
+  <div class="wrap">
+    <div class="center">
+      <Eyebrow>Your data</Eyebrow>
+      <h2 class="h2">Everything stays<br />on your computer</h2>
+    </div>
+    <div class="row cards">
+      <div class="where">
+        <p>Requests, environments, history and runs are kept in a wayfare folder:</p>
+        <dl>
+          {
+            folders.map(({ os, path }) => (
+              <div>
+                <dt>{os}</dt>
+                <dd>{path}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="warning">
+          <Icon name="warning" />
+          <p>
+            <b>Heads up:</b> environment values are stored as plain text, API keys included. Bearer tokens are not
+            written to saved requests, and history keeps URLs and bodies as you typed them.
+          </p>
+        </div>
+      </div>
+      <div class="build">
+        <span class="icon"><Icon name="code" /></span>
+        <h3>Build it yourself</h3>
+        <p>Needs Go, Node and the Wails CLI. On Linux, also the GTK 4 and WebKitGTK 6 development packages.</p>
+        <pre><code>wails3 dev     <span># live reload</span>
+wails3 build   <span># binary in bin/</span>
+wails3 package <span># installable app</span>
+go test ./...</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cards {
+    margin-top: 48px;
+  }
+  .where {
+    flex: 3 1 320px;
+    min-width: 0;
+    padding: clamp(20px, 3vw, 30px);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: var(--surface-warm);
+  }
+  .where > p {
+    color: var(--body);
+    font-size: 14px;
+  }
+  dl {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 16px 0 0;
+    font: 400 13px/1.5 var(--font-mono);
+  }
+  dl div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--navy-panel);
+    color: var(--navy-code);
+  }
+  dt {
+    color: var(--navy-label);
+  }
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .warning {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 14px 16px;
+    border: 1px solid var(--warn-line);
+    border-radius: 12px;
+    background: var(--warn-bg);
+    color: var(--warn-icon);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .warning p {
+    color: var(--warn-text);
+  }
+  .build {
+    flex: 2 1 320px;
+    min-width: 0;
+    padding: clamp(20px, 3vw, 30px);
+    border-radius: 28px;
+    background: linear-gradient(160deg, var(--navy-top) 0%, var(--navy) 100%);
+    color: var(--on-dark);
+  }
+  .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.12);
+  }
+  h3 {
+    margin-top: 18px;
+    font-size: 34px;
+    line-height: 1.1;
+  }
+  .build p {
+    margin-top: 10px;
+    color: var(--navy-body);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  pre {
+    margin: 20px 0 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+    border-radius: 12px;
+    background: var(--navy-deep);
+    color: var(--navy-code);
+    font: 400 12px/1.9 var(--font-mono);
+  }
+  code {
+    font: inherit;
+  }
+  pre span {
+    color: var(--navy-muted);
+  }
+</style>

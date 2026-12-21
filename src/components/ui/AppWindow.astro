@@ -1,0 +1,414 @@
+---
+import Icon from './Icon.astro';
+import Logo from '../Logo.astro';
+
+const requests = [
+  { method: 'POST', name: 'Create Post', active: true },
+  { method: 'GET', name: 'Filter' },
+  { method: 'GET', name: 'Get Post' },
+  { method: 'GET', name: 'Get Posts' },
+];
+
+// Start and width are percentages of the whole request.
+const timings = [
+  { label: 'DNS', start: 0, width: 0.5, time: '3 ms', colour: 'dns' },
+  { label: 'TCP', start: 0.5, width: 24.7, time: '163 ms', colour: 'tcp' },
+  { label: 'TLS', start: 25.2, width: 31.2, time: '206 ms', colour: 'tls' },
+  { label: 'Waiting', start: 56.4, width: 43.5, time: '287 ms', colour: 'wait' },
+  { label: 'Download', start: 99.9, width: 0.1, time: '<1 ms', colour: 'down' },
+];
+---
+
+<div class="win" role="img" aria-label="Wayfare showing a POST request that returned 201 Created, with its timing breakdown">
+  <div class="bar">
+    <span class="lights"><i></i><i></i><i></i></span>
+    <Logo height={12} />
+    <span class="spacer"></span>
+    <span class="search">Search<kbd>⌘ K</kbd></span>
+    <span class="dim"><Icon name="gear" size={16} /></span>
+  </div>
+  <div class="body">
+    <div class="side">
+      <div class="collection"><span>Blogpost</span><span class="faint">···</span></div>
+      <div class="item">▾&nbsp; Posts</div>
+      {
+        requests.map(({ method, name, active }) => (
+          <div class:list={['req', { active }]}>
+            <span class:list={['method', method.toLowerCase()]}>{method}</span>
+            <span>{name}</span>
+          </div>
+        ))
+      }
+      <hr />
+      <div class="item">History</div>
+      <div class="item">Environments</div>
+      <div class="item faint planned">Load tests<small>Planned</small></div>
+      <div class="item faint planned">MCP<small>Planned</small></div>
+    </div>
+    <div class="main">
+      <div class="tabs">
+        <span><b class="method get">GET</b>New Request</span>
+        <span class="current"><b class="method post">POST</b>Create Post <i class="faint">×</i></span>
+        <span>+</span>
+        <span class="spacer"></span>
+        <span class="save">Save</span>
+      </div>
+      <div class="crumbs">Blogpost › Posts › <b>Create Post</b></div>
+      <div class="urlrow">
+        <div class="url">
+          <span class="verb">POST&nbsp;&nbsp;▾</span>
+          <span>https://api.example.com/posts</span>
+        </div>
+        <span class="send"><Icon name="send" size={17} />Send</span>
+      </div>
+      <div class="response">
+        <div class="status">
+          <span class="ok">● 201 Created</span><span class="mono">660 ms</span><span class="mono">65 B</span>
+          <span class="spacer"></span>
+          <span class="chip">Body</span><span class="dim">Headers 24</span>
+        </div>
+        {
+          timings.map(({ label, start, width, time, colour }) => (
+            <div class="timing">
+              <span class="label">{label}</span>
+              <span class="track"><i class={colour} style={`left:${start}%;width:${width}%`} /></span>
+              <span class="time">{time}</span>
+            </div>
+          ))
+        }
+        <div class="json">
+          <span class="faint">1&nbsp;&nbsp;</span>{'{'}<br />
+          <span class="faint">2&nbsp;&nbsp;</span>&nbsp;&nbsp;<span class="key">"title"</span>: <span class="str">"foo"</span>,
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* The app's own dark theme, used only inside this mock. */
+  .win {
+    --w-bg: #131211;
+    --w-panel: #181715;
+    --w-main: #171513;
+    --w-field: #1c1a18;
+    --w-active: #262523;
+    --w-text: #f3ede4;
+    --w-soft: #c9c1b6;
+    --w-dim: #a39c92;
+    --w-faint: #8f897f;
+    --w-line: rgba(243, 237, 228, 0.09);
+    --w-line-strong: rgba(243, 237, 228, 0.18);
+    --w-get: #2ee06f;
+    --w-post: #3d9dff;
+    --w-ok: #7cc98f;
+    height: 470px;
+    overflow: hidden;
+    border: 1px solid var(--w-line-strong);
+    border-radius: 18px;
+    background: var(--w-bg);
+    color: var(--w-text);
+    box-shadow:
+      0 40px 90px rgba(12, 22, 54, 0.45),
+      0 0 0 6px rgba(255, 255, 255, 0.12);
+    text-align: left;
+    -webkit-box-reflect: below 6px linear-gradient(transparent 80%, rgba(255, 255, 255, 0.22));
+  }
+  b,
+  i {
+    font-weight: inherit;
+    font-style: normal;
+  }
+  .spacer {
+    flex: 1;
+  }
+  .dim {
+    display: inline-flex;
+    color: var(--w-dim);
+  }
+  .faint {
+    color: var(--w-faint);
+  }
+  .mono,
+  .method,
+  kbd {
+    font-family: var(--font-mono);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 38px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--w-line);
+    background: var(--w-panel);
+  }
+  .lights {
+    display: flex;
+    gap: 7px;
+    margin-right: 8px;
+  }
+  .lights i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ff5f57;
+  }
+  .lights i:nth-child(2) {
+    background: #febc2e;
+  }
+  .lights i:nth-child(3) {
+    background: #28c840;
+  }
+  .search {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 150px;
+    height: 26px;
+    padding: 0 6px 0 10px;
+    border: 1px solid var(--w-line);
+    border-radius: 7px;
+    background: var(--w-bg);
+    color: var(--w-dim);
+    font-size: 12px;
+  }
+  kbd {
+    padding: 3px 5px;
+    border: 1px solid var(--w-line-strong);
+    border-radius: 4px;
+    font-size: 10px;
+    line-height: 1;
+  }
+  .body {
+    display: flex;
+    height: 432px;
+  }
+  .side {
+    flex: none;
+    width: 176px;
+    padding: 16px 10px;
+    border-right: 1px solid var(--w-line);
+    background: var(--w-panel);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .collection {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 8px 12px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .item {
+    padding: 8px;
+    color: var(--w-soft);
+  }
+  .item.faint {
+    color: var(--w-faint);
+  }
+  .planned {
+    display: flex;
+    justify-content: space-between;
+  }
+  small {
+    padding: 2px 7px;
+    border: 1px solid var(--w-line-strong);
+    border-radius: 999px;
+    font-size: 10px;
+  }
+  hr {
+    margin: 14px 0 8px;
+    border: 0;
+    border-top: 1px solid var(--w-line);
+  }
+  .req {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 28px;
+    padding: 0 8px 0 24px;
+    border-radius: 6px;
+    color: var(--w-soft);
+  }
+  .req.active {
+    background: var(--w-active);
+    color: var(--w-text);
+  }
+  .method {
+    flex: none;
+    width: 34px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .req .method {
+    width: 46px;
+  }
+  .get {
+    color: var(--w-get);
+  }
+  .post {
+    color: var(--w-post);
+  }
+  .main {
+    flex: 1;
+    min-width: 0;
+    background: var(--w-main);
+  }
+  .tabs {
+    display: flex;
+    height: 36px;
+    border-bottom: 1px solid var(--w-line);
+    background: var(--w-panel);
+    font-size: 13px;
+  }
+  .tabs > span:not(.spacer) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px;
+    color: var(--w-dim);
+  }
+  .tabs > .current {
+    border-top: 2px solid var(--w-post);
+    background: var(--w-main);
+  }
+  .tabs > .current,
+  .tabs > .save {
+    color: var(--w-text) !important;
+  }
+  .save {
+    border-left: 1px solid var(--w-line);
+    font-weight: 600;
+  }
+  .crumbs {
+    padding: 12px 16px 10px;
+    color: var(--w-dim);
+    font-size: 12px;
+  }
+  .crumbs b {
+    color: var(--w-text);
+  }
+  .urlrow {
+    display: flex;
+    gap: 10px;
+    padding: 0 16px 14px;
+  }
+  .url {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+    height: 38px;
+    overflow: hidden;
+    border: 1px solid var(--w-line);
+    border-radius: 8px;
+    background: var(--w-field);
+    font: 400 13px/1 var(--font-mono);
+    white-space: nowrap;
+  }
+  .url span {
+    padding: 0 14px;
+  }
+  .url .verb {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    border-right: 1px solid var(--w-line);
+    color: var(--w-post);
+    font-weight: 500;
+  }
+  .send {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 20px;
+    border-radius: 8px;
+    background: var(--brand-dot);
+    color: #231003;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .response {
+    padding: 12px 18px;
+    border-top: 1px solid var(--w-line);
+  }
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .status .mono {
+    color: var(--w-soft);
+    font-size: 12px;
+  }
+  .ok {
+    color: var(--w-ok);
+    font-weight: 600;
+  }
+  .chip {
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: var(--w-active);
+  }
+  .timing {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 28px;
+  }
+  .label {
+    width: 64px;
+    color: var(--w-soft);
+    font-size: 12.5px;
+  }
+  .track {
+    position: relative;
+    flex: 1;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--w-active);
+  }
+  .track i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    min-width: 4px;
+    border-radius: 3px;
+  }
+  .dns {
+    background: #4fb8ab;
+  }
+  .tcp {
+    background: #e0985a;
+  }
+  .tls {
+    background: #b394e8;
+  }
+  .wait {
+    background: #6fc383;
+  }
+  .down {
+    background: #6ca9ee;
+  }
+  .time {
+    width: 54px;
+    font: 400 12px/1 var(--font-mono);
+    text-align: right;
+  }
+  .json {
+    margin-top: 12px;
+    color: var(--w-soft);
+    font: 400 12.5px/1.6 var(--font-mono);
+  }
+  .key {
+    color: #7eb6f2;
+  }
+  .str {
+    color: var(--w-ok);
+  }
+</style>
