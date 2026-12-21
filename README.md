@@ -4,9 +4,9 @@
 
 A fast, private, open-source desktop API client for macOS, Windows and Linux. Your requests, environments and history stay on your computer. No account, no cloud, no sign-up.
 
-**[Website](https://wayfare.aquilox.com)** · **[Download the beta](https://github.com/amit9838/wayfare/releases)** · **[App source](https://github.com/amit9838/wayfare)**
+**[Website](https://wayfare.aquilox.com)** · **[Download the beta](https://github.com/aquilox-hq/wayfare/releases)** · **[App source](https://github.com/aquilox-hq/wayfare)**
 
-> This repository holds the Wayfare website. The app lives in [amit9838/wayfare](https://github.com/amit9838/wayfare).
+> This repository holds the Wayfare website. The app lives in [aquilox-hq/wayfare](https://github.com/aquilox-hq/wayfare).
 
 ## Why Wayfare
 
@@ -35,13 +35,13 @@ A fast, private, open-source desktop API client for macOS, Windows and Linux. Yo
 
 ## Download
 
-Get the latest beta from [Releases](https://github.com/amit9838/wayfare/releases).
+Get the latest beta from [Releases](https://github.com/aquilox-hq/wayfare/releases).
 
 | Platform | Supported |
 | --- | --- |
 | macOS | 12 or later, Apple silicon |
 | Windows | 10 and 11 |
-| Linux | `.deb`, `.rpm`, AppImage |
+| Linux | `.deb` (Ubuntu 24.04+, Debian 13+), `.rpm` (Fedora), AppImage |
 
 **Beta notice:** the builds aren't signed yet, so macOS and Windows show a warning the first time you open Wayfare.
 

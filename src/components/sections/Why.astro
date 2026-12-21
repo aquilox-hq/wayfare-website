@@ -2,6 +2,7 @@
 import Eyebrow from '../ui/Eyebrow.astro';
 import Icon from '../ui/Icon.astro';
 import { site } from '@/config/site';
+import { goPoints } from '@/data/features';
 
 const files = [
   { method: 'POST', name: 'Create Post', file: 'create-post.yaml' },
@@ -45,11 +46,34 @@ const files = [
           history kept beside it. They are easy to diff and to keep in git.
         </p>
         <p>
-          It is a desktop app for macOS, Windows and Linux, written in Go, so it's small and starts quickly. Requests
-          go out from the app itself, so CORS isn't in the way. No account, no cloud and no sign-up, and it's free
+          It is a desktop app for macOS, Windows and Linux, with no account, no cloud and no sign-up, and it's free
           software under the GPL.
         </p>
         <a class="outline" href={site.repo}>View on GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="core">
+      <div class="intro">
+        <span class="label">Built in Go</span>
+        <h3>A fast core,<br />written in Go.</h3>
+        <p>
+          The part of Wayfare that sends your requests and runs your collections is Go, wrapped in a native window.
+          It stays small and starts quickly.
+        </p>
+      </div>
+      <div class="points">
+        {
+          goPoints.map(({ icon, title, text }) => (
+            <div class="point">
+              <span class="badge"><Icon name={icon} size={17} /></span>
+              <div>
+                <b>{title}</b>
+                <p>{text}</p>
+              </div>
+            </div>
+          ))
+        }
       </div>
     </div>
   </div>
@@ -202,5 +226,70 @@ const files = [
     border-radius: 999px;
     font-size: 14px;
     font-weight: 600;
+  }
+  .core {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-top: 24px;
+    padding: clamp(24px, 4vw, 48px);
+    border: 1px solid var(--line);
+    border-radius: 32px;
+    background: var(--surface-warm);
+  }
+  .intro {
+    flex: 1 1 280px;
+    min-width: 0;
+  }
+  .label {
+    padding: 4px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .intro h3 {
+    margin-top: 20px;
+    font-size: clamp(34px, 3.6vw, 46px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+  }
+  .intro p {
+    max-width: 380px;
+    margin-top: 16px;
+    color: var(--body);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .points {
+    display: flex;
+    flex: 2 1 280px;
+    flex-wrap: wrap;
+    gap: 28px 32px;
+    min-width: 0;
+  }
+  .point {
+    display: flex;
+    flex: 1 1 220px;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .badge {
+    display: flex;
+    flex: 0 0 34px;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: var(--on-dark);
+  }
+  .point p {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.6;
   }
 </style>

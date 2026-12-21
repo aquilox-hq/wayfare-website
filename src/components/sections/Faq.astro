@@ -1,0 +1,67 @@
+---
+import Eyebrow from '../ui/Eyebrow.astro';
+import { site } from '@/config/site';
+---
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="center">
+      <Eyebrow>FAQ</Eyebrow>
+      <h2 class="h2">Before you download</h2>
+    </div>
+    <div class="list">
+      <details>
+        <summary>Why does my computer warn me?</summary>
+        <p>
+          The beta builds aren't signed yet. On macOS, open Wayfare once, then allow it under System Settings → Privacy
+          &amp; Security → Open Anyway. On Windows, choose More info → Run anyway. Windows also needs the WebView2
+          runtime, which Windows 11 includes.
+        </p>
+      </details>
+      <details>
+        <summary>Can I move over from Postman?</summary>
+        <p>
+          Yes. Import your collections and environments, and your pm.* scripts run as they are. GraphQL bodies are left
+          out of an import.
+        </p>
+      </details>
+      <details>
+        <summary>Does it support GraphQL, gRPC or WebSocket?</summary>
+        <p>Wayfare sends HTTP requests. It has no GraphQL body type, and it doesn't support gRPC or WebSocket.</p>
+      </details>
+      <details>
+        <summary>Does it update itself?</summary>
+        <p>Not yet. New betas are published on the <a href={site.releases}>releases page</a>, with their notes.</p>
+      </details>
+      <details>
+        <summary>Where do I report a bug?</summary>
+        <p>Open a <a href={`${site.repo}/issues/new/choose`}>bug report on GitHub</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<style>
+  .list {
+    max-width: 760px;
+    margin: 44px auto 0;
+  }
+  details {
+    border-bottom: 1px solid var(--line-strong);
+  }
+  summary {
+    min-height: 44px;
+    padding: 16px 0;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  p {
+    padding-bottom: 18px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  a {
+    text-decoration: underline;
+  }
+</style>

@@ -1,7 +1,7 @@
 ---
 import Icon from '../ui/Icon.astro';
 
-const points = ['A live log while it runs, then a results page', 'Test history keeps your last 50 runs', 'Export any run as JSON or JUnit XML'];
+const points = ['A live log while it runs, then a results page', 'Test history keeps your last 50 runs', 'Export any run as JSON or JUnit XML', 'Up to 5,000 requests in a run'];
 const results = [
   { method: 'POST', name: 'Create Post', status: '201 Created', time: '465 ms', passed: true },
   { method: 'GET', name: 'Get Post', status: '200 OK', time: '211 ms', passed: true },
@@ -16,8 +16,8 @@ const results = [
       <span class="icon"><Icon name="play" size={20} /></span>
       <h2>Run a whole folder,<br />in order</h2>
       <p>
-        A Normal test runs a folder or a collection one request after the next, so a value from one request can feed
-        the request after it. Set a delay and iterations, pause or stop at any time.
+        A collection run sends the requests of a folder or a collection one after the next, so a value from one
+        request can feed the one after it. Set a delay and iterations, pause or stop at any time.
       </p>
       <ul>
         {points.map((point) => <li>{point}</li>)}
@@ -25,7 +25,7 @@ const results = [
     </div>
     <div class="report" role="img" aria-label="Results of a finished test run: 3 passed, 1 failed">
       <div class="muted carried">postId = 101 carried on</div>
-      <div class="title"><b>Normal test · Blogpost / Posts</b><span>Finished</span></div>
+      <div class="title"><b>Collection run · Blogpost / Posts</b><span>Finished</span></div>
       {
         results.map(({ method, name, status, time, passed }) => (
           <div class:list={['result', { failed: !passed }]}>

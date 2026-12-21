@@ -9,8 +9,9 @@ import { site } from '@/config/site';
     <a href={site.repo}>Read the source</a>
   </div>
   <p>
-    Beta builds for macOS 12+ on Apple silicon, Windows 10/11 and Linux (.deb, .rpm, AppImage). They aren't signed
-    yet, so macOS and Windows will show a warning the first time you open Wayfare.
+    Beta builds for macOS 12+ on Apple silicon, Windows 10/11 and Linux (.deb for Ubuntu 24.04+ or Debian 13+, .rpm
+    for Fedora, or AppImage). They aren't signed yet, so macOS and Windows will show a warning the first time you open
+    Wayfare. <a class="inline" href="#faq">How to open it</a>
   </p>
 </section>
 
@@ -43,6 +44,13 @@ import { site } from '@/config/site';
   .primary {
     background: var(--ink);
     color: var(--on-dark);
+  }
+  .inline {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    font-size: inherit;
+    text-decoration: underline;
   }
   p {
     max-width: 560px;

@@ -21,11 +21,11 @@ A fast, private, open-source desktop API client for macOS, Windows and Linux. Yo
 - Status, time and size at a glance.
 - A timing breakdown: DNS, TCP, TLS and time to first byte.
 - Headers, cookies and the results of your tests.
-- Bodies up to 200 MB. The first part shows at once and the rest loads in the background.
+- Bodies up to 200 MB. Up to 32 MB shows on screen (8 MB in hex); search and filtering cover the whole body.
 - JSON is indented and coloured, even in very large or minified responses.
 - Filter JSON with JSONPath (`$..id`, `[*]`, `..key`) across the whole body.
 - Find in the body, with every match highlighted.
-- Previews for images, PDFs and HTML. HTML runs in a locked sandbox.
+- Previews for images, PDFs and HTML. HTML previews in a locked sandbox.
 - A hex view for binary data.
 - Save the whole body to a file.
 
@@ -54,6 +54,7 @@ A fast, private, open-source desktop API client for macOS, Windows and Linux. Yo
 - Run a folder or a whole collection in order.
 - Variables carry from one request to the next.
 - Delay, iterations, pause and stop.
+- A run sends at most 5,000 requests.
 - A live log and a results page that stay fast with thousands of rows.
 - Test history keeps your last 50 runs.
 - Export a run as JSON or JUnit XML for CI.
@@ -94,7 +95,13 @@ A fast, private, open-source desktop API client for macOS, Windows and Linux. Yo
 
 ## Platforms
 
-- macOS 12+ on Apple silicon, Windows 10/11, and Linux (`.deb`, `.rpm` and AppImage).
+- macOS 12+ on Apple silicon, Windows 10/11, and Linux (`.deb` for Ubuntu 24.04+ or Debian 13+, `.rpm` for Fedora, and AppImage).
+- Windows needs the WebView2 runtime, which Windows 11 includes.
+
+## Not supported
+
+- gRPC and WebSocket requests, and a GraphQL body type.
+- Automatic updates.
 
 ## Coming soon
 
