@@ -25,12 +25,12 @@ const timings = [
     <Logo height={12} />
     <span class="spacer"></span>
     <span class="search">Search<kbd>⌘ K</kbd></span>
-    <span class="dim"><Icon name="gear" size={16} /></span>
+    <span class="dim"><Icon name="settings" size={16} /></span>
   </div>
   <div class="body">
     <div class="side">
-      <div class="collection"><span>Blogpost</span><span class="faint">···</span></div>
-      <div class="item">▾&nbsp; Posts</div>
+      <div class="collection"><span>Blogpost</span><span class="faint"><Icon name="ellipsis" size={14} /></span></div>
+      <div class="item"><Icon name="chevron-down" size={12} />&nbsp;Posts</div>
       {
         requests.map(({ method, name, active }) => (
           <div class:list={['req', { active }]}>
@@ -46,7 +46,7 @@ const timings = [
     <div class="main">
       <div class="tabs">
         <span><b class="method get">GET</b>New Request</span>
-        <span class="current"><b class="method post">POST</b>Create Post <i class="faint">×</i></span>
+        <span class="current"><b class="method post">POST</b>Create Post <i class="faint"><Icon name="x" size={11} /></i></span>
         <span>+</span>
         <span class="spacer"></span>
         <span class="save">Save</span>
@@ -54,7 +54,7 @@ const timings = [
       <div class="crumbs">Blogpost › Posts › <b>Create Post</b></div>
       <div class="urlrow">
         <div class="url">
-          <span class="verb">POST&nbsp;&nbsp;▾</span>
+          <span class="verb">POST&nbsp;<Icon name="chevron-down" size={12} /></span>
           <span>https://api.example.com/posts</span>
         </div>
         <span class="send"><Icon name="send" size={17} />Send</span>

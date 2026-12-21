@@ -24,7 +24,7 @@ const files = [
         <div class="files">
           <div class="head"><b>Blogpost</b><span>4 requests</span></div>
           <div class="list">
-            <div class="folder">▾ Posts</div>
+            <div class="folder"><Icon name="chevron-down" size={14} /> Posts</div>
             {
               files.map(({ method, name, file }) => (
                 <div class="file">
@@ -49,7 +49,7 @@ const files = [
           It is a desktop app for macOS, Windows and Linux, with no account, no cloud and no sign-up, and it's free
           software under the GPL.
         </p>
-        <a class="outline" href={site.repo}>View on GitHub ↗</a>
+        <a class="outline" href={site.repo}>View on GitHub <Icon name="arrow-up-right" size={16} /></a>
       </div>
     </div>
 
@@ -219,6 +219,7 @@ const files = [
   .outline {
     display: inline-flex;
     align-items: center;
+    gap: 8px;
     min-height: 44px;
     margin-top: 24px;
     padding: 0 20px;

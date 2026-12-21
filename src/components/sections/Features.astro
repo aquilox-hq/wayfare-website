@@ -1,5 +1,6 @@
 ---
 import Eyebrow from '../ui/Eyebrow.astro';
+import Icon from '../ui/Icon.astro';
 
 const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'QUERY'];
 const bodies = ['JSON', 'Text', 'Form', 'File', 'Binary'];
@@ -58,8 +59,8 @@ const history = [
 
       <article>
         <div class="mock tree" aria-hidden="true">
-          <div>▾ Blogpost</div>
-          <div class="in1">▾ posts</div>
+          <div><Icon name="chevron-down" size={13} /> Blogpost</div>
+          <div class="in1"><Icon name="chevron-down" size={13} /> posts</div>
           <div class="in2 muted">create-post.yaml</div>
           <div class="in2 muted">get-posts.yaml</div>
         </div>

@@ -29,7 +29,7 @@ const results = [
       {
         results.map(({ method, name, status, time, passed }) => (
           <div class:list={['result', { failed: !passed }]}>
-            <span class="mark">{passed ? '✓' : '✕'}</span>
+            <span class="mark"><Icon name={passed ? 'check' : 'x'} size={14} /></span>
             <b class={method.toLowerCase()}>{method}</b>
             <span class="name">{name}</span>
             <span class="mark">{status}</span>

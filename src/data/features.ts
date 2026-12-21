@@ -1,6 +1,6 @@
 export const goPoints = [
-  { icon: 'bolt', title: 'Compiled, not interpreted', text: 'Sending a request and reading the response runs as native code.' },
-  { icon: 'window', title: 'No browser in the way', text: "Requests go out from the app itself, so there's no CORS. The window uses your system's own webview instead of bundling one." },
+  { icon: 'zap', title: 'Compiled, not interpreted', text: 'Sending a request and reading the response runs as native code.' },
+  { icon: 'app-window', title: 'No browser in the way', text: "Requests go out from the app itself, so there's no CORS. The window uses your system's own webview instead of bundling one." },
 ] as const;
 
 export const details = [
