@@ -6,18 +6,18 @@ export default defineConfig({
   // Fonts are downloaded at build time and served from this site.
   fonts: [
     {
-      provider: fontProviders.google(),
-      name: 'Instrument Serif',
-      cssVariable: '--font-instrument',
-      weights: [400],
+      provider: fontProviders.fontshare(),
+      name: 'Sentient',
+      cssVariable: '--font-sentient',
+      weights: [400, 500],
       styles: ['normal', 'italic'],
       subsets: ['latin'],
       fallbacks: ['Georgia', 'serif'],
     },
     {
-      provider: fontProviders.google(),
-      name: 'Inter',
-      cssVariable: '--font-inter',
+      provider: fontProviders.fontshare(),
+      name: 'Switzer',
+      cssVariable: '--font-switzer',
       weights: [400, 500, 600, 700, 800],
       styles: ['normal'],
       subsets: ['latin'],

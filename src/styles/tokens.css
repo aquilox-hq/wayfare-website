@@ -1,7 +1,7 @@
 /* Colours and type from the design. The design is light only. */
 :root {
-  --font-serif: var(--font-instrument);
-  --font-sans: var(--font-inter);
+  --font-serif: var(--font-sentient);
+  --font-sans: var(--font-switzer);
   --font-mono: var(--font-jetbrains);
 
   /* page */

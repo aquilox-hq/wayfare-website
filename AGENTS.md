@@ -39,7 +39,7 @@ The source of truth is the **"Wayfare landing page"** canvas (`project/Main.dc.h
 Artwork originals are in `wayfare-assets/`; the site uses the copies in `src/assets/scenes/`.
 
 - **Light only.** The design has no dark theme. Do not add one without a design.
-- **Fonts:** Instrument Serif (headings), Inter (body), JetBrains Mono (code), self-hosted by Astro's `fonts` config.
+- **Fonts:** Sentient (headings and footer column titles), Switzer (body), JetBrains Mono (code), self-hosted by Astro's `fonts` config.
 - **Colours** are tokens in `src/styles/tokens.css`. Exceptions: gradients, shadows and translucent whites, and the app window mock, which keeps the app's own colours scoped to itself.
 - **Breakpoints:** 1000px (app window and nav links hide) and 700px (one column). Check at 1440, 960 and 390 px.
 - **Accessibility:** real `<a>`/`<button>`, a skip link, a visible focus ring, 4.5:1 text contrast, 44px minimum touch targets, and animations stopped under `prefers-reduced-motion`.
