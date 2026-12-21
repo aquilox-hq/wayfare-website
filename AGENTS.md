@@ -36,7 +36,7 @@ The page has these sections, in order:
 
 The source of truth is the **"Wayfare landing page"** canvas (`project/Main.dc.html`): https://claude.ai/artifact/7JZJQ6NKhQHN5BJiP3arkw
 
-Artwork originals are in `wayfare-assets/`; the site uses the copies in `src/assets/scenes/`.
+Artwork is in `src/assets/scenes/`.
 
 - **Light only.** The design has no dark theme. Do not add one without a design.
 - **Fonts:** Sentient (headings and footer column titles), Switzer (body), JetBrains Mono (code), self-hosted by Astro's `fonts` config.
