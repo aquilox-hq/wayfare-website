@@ -1,43 +1,71 @@
-# Astro Starter Kit: Minimal
+![Wayfare: a private, open-source desktop API client for macOS, Windows and Linux](public/og.png)
 
-```sh
-npm create astro@latest -- --template minimal
+# Wayfare
+
+A fast, private, open-source desktop API client for macOS, Windows and Linux. Your requests, environments and history stay on your computer. No account, no cloud, no sign-up.
+
+**[Website](https://wayfare.aquilox.com)** · **[Download the beta](https://github.com/amit9838/wayfare/releases)** · **[App source](https://github.com/amit9838/wayfare)**
+
+> This repository holds the Wayfare website. The app lives in [amit9838/wayfare](https://github.com/amit9838/wayfare).
+
+## Why Wayfare
+
+- **Local-first.** Requests go straight from the app, not a browser, so CORS doesn't get in the way.
+- **Plain files.** Each request is a readable YAML file that is easy to diff and keep in git.
+- **Small and quick.** The core is written in Go.
+- **Open source.** GPL-3.0.
+
+## Features
+
+| | |
+| --- | --- |
+| **Requests** | Every HTTP method including `QUERY`. JSON, text, form, file and binary bodies. `{{variables}}`. Bearer, Basic, API key and OAuth 2.0 client credentials. |
+| **Responses** | Timing breakdown, JSONPath filtering, search, previews for images, PDFs and HTML, a hex view, and bodies up to 200 MB. |
+| **Organisation** | Collections, folders, tabs, history and shared environments. |
+| **Scripts and tests** | JavaScript with the `wa.*` API, in a sandbox. Postman `pm.*` scripts run as they are. |
+| **Collection runner** | Iterations, delays, a live log and JSON or JUnit XML export for CI. |
+| **Console** | Every request as it went over the wire, redirects included. |
+| **Import and export** | Import Postman, OpenAPI 3, Bruno and cURL. Export to Postman v2.1 or Wayfare JSON, or copy as cURL. |
+| **Comfort** | Command palette, keyboard shortcuts, dark and light themes with several colour palettes. |
+
+## Coming soon
+
+- Load testing
+- MCP servers
+
+## Download
+
+Get the latest beta from [Releases](https://github.com/amit9838/wayfare/releases).
+
+| Platform | Supported |
+| --- | --- |
+| macOS | 12 or later, Apple silicon |
+| Windows | 10 and 11 |
+| Linux | `.deb`, `.rpm`, AppImage |
+
+**Beta notice:** the builds aren't signed yet, so macOS and Windows show a warning the first time you open Wayfare.
+
+## Your data
+
+Everything is kept in a `wayfare` folder on your computer:
+
+| Platform | Folder |
+| --- | --- |
+| macOS | `~/Library/Application Support/wayfare` |
+| Windows | `%AppData%/wayfare` |
+| Linux | `~/.config/wayfare` |
+
+**Heads up:** environment values are stored as plain text, API keys included.
+
+## Working on the website
+
+Built with [Astro](https://astro.build). Needs Node 22.23.4 or later.
+
+```bash
+npm install
+npm run dev       # local dev server
+npm run build     # production build in dist/
+npm run preview   # serve the build
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Product copy comes from [docs/features.md](docs/features.md), and contributor conventions are in [AGENTS.md](AGENTS.md). Pushing to `main` deploys to GitHub Pages.
