@@ -10,7 +10,11 @@ export const site = {
   author: 'Amit Chaudhary',
   repo,
   releases,
-  // TODO: set `site` in astro.config.mjs once there is a domain, then add canonical and OG image tags.
+  company: { name: 'Aquilox', href: 'https://aquilox.com' },
+  ogImage: {
+    path: '/og.png',
+    alt: 'Wayfare: a private, open-source desktop API client for macOS, Windows and Linux',
+  },
 };
 
 export const nav = [

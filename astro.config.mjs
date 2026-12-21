@@ -3,6 +3,8 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
+  // Used for the canonical URL and the share image.
+  site: 'https://wayfare.aquilox.com',
   // Fonts are downloaded at build time and served from this site.
   fonts: [
     {
