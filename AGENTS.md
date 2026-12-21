@@ -15,13 +15,14 @@ The page has these sections, in order:
 1. **Hero**: nav, headline, download card and the app window between two layers of pixel art
 2. **Why Wayfare**: requests as YAML files, and the Go core
 3. **Features** (`#features`): eight cards, most with a small mock UI
-4. **And more**: four text cards
-5. **Test runner** (`#test-runner`)
-6. **Roadmap** (`#roadmap`): one line on load testing and MCP, labelled "Planned"
-7. **Your data** (`#your-data`): storage folders and the plain-text warning
-8. **FAQ** (`#faq`)
-9. **Download** (`#download`)
-10. **Footer**: links and the animated pixel scene
+4. **How it compares** (`#compare`): overview table of Wayfare, Postman and Bruno
+5. **And more**: four text cards
+6. **Test runner** (`#test-runner`)
+7. **Roadmap** (`#roadmap`): one line on what is planned, labelled "Planned"
+8. **Your data** (`#your-data`): storage folders and the plain-text warning
+9. **FAQ** (`#faq`)
+10. **Download** (`#download`)
+11. **Footer**: links and the animated pixel scene
 
 ### Content rules
 
@@ -94,7 +95,7 @@ src/
   assets/scenes/       hero and footer pixel art
   components/
     ui/                AppWindow, Eyebrow, Icon
-    sections/          one component per page section: Hero, Why, Features, Details, TestRunner, Roadmap, YourData, Faq, Download
+    sections/          one component per page section: Hero, Why, Features, Compare, Details, TestRunner, Roadmap, YourData, Faq, Download
     Logo.astro         the Wayfare mark
     Footer.astro
   config/site.ts       site name, tagline, description, URL, store link, repo and download links, nav and footer links

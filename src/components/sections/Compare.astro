@@ -1,0 +1,108 @@
+---
+import Eyebrow from '../ui/Eyebrow.astro';
+import { comparison, tools } from '@/data/compare';
+---
+
+<section class="section" id="compare">
+  <div class="wrap">
+    <div class="center">
+      <Eyebrow>How it compares</Eyebrow>
+      <h2 class="h2">Wayfare, Postman<br />and Bruno</h2>
+      <p class="sub">
+        Wayfare is for people who want their requests as files on their own computer, with no account. Bruno shares
+        that idea; Postman is built around its cloud.
+      </p>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="compare-caption">
+      <table>
+        <caption id="compare-caption">Wayfare compared with Postman and Bruno, checked December 2026</caption>
+        <thead>
+          <tr>
+            <td></td>
+            {tools.map((tool, i) => <th scope="col" class:list={{ own: i === 0 }}>{tool}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            comparison.map(({ label, cells }) => (
+              <tr>
+                <th scope="row">{label}</th>
+                {cells.map((cell, i) => (
+                  <td class:list={{ own: i === 0, planned: cell === 'Planned' }}>{cell}</td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Checked against Postman's and Bruno's own docs in December 2026. Their features may have changed since.</p>
+  </div>
+</section>
+
+<style>
+  .sub {
+    max-width: 560px;
+  }
+  .scroll {
+    max-width: 960px;
+    margin: 44px auto 0;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--surface);
+  }
+  table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  th,
+  td {
+    padding: 16px 20px;
+    text-align: left;
+    vertical-align: top;
+  }
+  tbody tr {
+    border-top: 1px solid var(--line-soft);
+  }
+  thead th {
+    font: 400 22px/1.2 var(--font-serif);
+  }
+  tbody th {
+    position: sticky;
+    left: 0;
+    width: 26%;
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  td {
+    width: 24.6%;
+    color: var(--muted);
+  }
+  .own {
+    background: var(--surface-warm);
+    color: var(--ink);
+    font-weight: 500;
+  }
+  td.planned {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .note {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+</style>

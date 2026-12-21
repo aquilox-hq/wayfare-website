@@ -100,10 +100,10 @@ A fast, private, open-source desktop API client for macOS, Windows and Linux. Yo
 
 ## Not supported
 
-- gRPC and WebSocket requests, and a GraphQL body type.
 - Automatic updates.
 
 ## Coming soon
 
 - Load testing.
 - MCP servers.
+- GraphQL, gRPC and WebSocket requests.
