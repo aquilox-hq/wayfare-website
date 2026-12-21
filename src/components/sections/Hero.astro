@@ -22,7 +22,11 @@ import front from '@/assets/scenes/hero-front.png';
         {nav.map(({ label, href }) => <a href={href}>{label}</a>)}
       </div>
       <div class="actions">
+<<<<<<< Updated upstream
         <a class="github" href={site.repo}>GitHub</a>
+=======
+        <a class="github" href={site.repo}><Icon name="github" size={18} />GitHub</a>
+>>>>>>> Stashed changes
         <a class="button" href={site.releases}>Download <Icon name="arrow-up-right" size={16} /></a>
       </div>
     </nav>
@@ -121,6 +125,7 @@ import front from '@/assets/scenes/hero-front.png';
   .github {
     display: inline-flex;
     align-items: center;
+    gap: 8px;
     min-height: 44px;
   }
   .actions {

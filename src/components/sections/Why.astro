@@ -55,7 +55,7 @@ const files = [
 
     <div class="core">
       <div class="intro">
-        <span class="label">Built in Go</span>
+        <span class="label"><Icon name="go" size={22} />Built in Go</span>
         <h3>A fast core,<br />written in Go.</h3>
         <p>
           The part of Wayfare that sends your requests and runs your collections is Go, wrapped in a native window.
@@ -243,6 +243,9 @@ const files = [
     min-width: 0;
   }
   .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     padding: 4px 10px;
     border: 1px solid var(--line-strong);
     border-radius: 999px;
@@ -250,6 +253,9 @@ const files = [
     color: var(--muted);
     font-size: 12px;
     font-weight: 500;
+  }
+  .label :global(svg) {
+    color: var(--go-blue);
   }
   .intro h3 {
     margin-top: 20px;
