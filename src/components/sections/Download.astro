@@ -6,13 +6,17 @@ import { site } from '@/config/site';
 <section class="section center download" id="download">
   <h2>Send your first<br />request today.</h2>
   <div class="actions">
-    <a class="primary" href={site.releases}>Download the beta <Icon name="download" size={18} /></a>
+    <a class="primary" href={site.download}>Download Wayfare <Icon name="download" size={18} /></a>
     <a href={site.repo}>Read the source</a>
   </div>
   <p>
-    Beta builds for macOS 12+ on Apple silicon, Windows 10/11 and Linux (.deb for Ubuntu 24.04+ or Debian 13+, .rpm
-    for Fedora, or AppImage). They aren't signed yet, so macOS and Windows will show a warning the first time you open
+    Free and open source. For macOS 12+ on Apple silicon, Windows 10/11 and Linux (.deb for Ubuntu 24.04+ or Debian 13+, .rpm
+    for Fedora, or AppImage). The builds aren't signed yet, so macOS and Windows will show a warning the first time you open
     Wayfare. <a class="inline" href="#faq">How to open it</a>
+  </p>
+  <p>
+    Want to try what's next? The <a class="inline" href={site.beta.href}>{site.beta.label}</a> adds updates from inside
+    the app and reopens your saved tabs.
   </p>
 </section>
 
@@ -30,7 +34,7 @@ import { site } from '@/config/site';
     flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
-    margin-top: 36px;
+    margin: 36px 0 26px;
   }
   a {
     display: inline-flex;
@@ -47,18 +51,20 @@ import { site } from '@/config/site';
     background: var(--ink);
     color: var(--on-dark);
   }
+  /* Padding on an inline link makes a 44px target without moving the lines apart. */
   .inline {
-    min-height: 44px;
-    padding: 0;
+    display: inline;
+    padding: 14px 0;
     border: 0;
     font-size: inherit;
     text-decoration: underline;
   }
   p {
     max-width: 560px;
-    margin: 26px auto 0;
+    margin: 16px auto 0;
     color: var(--muted);
     font-size: 13px;
     line-height: 1.65;
+    text-wrap: pretty;
   }
 </style>
