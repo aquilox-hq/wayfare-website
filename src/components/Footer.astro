@@ -218,4 +218,35 @@ import overlay from '@/assets/scenes/footer-overlay.svg?raw';
       padding-inline: 32px;
     }
   }
+  @media (max-width: 700px) {
+    .content {
+      margin-bottom: calc(var(--art) * 0.4 + 76px);
+    }
+    .top {
+      gap: 36px;
+    }
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr max-content;
+      gap: 24px;
+      width: 100%;
+    }
+    .columns nav {
+      font-size: 15px;
+    }
+    .columns b {
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+    /* Closer than the usual 44px, so the list reads as one group. */
+    .columns a {
+      min-height: 32px;
+    }
+    .bottom {
+      flex-direction: column;
+      gap: 0;
+      margin-top: 20px;
+      padding-top: 12px;
+    }
+  }
 </style>
