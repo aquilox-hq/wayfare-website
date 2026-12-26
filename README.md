@@ -27,12 +27,14 @@ A fast, private, open-source desktop API client for macOS, Windows and Linux. Yo
 | **Command line** | `wayfare-cli` runs a saved collection in a terminal or CI, with JSON or JUnit XML reports. |
 | **Console** | Every request as it went over the wire, redirects included. |
 | **Import and export** | Import Postman, OpenAPI 3, Bruno and cURL. Export to Postman v2.1 or Wayfare JSON, or copy as cURL. |
-| **Comfort** | Command palette, keyboard shortcuts, dark and light themes with several colour palettes. |
+| **Comfort** | Command palette, keyboard shortcuts, dark and light themes. |
 
 ## Coming soon
 
 - Load testing
 - MCP servers
+- Mock server
+- Themes as extensions
 - GraphQL, gRPC and WebSocket requests
 
 ## Download

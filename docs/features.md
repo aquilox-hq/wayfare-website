@@ -91,6 +91,8 @@ A fast, private, open-source desktop API client for macOS, Windows and Linux. Yo
 
 - Local-first: no account, no cloud and no sign-up.
 - Typed tokens and passwords are never written to saved files or history.
+- Files are kept in a `wayfare` folder: `~/Library/Application Support/wayfare` on macOS, `%AppData%/wayfare` on Windows, `~/.config/wayfare` on Linux.
+- Environment values are stored there as plain text, API keys included. The site must say so (it does in the FAQ).
 - Response bodies are shown as text and never run as code.
 - Open source under GPL-3.0.
 
@@ -99,12 +101,22 @@ A fast, private, open-source desktop API client for macOS, Windows and Linux. Yo
 - A command palette (⌘K / Ctrl K), in the top bar's search, that finds requests and tabs and runs commands.
 - A shortcut for nearly everything, all listed in Settings.
 - A dense, focused layout with a native-feeling window on each system.
-- Built in Go, so it's small and starts quickly.
+- Built in Go, so it's small and starts quickly. It uses the system's own webview instead of bundling a browser.
+- The 1.0.0 download is about 10 MB on macOS and 9 MB on Windows and as a `.deb` or `.rpm`. The AppImage is 85 MB.
+- On a Mac that is over 20 times smaller than Postman's download (212 MB on 2026-12-26).
+- TODO: the comparison's headline also says "faster" than Postman. Startup and memory are not measured yet: measure them before publishing.
 
 ## Make it yours
 
-- Dark and light themes, with several colour palettes for each.
+- Dark and light themes, or follow the system, in two built-in themes: Wayfare's own, and one inspired by JetBrains IDEs. Name only these two on the site. (The 1.1 beta still has the Apple Music and Spotify ones too, and calls this one PyCharm.)
 - Animations can be turned off.
+
+## Extensions
+
+- Extra tools are installed, updated and removed in Settings → Extensions. They are not part of the app until then.
+- Available now: the command line tool. MCP and the mock server are coming soon.
+- The two themes are built in today. More will be served as extensions, which is coming soon.
+- TODO: the "Make it yours" card already says more themes are available as extensions. No release has them yet: publish the site with that release, or say "coming soon" until then.
 
 ## Platforms
 
@@ -126,4 +138,6 @@ Label these as such until 1.1.0 is released. Everything else in this file is in 
 
 - Load testing.
 - MCP servers.
+- A mock server.
+- Themes as extensions.
 - GraphQL, gRPC and WebSocket requests.

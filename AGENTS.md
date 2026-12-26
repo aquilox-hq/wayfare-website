@@ -12,22 +12,20 @@ You write clean, simple, maintainable code. Prefer plain HTML, CSS and a little 
 
 The page has these sections, in order:
 
-1. **Hero**: nav, headline, download card and the app window between two layers of pixel art
-2. **Why Wayfare**: requests as YAML files, and the Go core
-3. **Features** (`#features`): eight cards, most with a small mock UI
-4. **How it compares** (`#compare`): overview table of Wayfare, Postman and Bruno
-5. **And more**: four text cards
-6. **Test runner** (`#test-runner`): the runner, and `wayfare-cli` (`#command-line`)
-7. **Roadmap** (`#roadmap`): one line on what is planned, labelled "Planned"
-8. **Your data** (`#your-data`): storage folders and the plain-text warning
-9. **FAQ** (`#faq`)
-10. **Download** (`#download`)
-11. **Footer**: links and the animated pixel scene
+1. **Hero**: nav, headline, download card and the app window between two layers of a lightly pixelated landscape
+2. **Features** (`#features`): eleven cards, each with a small mock UI. Only what is in the stable release, apart from themes as extensions, labelled as coming soon
+3. **How it compares** (`#compare`): the pitch, three cards and a table of Wayfare, Postman and Bruno
+4. **Extensions** (`#extensions`): the app's Extensions screen, listing the command line tool, the JetBrains theme and what is coming, each with its status
+5. **Test runner** (`#test-runner`)
+6. **Command line** (`#cli`): `wayfare-cli`, with a CI example
+7. **FAQ** (`#faq`)
+8. **Download** (`#download`)
+9. **Footer**: links and the scene: a high-resolution picture of a planet at sunrise, with an animated SVG request travelling over it
 
 ### Content rules
 
 - Claim only what `docs/features.md` lists. Items under "Coming soon" must be labelled as such.
-- **No third-party trademarks for colour palettes.** The app names them after PyCharm, Apple Music and Spotify; on the site, say "several colour palettes".
+- **Theme names:** name only the default theme and the JetBrains one, in the "Make it yours" card and the "JetBrains theme" row in Extensions, as plain text, with the note under Extensions that Wayfare isn't affiliated with JetBrains: no logos. Don't name the app's Apple Music and Spotify palettes. More themes will come as extensions: label them as coming soon.
 - **No promises about the future of storage:** don't say that everything stays on the computer. Collaboration may come later. Say where files are kept today.
 - **Unsigned builds:** the builds, stable ones included, are not signed yet, so macOS and Windows show a warning. The Download or FAQ section must say so.
 - **Stable and beta:** the stable release is the main focus, and every download button goes to it. The beta is linked only in the Download section, the footer and the FAQ, and anything not in the stable release is labelled with the beta that has it. Update `beta` in `src/config/site.ts` and the beta links in `README.md` with each beta.
@@ -94,14 +92,14 @@ npx astro check        # type-check .astro and .ts files
 
 ```txt
 src/
-  assets/scenes/       hero and footer pixel art
+  assets/scenes/       the hero landscape (back and front layers, drawn at half size and scaled up), the footer picture and its animated overlay
   components/
     ui/                AppWindow, Eyebrow, Icon
-    sections/          one component per page section: Hero, Why, Features, Compare, Details, TestRunner, Roadmap, YourData, Faq, Download
+    sections/          one component per page section: Hero, Features, Compare, Extensions, TestRunner, Cli, Faq, Download
     Logo.astro         the Wayfare mark
     Footer.astro
   config/site.ts       site name, tagline, description, URL, store link, repo and download links, nav and footer links
-  data/features.ts     repeated card copy
+  data/compare.ts      the comparison table
   layouts/BaseLayout.astro   <head>, SEO and Open Graph tags, fonts, skip link
   pages/
     index.astro        composes the sections
