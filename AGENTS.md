@@ -17,7 +17,7 @@ The page has these sections, in order:
 3. **Features** (`#features`): eight cards, most with a small mock UI
 4. **How it compares** (`#compare`): overview table of Wayfare, Postman and Bruno
 5. **And more**: four text cards
-6. **Test runner** (`#test-runner`)
+6. **Test runner** (`#test-runner`): the runner, and `wayfare-cli` (`#command-line`)
 7. **Roadmap** (`#roadmap`): one line on what is planned, labelled "Planned"
 8. **Your data** (`#your-data`): storage folders and the plain-text warning
 9. **FAQ** (`#faq`)
@@ -28,7 +28,8 @@ The page has these sections, in order:
 
 - Claim only what `docs/features.md` lists. Items under "Coming soon" must be labelled as such.
 - **No third-party trademarks for colour palettes.** The app names them after PyCharm, Apple Music and Spotify; on the site, say "several colour palettes".
-- **Beta status:** the builds are not signed yet, so macOS and Windows show a warning. The Install or FAQ section must say so.
+- **Unsigned builds:** the builds, stable ones included, are not signed yet, so macOS and Windows show a warning. The Download or FAQ section must say so.
+- **Stable and beta:** the stable release is the main focus, and every download button goes to it. The beta is linked only in the Download section, the footer and the FAQ, and anything not in the stable release is labelled with the beta that has it. Update `beta` in `src/config/site.ts` and the beta links in `README.md` with each beta.
 - Platforms: macOS 12+ on Apple silicon (do not imply Intel support), Windows 10/11, Linux (`.deb`, `.rpm`, AppImage).
 
 ---

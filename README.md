@@ -4,7 +4,7 @@
 
 A fast, private, open-source desktop API client for macOS, Windows and Linux. Your requests, environments and history stay on your computer. No account, no cloud, no sign-up.
 
-**[Website](https://wayfare.aquilox.com)** · **[Download the beta](https://github.com/aquilox-hq/wayfare/releases)** · **[App source](https://github.com/aquilox-hq/wayfare)**
+**[Website](https://wayfare.aquilox.com)** · **[Download](https://github.com/aquilox-hq/wayfare/releases/latest)** · **[1.1 beta](https://github.com/aquilox-hq/wayfare/releases/tag/v1.1.0-beta.1)** · **[App source](https://github.com/aquilox-hq/wayfare)**
 
 > This repository holds the Wayfare website. The app lives in [aquilox-hq/wayfare](https://github.com/aquilox-hq/wayfare).
 
@@ -22,8 +22,9 @@ A fast, private, open-source desktop API client for macOS, Windows and Linux. Yo
 | **Requests** | Every HTTP method including `QUERY`. JSON, text, form, file and binary bodies. `{{variables}}`. Bearer, Basic, API key and OAuth 2.0 client credentials. |
 | **Responses** | Timing breakdown, JSONPath filtering, search, previews for images, PDFs and HTML, a hex view, and bodies up to 200 MB. |
 | **Organisation** | Collections, folders, tabs, history and shared environments. |
-| **Scripts and tests** | JavaScript with the `wa.*` API, in a sandbox. Postman `pm.*` scripts run as they are. |
+| **Scripts and tests** | JavaScript with the `wa.*` API, in a sandbox. Most Postman `pm.*` scripts run as they are. |
 | **Collection runner** | Iterations, delays, a live log and JSON or JUnit XML export for CI. |
+| **Command line** | `wayfare-cli` runs a saved collection in a terminal or CI, with JSON or JUnit XML reports. |
 | **Console** | Every request as it went over the wire, redirects included. |
 | **Import and export** | Import Postman, OpenAPI 3, Bruno and cURL. Export to Postman v2.1 or Wayfare JSON, or copy as cURL. |
 | **Comfort** | Command palette, keyboard shortcuts, dark and light themes with several colour palettes. |
@@ -32,10 +33,11 @@ A fast, private, open-source desktop API client for macOS, Windows and Linux. Yo
 
 - Load testing
 - MCP servers
+- GraphQL, gRPC and WebSocket requests
 
 ## Download
 
-Get the latest beta from [Releases](https://github.com/aquilox-hq/wayfare/releases).
+Get the [stable release](https://github.com/aquilox-hq/wayfare/releases/latest) or the [1.1 beta](https://github.com/aquilox-hq/wayfare/releases/tag/v1.1.0-beta.1).
 
 | Platform | Supported |
 | --- | --- |
@@ -43,7 +45,7 @@ Get the latest beta from [Releases](https://github.com/aquilox-hq/wayfare/releas
 | Windows | 10 and 11 |
 | Linux | `.deb` (Ubuntu 24.04+, Debian 13+), `.rpm` (Fedora), AppImage |
 
-**Beta notice:** the builds aren't signed yet, so macOS and Windows show a warning the first time you open Wayfare.
+**Unsigned builds:** the builds aren't signed yet, so macOS and Windows show a warning the first time you open Wayfare.
 
 ## Your data
 
