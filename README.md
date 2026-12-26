@@ -2,7 +2,7 @@
 
 # Wayfare
 
-A fast, private, open-source desktop API client for macOS, Windows and Linux. Your requests, environments and history stay on your computer. No account, no cloud, no sign-up.
+A fast, private, open-source desktop API client for macOS, Windows and Linux. Your requests are plain files you can read, diff and keep in git. No account, no cloud, no sign-up.
 
 **[Website](https://wayfare.aquilox.com)** · **[Download](https://github.com/aquilox-hq/wayfare/releases/latest)** · **[1.1 beta](https://github.com/aquilox-hq/wayfare/releases/tag/v1.1.0-beta.1)** · **[App source](https://github.com/aquilox-hq/wayfare)**
 
@@ -49,7 +49,7 @@ Get the [stable release](https://github.com/aquilox-hq/wayfare/releases/latest) 
 
 ## Your data
 
-Everything is kept in a `wayfare` folder on your computer:
+Requests, environments, history and runs are kept in a `wayfare` folder on your computer:
 
 | Platform | Folder |
 | --- | --- |

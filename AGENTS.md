@@ -6,7 +6,7 @@ You write clean, simple, maintainable code. Prefer plain HTML, CSS and a little 
 
 ## Project Overview
 
-**Wayfare** is a fast, private, open-source (GPL-3.0) desktop API client for macOS, Windows and Linux. Requests, environments and history stay on the user's computer. This repo is its **one-page product landing site**, built with Astro. The app itself lives in a separate repo.
+**Wayfare** is a fast, private, open-source (GPL-3.0) desktop API client for macOS, Windows and Linux. This repo is its **one-page product landing site**, built with Astro. The app itself lives in a separate repo.
 
 [docs/features.md](docs/features.md) is the source for all product copy. Read it before writing or changing copy.
 
@@ -28,6 +28,7 @@ The page has these sections, in order:
 
 - Claim only what `docs/features.md` lists. Items under "Coming soon" must be labelled as such.
 - **No third-party trademarks for colour palettes.** The app names them after PyCharm, Apple Music and Spotify; on the site, say "several colour palettes".
+- **No promises about the future of storage:** don't say that everything stays on the computer. Collaboration may come later. Say where files are kept today.
 - **Unsigned builds:** the builds, stable ones included, are not signed yet, so macOS and Windows show a warning. The Download or FAQ section must say so.
 - **Stable and beta:** the stable release is the main focus, and every download button goes to it. The beta is linked only in the Download section, the footer and the FAQ, and anything not in the stable release is labelled with the beta that has it. Update `beta` in `src/config/site.ts` and the beta links in `README.md` with each beta.
 - Platforms: macOS 12+ on Apple silicon (do not imply Intel support), Windows 10/11, Linux (`.deb`, `.rpm`, AppImage).

@@ -10,9 +10,9 @@ const beta = { label: '1.1 beta', href: `${releases}/tag/v1.1.0-beta.1` };
 export const site = {
   name: 'Wayfare',
   title: 'Wayfare: a private, open-source desktop API client',
-  tagline: 'The open-source API client that stays on your own computer.',
+  tagline: 'The open-source API client for your desktop and your CI.',
   description:
-    'A fast, private, open-source desktop API client for macOS, Windows and Linux. Your requests, environments and history stay on your computer.',
+    'A fast, private, open-source desktop API client for macOS, Windows and Linux. Your requests are plain files you can read, diff and keep in git.',
   author: 'Amit Chaudhary',
   repo,
   releases,
