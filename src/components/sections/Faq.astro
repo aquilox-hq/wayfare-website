@@ -1,80 +1,170 @@
 ---
 import Eyebrow from '../ui/Eyebrow.astro';
+import Icon from '../ui/Icon.astro';
 import { site } from '@/config/site';
 ---
 
 <section class="section" id="faq">
-  <div class="wrap">
-    <div class="center">
+  <div class="wrap columns">
+    <div class="intro">
       <Eyebrow>FAQ</Eyebrow>
-      <h2 class="h2">Before you download</h2>
+      <h2 class="h2">Frequently asked questions</h2>
+      <p>
+        For anything not covered here, <a href={`${site.repo}/issues/new/choose`}>open an issue on GitHub</a>.
+      </p>
     </div>
     <div class="list">
       <details>
-        <summary>Why does my computer warn me?</summary>
+        <summary>Is Wayfare free, and is an account required?<Icon name="chevron-down" size={18} /></summary>
         <p>
-          The builds aren't signed yet. On macOS, open Wayfare once, then allow it under System Settings → Privacy
-          &amp; Security → Open Anyway. On Windows, choose More info → Run anyway. Windows also needs the WebView2
-          runtime, which Windows 11 includes.
+          Wayfare is free and does not require an account. It is open source under GPL-3.0, and <a href={site.repo}>the source code is on GitHub</a>.
         </p>
       </details>
       <details>
-        <summary>Can I move over from Postman?</summary>
+        <summary>Which operating systems are supported?<Icon name="chevron-down" size={18} /></summary>
+        <ul>
+          <li>macOS 12 or later, on Apple silicon. Intel processors are not supported.</li>
+          <li>Windows 10 and 11.</li>
+          <li>Linux: .deb for Ubuntu 24.04+ and Debian 13+, .rpm for Fedora, and an AppImage.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Can I import my work from Postman?<Icon name="chevron-down" size={18} /></summary>
         <p>
-          Yes. Import your collections and environments, and most pm.* scripts run as they are. Scripts that use
-          pm.sendRequest or require() don't. Folder and collection scripts, collection variables and GraphQL bodies are
-          left out, and Wayfare tells you what it couldn't bring over.
+          Yes. Wayfare imports Postman collections and environments, and most pm.* scripts run as they are. Scripts that
+          use pm.sendRequest or require() do not. Folder and collection scripts, collection variables and GraphQL bodies
+          are left out, and Wayfare lists what it could not import.
         </p>
       </details>
       <details>
-        <summary>Does it support GraphQL, gRPC or WebSocket?</summary>
+        <summary>Are GraphQL, gRPC and WebSocket supported?<Icon name="chevron-down" size={18} /></summary>
         <p>Not yet. Wayfare sends HTTP requests today. GraphQL, gRPC and WebSocket are planned.</p>
       </details>
       <details>
-        <summary>Can I run my tests in CI?</summary>
+        <summary>Where are files and API keys stored?<Icon name="chevron-down" size={18} /></summary>
+        <p>Requests, environments, history and test runs are stored in a <code>wayfare</code> folder on your computer:</p>
+        <ul>
+          <li>macOS: <code>~/Library/Application Support/wayfare</code></li>
+          <li>Windows: <code>%AppData%/wayfare</code></li>
+          <li>Linux: <code>~/.config/wayfare</code></li>
+        </ul>
+        <p>
+          Environment values, including API keys, are stored as plain text and are not encrypted. Values marked as secret
+          are hidden on screen and left out of exports. Take care before adding this folder to git.
+        </p>
+      </details>
+      <details id="open-warning">
+        <summary>Why does my system show a security warning?<Icon name="chevron-down" size={18} /></summary>
+        <p>The builds are not signed yet, so macOS and Windows show a warning the first time.</p>
+        <ul>
+          <li>macOS: open Wayfare once, then choose System Settings → Privacy &amp; Security → Open Anyway.</li>
+          <li>Windows: choose More info → Run anyway. The WebView2 runtime is also needed, which Windows 11 includes.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Can tests run in a CI pipeline?<Icon name="chevron-down" size={18} /></summary>
         <p>
           Yes, with wayfare-cli. It runs a saved collection without the app and exits with an error when a test fails.
           The <a href={site.cliGuide}>command line guide</a> has examples for GitHub Actions and GitLab.
         </p>
       </details>
       <details>
-        <summary>Does it update itself?</summary>
+        <summary>Does Wayfare update itself?<Icon name="chevron-down" size={18} /></summary>
         <p>
-          From the <a href={site.beta.href}>{site.beta.label}</a>, yes: on macOS, Windows and with the AppImage, it
-          downloads a new version when you ask and restarts into it. With the .deb and .rpm it tells you, and you install
-          it yourself. It looks on GitHub at start and once a day, which you can turn off in Settings → About. Version 1.0
-          doesn't update itself: new versions are on the <a href={site.releases}>releases page</a>.
+          Version 1.0 does not. New versions are published on the <a href={site.releases}>releases page</a>. The <a href={site.beta.href}>{site.beta.label}</a> can
+          update itself on macOS, Windows and with the AppImage. It checks GitHub at start and once a day, which can be
+          turned off in Settings.
         </p>
-      </details>
-      <details>
-        <summary>Where do I report a bug?</summary>
-        <p>Open a <a href={`${site.repo}/issues/new/choose`}>bug report on GitHub</a>.</p>
       </details>
     </div>
   </div>
 </section>
 
 <style>
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    gap: 72px;
+    align-items: start;
+  }
+  .intro {
+    position: sticky;
+    top: 48px;
+  }
+  .h2 {
+    font-size: clamp(36px, 3.6vw, 50px);
+    line-height: 1.1;
+  }
+  .intro p {
+    margin-top: 18px;
+    padding: 0;
+  }
   .list {
-    max-width: 760px;
-    margin: 44px auto 0;
+    border-top: 1px solid var(--line-strong);
   }
   details {
     border-bottom: 1px solid var(--line-strong);
+    scroll-margin-top: 24px;
   }
   summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
     min-height: 44px;
-    padding: 16px 0;
+    padding: 20px 0;
+    font-size: 16.5px;
     font-weight: 600;
+    list-style: none;
     cursor: pointer;
   }
-  p {
-    padding-bottom: 18px;
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary :global(svg) {
+    flex: none;
     color: var(--muted);
-    font-size: 14px;
+    transition: rotate 0.2s;
+  }
+  [open] summary :global(svg) {
+    rotate: 180deg;
+  }
+  p,
+  ul {
+    max-width: 640px;
+    margin: 0;
+    padding: 0 0 20px;
+    color: var(--muted);
+    font-size: 15px;
     line-height: 1.65;
+  }
+  ul {
+    padding-left: 18px;
+  }
+  p + ul {
+    margin-top: -10px;
+  }
+  code {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    overflow-wrap: anywhere;
   }
   a {
     text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 1000px) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
+    .intro {
+      position: static;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    summary :global(svg) {
+      transition: none;
+    }
   }
 </style>
