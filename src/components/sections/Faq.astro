@@ -13,7 +13,7 @@ import { site } from '@/config/site';
       <details>
         <summary>Why does my computer warn me?</summary>
         <p>
-          The beta builds aren't signed yet. On macOS, open Wayfare once, then allow it under System Settings → Privacy
+          The builds aren't signed yet. On macOS, open Wayfare once, then allow it under System Settings → Privacy
           &amp; Security → Open Anyway. On Windows, choose More info → Run anyway. Windows also needs the WebView2
           runtime, which Windows 11 includes.
         </p>
@@ -21,8 +21,9 @@ import { site } from '@/config/site';
       <details>
         <summary>Can I move over from Postman?</summary>
         <p>
-          Yes. Import your collections and environments, and your pm.* scripts run as they are. GraphQL bodies are left
-          out of an import.
+          Yes. Import your collections and environments, and most pm.* scripts run as they are. Scripts that use
+          pm.sendRequest or require() don't. Folder and collection scripts, collection variables and GraphQL bodies are
+          left out, and Wayfare tells you what it couldn't bring over.
         </p>
       </details>
       <details>
@@ -30,8 +31,20 @@ import { site } from '@/config/site';
         <p>Not yet. Wayfare sends HTTP requests today. GraphQL, gRPC and WebSocket are planned.</p>
       </details>
       <details>
+        <summary>Can I run my tests in CI?</summary>
+        <p>
+          Yes, with wayfare-cli. It runs a saved collection without the app and exits with an error when a test fails.
+          The <a href={site.cliGuide}>command line guide</a> has examples for GitHub Actions and GitLab.
+        </p>
+      </details>
+      <details>
         <summary>Does it update itself?</summary>
-        <p>Not yet. New betas are published on the <a href={site.releases}>releases page</a>, with their notes.</p>
+        <p>
+          From the <a href={site.beta.href}>{site.beta.label}</a>, yes: on macOS, Windows and with the AppImage, it
+          downloads a new version when you ask and restarts into it. With the .deb and .rpm it tells you, and you install
+          it yourself. It looks on GitHub at start and once a day, which you can turn off in Settings → About. Version 1.0
+          doesn't update itself: new versions are on the <a href={site.releases}>releases page</a>.
+        </p>
       </details>
       <details>
         <summary>Where do I report a bug?</summary>
