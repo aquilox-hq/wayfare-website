@@ -14,7 +14,7 @@ This covers the website in this repository. The Wayfare app has its own reposito
 | Runtime | Node 22.23.4 or later, npm |
 | Hosting | GitHub Pages at [wayfare.aquilox.com](https://wayfare.aquilox.com) |
 
-Astro is the only dependency. There is no UI framework, Tailwind or CSS-in-JS.
+Astro is the only runtime dependency. `@astrojs/check` and `typescript` are dev dependencies, for `npx astro check`. There is no UI framework, Tailwind or CSS-in-JS.
 
 The app itself is built with Go, Wails v3, SolidJS and Tailwind CSS.
 
