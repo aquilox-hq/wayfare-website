@@ -74,11 +74,12 @@ const history = [
         <div class="mock tree" aria-hidden="true">
           <div><b class="green">GET</b> {'{{base_url}}/posts'}</div>
           <div class="muted">token <span class="plain">··········</span></div>
-          <div class="muted">Active: <span class="orange">staging</span></div>
+          <div class="muted">Active: <span class="alert">production</span></div>
+          <div class="protected"><Icon name="send" size={13} />Send to production</div>
         </div>
         <div>
           <h3>Environments</h3>
-          <p>Fill <code>{'{{variables}}'}</code> from environments shared across every collection. Secret values stay hidden on screen and are left out of exports.</p>
+          <p>Fill <code>{'{{variables}}'}</code> from environments shared across every collection. Secret values stay hidden on screen and are left out of exports. Protect one, such as production, and Send turns red and names it.</p>
         </div>
       </article>
 
@@ -91,7 +92,7 @@ const history = [
         </div>
         <div>
           <h3>Scripts and tests</h3>
-          <p>Run JavaScript before a request and test the response after it with the wa.* API. Postman's pm.* scripts run as they are, in a sandbox with a 5-second limit.</p>
+          <p>Run JavaScript before a request and test the response after it with the wa.* API. Most Postman pm.* scripts run as they are. All run in a sandbox with a 5-second limit.</p>
         </div>
       </article>
 
@@ -128,7 +129,7 @@ const history = [
         <div class="mock keys" aria-hidden="true"><kbd>Ctrl K</kbd><i class="swatch light"></i><i class="swatch"></i></div>
         <div>
           <h3>Keyboard first</h3>
-          <p>Do most things from the command palette, with a shortcut for nearly everything. Dark and light themes, with several colour palettes for each.</p>
+          <p>Find requests and run commands from one search, with a shortcut for nearly everything. Dark and light themes, with several colour palettes for each.</p>
         </div>
       </article>
     </div>
@@ -252,6 +253,20 @@ const history = [
   }
   .orange {
     color: var(--orange);
+  }
+  .alert {
+    color: var(--red);
+  }
+  .protected {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 10px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    background: var(--red);
+    color: var(--navy-deep);
+    font: 600 12px/1.5 var(--font-sans);
   }
   .in1 {
     padding-left: 14px;

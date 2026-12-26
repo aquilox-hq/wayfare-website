@@ -1,5 +1,6 @@
 ---
 import Icon from '../ui/Icon.astro';
+import { site } from '@/config/site';
 
 const points = ['A live log while it runs, then a results page', 'Test history keeps your last 50 runs', 'Export any run as JSON or JUnit XML', 'Up to 5,000 requests in a run'];
 const results = [
@@ -7,6 +8,11 @@ const results = [
   { method: 'GET', name: 'Get Post', status: '200 OK', time: '211 ms', passed: true },
   { method: 'GET', name: 'Get Posts', status: '200 OK', time: '230 ms', passed: true },
   { method: 'GET', name: 'Filter', status: '404 Not Found', time: '170 ms', passed: false },
+];
+const cliResults = [
+  { method: 'POST', name: '01 Log in', status: '200', passed: true },
+  { method: 'POST', name: 'Create a user', status: '500', passed: false },
+  { method: 'GET', name: 'List users', status: '200', passed: true },
 ];
 ---
 
@@ -42,6 +48,37 @@ const results = [
         <span class="exports"><span>Export JSON</span><span>Export JUnit</span></span>
       </div>
     </div>
+
+    <div class="cli" id="command-line">
+      <div class="text">
+        <h3>The same tests,<br />in your pipeline</h3>
+        <p>
+          wayfare-cli runs a saved collection without the app, in a terminal or in CI. When a test fails it exits with an
+          error, so the job stops. It writes JUnit or JSON reports, and reads secrets from your CI's variables.
+        </p>
+        <p>
+          Install it from Settings → Extensions, or download it for Linux, macOS or Windows. It needs nothing else
+          installed.
+        </p>
+        <a class="guide" href={site.cliGuide}>Read the command line guide <Icon name="arrow-up-right" size={16} /></a>
+      </div>
+      <div class="report" role="img" aria-label="wayfare-cli running a collection in a terminal: 2 requests passed, 1 failed">
+        <div class="command"><span class="muted">$</span> wayfare-cli run "My Shop" --env Staging -o report.xml</div>
+        {
+          cliResults.map(({ method, name, status, passed }) => (
+            <div class:list={['result', { failed: !passed }]}>
+              <span class="mark"><Icon name={passed ? 'check' : 'x'} size={14} /></span>
+              <b class={method.toLowerCase()}>{method}</b>
+              <span class="name">{name}</span>
+              <span class="mark">{status}</span>
+            </div>
+          ))
+        }
+        <div class="reason">status is 201: expected 500 to equal 201</div>
+        <div class="muted">2 passed, 1 failed. 3 of 4 tests passed.</div>
+        <div class="muted">Report: report.xml</div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -62,6 +99,41 @@ const results = [
   .text {
     flex: 1 1 420px;
     min-width: 0;
+  }
+  .cli {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px;
+    min-width: 0;
+    padding-top: 48px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  h3 {
+    font-size: clamp(32px, 3.4vw, 44px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  .guide {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 48px;
+    margin-top: 24px;
+    padding: 0 22px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .command {
+    padding-bottom: 12px;
+    overflow-wrap: anywhere;
+  }
+  .reason {
+    padding: 12px 8px;
+    color: var(--red);
   }
   .icon {
     display: flex;
