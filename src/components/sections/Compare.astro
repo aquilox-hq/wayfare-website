@@ -1,34 +1,93 @@
 ---
 import Eyebrow from '../ui/Eyebrow.astro';
+import Icon from '../ui/Icon.astro';
+import Logo from '../Logo.astro';
 import { comparison, tools } from '@/data/compare';
+
+// Mac downloads in MB on 2026-12-26: Wayfare 1.0.0 is 9.6, Postman 212 and Bruno 4.4.0 175. Measure them again with each
+// release. The bars are drawn to scale.
+const sizes = [
+  { name: 'Wayfare', mb: 10 },
+  { name: 'Bruno', mb: 175 },
+  { name: 'Postman', mb: 210 },
+];
 ---
 
 <section class="section" id="compare">
   <div class="wrap">
     <div class="center">
       <Eyebrow>How it compares</Eyebrow>
-      <h2 class="h2">Wayfare, Postman<br />and Bruno</h2>
+      <h2 class="h2">Faster and <mark>20x smaller</mark><br />than Postman</h2>
       <p class="sub">
-        Wayfare is for people who want their requests as files on their own computer, with no account. Bruno shares
-        that idea; Postman is built around its cloud.
+        Extensible and open source, with your requests as files and no account to create. Here's how Wayfare
+        compares with Postman and Bruno.
       </p>
     </div>
+    <ul class="pitch">
+      <li>
+        <div class="visual sizes" aria-hidden="true">
+          {
+            sizes.map(({ name, mb }) => (
+              <div class="size">
+                <span>{name}</span>
+                <b>{mb} MB</b>
+                <i style={`width: ${(mb / 210) * 100}%`} />
+              </div>
+            ))
+          }
+        </div>
+        <h3>10 MB, not 210</h3>
+        <p>Wayfare's Mac download next to Postman's. Bruno's is about 175 MB.</p>
+      </li>
+      <li>
+        <div class="visual layers" aria-hidden="true">
+          <span class="layer core"><Icon name="go" size={26} />Compiled core</span>
+          <span class="layer"><Icon name="app-window" size={16} />Your system's webview</span>
+          <span class="layer gone"><Icon name="x" size={16} />Bundled browser</span>
+        </div>
+        <h3>Quick by design</h3>
+        <p>A compiled Go core and your system's own webview, with no browser packed inside.</p>
+      </li>
+      <li>
+        <div class="visual tools" aria-hidden="true">
+          <span class="tool main"><Logo height={12} /></span>
+          <span class="tool on"><Icon name="terminal" size={20} /></span>
+          <span class="tool slot">+</span>
+          <span class="tool slot">+</span>
+        </div>
+        <h3>Extensible</h3>
+        <p>Start small, then add tools such as the command line runner when you need them.</p>
+      </li>
+    </ul>
     <div class="scroll" tabindex="0" role="region" aria-labelledby="compare-caption">
       <table>
         <caption id="compare-caption">Wayfare compared with Postman and Bruno, checked December 2026</caption>
         <thead>
           <tr>
             <td></td>
-            {tools.map((tool, i) => <th scope="col" class:list={{ own: i === 0 }}>{tool}</th>)}
+            {
+              tools.map((tool, i) => (
+                <th scope="col" class:list={{ own: i === 0 }}>
+                  {i === 0 && <Logo height={13} />}
+                  <span class:list={{ hidden: i === 0 }}>{tool}</span>
+                </th>
+              ))
+            }
           </tr>
         </thead>
         <tbody>
           {
-            comparison.map(({ label, cells }) => (
-              <tr>
+            comparison.map(({ label, edge, cells }) => (
+              <tr class:list={{ edge }}>
                 <th scope="row">{label}</th>
-                {cells.map((cell, i) => (
-                  <td class:list={{ own: i === 0, planned: cell === 'Planned' }}>{cell}</td>
+                {cells.map(({ text, mark }, i) => (
+                  <td class:list={{ own: i === 0 }}>
+                    <span class:list={['cell', mark]}>
+                      {mark === 'yes' && <i><Icon name="check" size={13} /></i>}
+                      {mark === 'no' && <i><Icon name="x" size={13} /></i>}
+                      <span>{text}</span>
+                    </span>
+                  </td>
                 ))}
               </tr>
             ))
@@ -36,30 +95,150 @@ import { comparison, tools } from '@/data/compare';
         </tbody>
       </table>
     </div>
+    <p class="legend"><i></i>Where Wayfare has an edge over Postman, Bruno or both</p>
     <p class="note">Checked against Postman's and Bruno's own docs in December 2026. Their features may have changed since.</p>
   </div>
 </section>
 
 <style>
+  /* A marker stroke, in the green of the rows below. */
+  mark {
+    padding: 0 0.12em;
+    background: linear-gradient(90deg, #8fe3b6, #c4eed8) 0 76% / 100% 34% no-repeat;
+    color: inherit;
+    white-space: nowrap;
+  }
   .sub {
     max-width: 560px;
   }
+  .pitch {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 1040px;
+    margin: 44px auto 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pitch li {
+    padding: 10px 10px 24px;
+    border-radius: 28px;
+    background: var(--surface);
+    box-shadow:
+      0 18px 44px rgba(40, 50, 110, 0.1),
+      0 0 0 1px rgba(14, 26, 63, 0.05);
+  }
+  .pitch h3 {
+    margin: 22px 14px 0;
+    font-size: 26px;
+    line-height: 1.15;
+  }
+  .pitch p {
+    margin: 8px 14px 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .visual {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    height: 196px;
+    padding: 20px;
+    border-radius: 20px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .sizes {
+    background: linear-gradient(150deg, #bfeed5 0%, #e2f6ea 55%, #eaf0ff 100%);
+  }
+  .size {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 5px;
+  }
+  .size i {
+    grid-column: 1 / -1;
+    height: 12px;
+    border-radius: 6px;
+    background: rgba(14, 26, 63, 0.22);
+  }
+  .size:first-child i {
+    background: var(--method-get);
+  }
+  .layers {
+    background: linear-gradient(150deg, #c5d3ff 0%, #e4e6fc 55%, #f3e7ee 100%);
+  }
+  .layer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 6px 16px rgba(40, 50, 110, 0.12);
+  }
+  .core {
+    background: linear-gradient(120deg, var(--navy-top), var(--navy));
+    color: var(--on-dark);
+  }
+  .core :global(svg) {
+    color: var(--go-blue);
+  }
+  .gone {
+    border: 1px dashed rgba(14, 26, 63, 0.35);
+    background: none;
+    box-shadow: none;
+    color: var(--body-soft);
+    text-decoration: line-through;
+  }
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-content: center;
+    background: linear-gradient(150deg, #ffd2b3 0%, #fde6d6 50%, #f0e4fa 100%);
+  }
+  .tool {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 68px;
+    border-radius: 16px;
+  }
+  .main {
+    grid-column: 1 / -1;
+    background: linear-gradient(120deg, var(--navy-top), var(--navy));
+    box-shadow: 0 10px 24px rgba(40, 50, 110, 0.22);
+    color: var(--on-dark);
+  }
+  .on {
+    background: var(--surface);
+    box-shadow: 0 6px 16px rgba(120, 70, 30, 0.16);
+  }
+  .slot {
+    border: 1.5px dashed rgba(14, 26, 63, 0.3);
+    color: var(--body-soft);
+    font-size: 20px;
+    font-weight: 400;
+  }
   .scroll {
-    max-width: 960px;
+    max-width: 1040px;
     margin: 44px auto 0;
     overflow-x: auto;
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    background: var(--surface);
   }
   table {
     width: 100%;
-    min-width: 640px;
-    border-collapse: collapse;
+    min-width: 720px;
+    border-collapse: separate;
+    border-spacing: 0;
     font-size: 14px;
     line-height: 1.5;
   }
-  caption {
+  caption,
+  .hidden {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -68,41 +247,137 @@ import { comparison, tools } from '@/data/compare';
   }
   th,
   td {
-    padding: 16px 20px;
+    padding: 17px 22px;
     text-align: left;
-    vertical-align: top;
-  }
-  tbody tr {
-    border-top: 1px solid var(--line-soft);
+    vertical-align: middle;
   }
   thead th {
+    padding-block: 22px;
     font: 400 22px/1.2 var(--font-serif);
+  }
+  tbody th,
+  tbody td {
+    border-top: 1px solid var(--line-strong);
   }
   tbody th {
     position: sticky;
+    z-index: 1;
     left: 0;
-    width: 26%;
-    background: var(--surface);
+    width: 25%;
+    padding-left: 18px;
+    background: var(--bg);
     color: var(--ink);
     font-weight: 600;
   }
   td {
-    width: 24.6%;
-    color: var(--muted);
+    width: 25%;
+    color: var(--body-soft);
   }
+  /* Wayfare's column is one navy panel, from its name down to the last row. */
   .own {
-    background: var(--surface-warm);
-    color: var(--ink);
+    background: var(--navy);
+    color: var(--on-dark);
     font-weight: 500;
   }
-  td.planned {
+  thead .own {
+    border-radius: 24px 24px 0 0;
+    background: linear-gradient(180deg, var(--navy-top), var(--navy));
+  }
+  tbody .own {
+    border-top-color: var(--navy-line);
+  }
+  tbody tr:last-child .own {
+    border-radius: 0 0 24px 24px;
+  }
+  /* One green fade across the row, from the left. Each cell paints its quarter, so the label can stay opaque while the
+     table scrolls under it. Wayfare's own column stays one colour. */
+  .edge th,
+  .legend i {
+    background: linear-gradient(90deg, #cbeedb, #d5f0e3);
+  }
+  .edge td:nth-child(3) {
+    background: linear-gradient(90deg, #e0f2eb, #eaf4f3);
+  }
+  .edge td:nth-child(4) {
+    background: linear-gradient(90deg, #eaf4f3, var(--bg));
+  }
+  .legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .legend i {
+    flex: none;
+    width: 22px;
+    height: 14px;
+    border: 1px solid #a9dcc1;
+    border-radius: 4px;
+  }
+  .cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cell i {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(11, 122, 69, 0.12);
+    color: var(--method-get);
+  }
+  .no i {
+    background: var(--surface-chip);
+    color: var(--muted);
+  }
+  .own i {
+    background: var(--green);
+    color: var(--navy);
+  }
+  .soon > span {
+    padding: 1px 12px;
+    border: 1px solid var(--peach-badge-line);
+    border-radius: 999px;
+    background: var(--peach-badge);
     color: var(--accent);
+    font-size: 12px;
     font-weight: 600;
   }
   .note {
-    margin-top: 16px;
+    margin-top: 24px;
     color: var(--muted);
     font-size: 13px;
     text-align: center;
+  }
+  @media (max-width: 700px) {
+    .pitch {
+      grid-template-columns: 1fr;
+    }
+    /* Narrow enough that Postman's column shows, so it's clear the table scrolls. */
+    table {
+      min-width: 570px;
+      font-size: 13px;
+    }
+    th,
+    td {
+      padding: 14px;
+    }
+    tbody th {
+      width: 112px;
+      padding: 14px 10px;
+    }
+    thead th {
+      font-size: 19px;
+    }
+    .cell {
+      gap: 8px;
+    }
   }
 </style>
