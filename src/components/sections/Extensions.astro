@@ -1,0 +1,426 @@
+---
+import Eyebrow from '../ui/Eyebrow.astro';
+import Icon from '../ui/Icon.astro';
+
+// The app's Settings, with what is planned added to its Extensions list. Keep the labels in step with docs/features.md.
+const settings = [
+  { icon: 'blocks', name: 'Extensions' },
+  { icon: 'sun', name: 'Appearance' },
+  { icon: 'send', name: 'Requests' },
+  { icon: 'keyboard', name: 'Shortcuts' },
+  { icon: 'info', name: 'About' },
+] as const;
+const extensions = [
+  { icon: 'palette', tags: 'featured themes', name: 'JetBrains theme', text: 'Dark and light colours, inspired by JetBrains IDEs.', status: 'Uninstall', installed: true },
+  { icon: 'terminal', tags: 'featured', name: 'Command line tool', text: 'Runs a saved collection in a terminal or a CI pipeline.', status: 'Uninstall', installed: true, href: '#cli' },
+  { icon: 'plug', tags: 'ai', name: 'MCP', text: 'Work with MCP servers, next to your requests.', status: 'Coming soon' },
+  { icon: 'server', tags: '', name: 'Mock server', text: "Stands in for an API that isn't ready yet.", status: 'Coming soon' },
+] as const;
+const filters = ['All', 'Featured', 'Themes', 'AI'];
+---
+
+<section class="section extensions" id="extensions">
+  <div class="wrap">
+    <div class="center">
+      <Eyebrow>Extensions</Eyebrow>
+      <h2 class="h2">Stay in charge.<br />Add only what you need.</h2>
+      <p class="sub">
+        Wayfare starts small. Extra tools stay out of the app until you install them, and you can remove them again from
+        Settings → Extensions.
+      </p>
+    </div>
+
+    <div class="stage">
+      <div class="screen">
+        <div class="frame" aria-hidden="true">
+          <div class="bar"><Icon name="settings" size={16} /><b>Settings</b></div>
+          <div class="side">
+            {
+              settings.map(({ icon, name }) => (
+                <span class:list={[{ on: name === 'Extensions' }]}><Icon name={icon} size={16} />{name}</span>
+              ))
+            }
+          </div>
+        </div>
+        <div class="main">
+          <p class="intro" id="browse-extensions">Browse extensions</p>
+          <div class="filters" role="radiogroup" aria-labelledby="browse-extensions">
+            {
+              filters.map((name) => (
+                <label>
+                  <input type="radio" name="extension-filter" value={name.toLowerCase()} checked={name === 'All'} />
+                  {name}
+                </label>
+              ))
+            }
+          </div>
+          <ul>
+            {
+              extensions.map(({ icon, tags, name, text, status, ...rest }) => (
+                <li class:list={[status === 'Coming soon' ? 'soon' : 'installed-row']} data-tags={tags}>
+                  <span class="tile"><Icon name={icon} size={20} /></span>
+                  <div class="about">
+                    <h3>
+                      {'href' in rest ? <a href={rest.href}>{name}</a> : name}
+                      {'installed' in rest && <span class="installed">Installed</span>}
+                    </h3>
+                    <p>{text}</p>
+                  </div>
+                  <span class="status">{status}</span>
+                  {'installed' in rest && <span class="more"><Icon name="chevron-right" size={18} /></span>}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+      <p class="note">Wayfare isn't affiliated with or endorsed by JetBrains.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .extensions {
+    padding-top: 60px;
+    /* clip, not hidden: hidden would become the scroller that the rows' animation follows. */
+    overflow: clip;
+  }
+  .center {
+    position: relative;
+    z-index: 1;
+  }
+  /* A glow that fades into the page, instead of a box. */
+  .stage {
+    position: relative;
+    margin-top: 72px;
+  }
+  .stage::before {
+    position: absolute;
+    inset: -170px -100px -20px;
+    /* Each glow ends inside the box, so no edge shows. */
+    background:
+      radial-gradient(26% 46% at 26% 50%, #aebfff 0%, rgba(174, 191, 255, 0.45) 50%, rgba(174, 191, 255, 0) 100%),
+      radial-gradient(26% 42% at 74% 44%, #ffbd90 0%, rgba(255, 189, 144, 0.45) 50%, rgba(255, 189, 144, 0) 100%),
+      radial-gradient(34% 32% at 52% 66%, #e3c4f3 0%, rgba(227, 196, 243, 0) 100%);
+    content: '';
+  }
+  /* The app's own dark theme, used only inside this mock. */
+  .screen {
+    --a-ground: #131211;
+    --a-raised: #262523;
+    --a-line: #3d3832;
+    --a-text: #f3ede4;
+    --a-muted: #a59d93;
+    --bar: 48px;
+    --side: 164px;
+    --fade: linear-gradient(180deg, #000 calc(100% - 90px), transparent);
+    position: relative;
+    max-width: 780px;
+    min-height: 390px;
+    margin-inline: auto;
+    color: var(--a-text);
+    font-size: 14px;
+  }
+  .frame {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #211f1d 0%, var(--a-ground) 45%);
+    mask-image: var(--fade);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: var(--bar);
+    padding: 0 20px;
+    border-bottom: 1px solid var(--a-raised);
+  }
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: var(--side);
+    height: calc(100% - var(--bar));
+    padding: 14px;
+    border-right: 1px solid var(--a-raised);
+    color: var(--a-muted);
+  }
+  .side span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 9px;
+  }
+  .side .on {
+    background: linear-gradient(90deg, var(--a-line), transparent);
+    color: var(--a-text);
+  }
+  .main {
+    position: relative;
+    margin-left: var(--side);
+    padding: calc(var(--bar) + 18px) 28px 100px;
+  }
+  .intro {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .filters {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .filters label {
+    position: relative;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--a-raised);
+    color: var(--a-muted);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  /* Makes the touch target 44px tall. */
+  .filters label::after {
+    position: absolute;
+    inset: -9px -4px;
+    content: '';
+  }
+  .filters label:hover {
+    color: var(--a-text);
+  }
+  .filters label:has(:checked) {
+    background: var(--a-text);
+    color: var(--a-ground);
+  }
+  .filters label:has(:focus-visible) {
+    outline: 3px solid var(--accent-dot);
+    outline-offset: 2px;
+  }
+  .filters input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .main:has([value='featured']:checked) li:not([data-tags~='featured']),
+  .main:has([value='themes']:checked) li:not([data-tags~='themes']),
+  .main:has([value='ai']:checked) li:not([data-tags~='ai']) {
+    display: none;
+  }
+  .about p {
+    color: var(--a-muted);
+    font-size: 13px;
+  }
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    /* Room for every row, so filtering doesn't move the page. */
+    min-height: 262px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 8px 12px;
+    border-radius: 16px;
+  }
+  /* Each row to come slides in from the right end of the screen, and its tail fades into light. Later ones are further out. */
+  li {
+    --out: 190px;
+    z-index: 0;
+    margin-right: calc(-28px - var(--out));
+    padding-right: calc(var(--out) + 24px);
+  }
+  li::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--a-raised) 0%, #1f1c1a calc(100% - var(--out) - 22px), var(--tail) calc(100% - var(--out) + 60px));
+    mask-image: linear-gradient(90deg, #000 calc(100% - var(--out) - 10px), transparent);
+    content: '';
+  }
+  /* Installed, so it has arrived: flat, and inside the screen. */
+  .installed-row {
+    margin-right: 0;
+    padding-right: 12px;
+  }
+  .installed-row::before {
+    background: var(--a-raised);
+    mask-image: none;
+  }
+  .soon::before {
+    border: 1px dashed #7a7066;
+    background-origin: border-box;
+  }
+  .installed-row:has(a:hover)::before {
+    background: var(--a-line);
+  }
+  li:nth-child(3) {
+    --tail: #c78cf0;
+    margin-left: 14px;
+  }
+  li:nth-child(4) {
+    --tail: #7aa0ff;
+    margin-left: 46px;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .soon {
+        animation: arrive linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 38%;
+      }
+      li:nth-child(3) {
+        --from: 190px;
+      }
+      li:nth-child(4) {
+        --from: 260px;
+      }
+    }
+  }
+  @keyframes arrive {
+    from {
+      transform: translateX(var(--from, 120px));
+    }
+  }
+  .tile {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--a-line);
+    color: var(--a-text);
+  }
+  .soon .tile {
+    background: linear-gradient(140deg, var(--a-line), transparent);
+    color: var(--a-muted);
+  }
+  .about {
+    flex: 1;
+    min-width: 0;
+  }
+  h3 {
+    font: 600 14px/1.45 var(--font-sans);
+  }
+  .installed-row h3 {
+    font-size: 15px;
+  }
+  .installed {
+    margin-left: 8px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #1d3a2b;
+    color: var(--green);
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+  /* The whole row is the link. */
+  h3 a::after {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    content: '';
+  }
+  h3 a:focus-visible {
+    outline: none;
+  }
+  h3 a:focus-visible::after {
+    outline: 3px solid var(--accent-dot);
+    outline-offset: 3px;
+  }
+  .status {
+    flex: none;
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: var(--a-line);
+    color: #d9d1c6;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .more {
+    display: flex;
+    flex: none;
+    margin-left: -3px;
+    color: var(--a-muted);
+  }
+  .installed-row:has(a:hover) .status {
+    background: #524b43;
+  }
+  .installed-row:has(a:hover) .more {
+    color: var(--a-text);
+  }
+  .soon .status {
+    border-radius: 999px;
+    padding: 4px 12px;
+    background: #3a2a1f;
+    color: var(--orange);
+    font-size: 12px;
+  }
+  .note {
+    position: relative;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 12.5px;
+    text-align: center;
+  }
+  @media (max-width: 700px) {
+    .stage {
+      margin-top: 48px;
+    }
+    .screen {
+      --side: 0px;
+      --fade: linear-gradient(180deg, #000 calc(100% - 90px), transparent);
+      min-height: 0;
+    }
+    .side {
+      display: none;
+    }
+    .main {
+      padding: calc(var(--bar) + 18px) 14px 150px;
+    }
+    ul {
+      min-height: 540px;
+    }
+    li,
+    .installed-row {
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 14px;
+    }
+    li,
+    li:nth-child(n) {
+      --out: 40px;
+      margin-right: -54px;
+      padding-right: 60px;
+    }
+    li:nth-child(-n + 2) {
+      margin-right: 0;
+      padding-right: 14px;
+    }
+    li:nth-child(3) {
+      margin-left: 0;
+    }
+    li:nth-child(4) {
+      margin-left: 14px;
+    }
+    .about {
+      flex-basis: calc(100% - 48px);
+    }
+    .status {
+      margin-left: 48px;
+    }
+    .more {
+      margin-left: auto;
+    }
+  }
+</style>

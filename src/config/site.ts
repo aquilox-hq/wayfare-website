@@ -29,15 +29,15 @@ export const site = {
 export const nav = [
   { label: 'Features', href: '#features' },
   { label: 'Test runner', href: '#test-runner' },
+  { label: 'CLI', href: '#cli' },
   { label: 'FAQ', href: '#faq' },
-  { label: 'Your data', href: '#your-data' },
   { label: 'Download', href: download },
 ];
 
 export const footerColumns = [
   {
     title: 'Product',
-    links: [...nav.slice(0, 3), { label: 'Download', href: download }],
+    links: [...nav.slice(0, 4), { label: 'Download', href: download }],
   },
   {
     title: 'Project',

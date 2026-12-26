@@ -65,6 +65,17 @@ a:hover {
   flex-wrap: wrap;
   gap: 18px;
 }
+.badge {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--on-dark);
+}
 .skip {
   position: absolute;
   left: 16px;

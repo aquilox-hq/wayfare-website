@@ -1,0 +1,353 @@
+---
+import Eyebrow from '../ui/Eyebrow.astro';
+import Icon from '../ui/Icon.astro';
+import { site } from '@/config/site';
+
+const results = [
+  { method: 'POST', name: '01 Log in', status: '200', passed: true },
+  { method: 'POST', name: 'Create a user', status: '500', passed: false },
+  { method: 'GET', name: 'List users', status: '200', passed: true },
+];
+// Each line of the workflow: its key, then the rest.
+const workflow = [
+  ['- name:', ' Test the API'],
+  ['  env:', ''],
+  ['    API_PASSWORD:', ' ${{ secrets.API_PASSWORD }}'],
+  ['  run:', ' >'],
+  ['', '    wayfare-cli run ./api-tests'],
+  ['', '    --var-env password=API_PASSWORD'],
+  ['', '    -o report.xml'],
+];
+const pipeline = [
+  { name: 'Build', state: 'Passed', icon: 'check' },
+  { name: 'API tests', state: 'Failed', icon: 'x' },
+  { name: 'Deploy', state: 'Skipped', icon: 'lock' },
+] as const;
+const points = [
+  { icon: 'octagon-x', title: 'Stops a bad release', text: 'It exits with an error when a request or a test fails, so the job fails too.', code: 'exit code 1' },
+  { icon: 'file-check', title: 'Reports your CI can read', text: 'Write JUnit XML for your CI server, JSON for a program of your own, or both.', code: '-o report.xml' },
+  { icon: 'lock', title: 'Secrets from your CI', text: "Read a password or token from your CI's variables, so it isn't in the command.", code: '--var-env password=API_PASSWORD' },
+] as const;
+---
+
+<section class="section" id="cli">
+  <div class="wrap">
+    <div class="center">
+      <Eyebrow>Command line</Eyebrow>
+      <h2 class="h2">The same tests,<br />in your pipeline</h2>
+      <p class="sub">
+        wayfare-cli runs a saved collection without opening the app, in a terminal or in CI. Install it from Settings →
+        Extensions, or download one file for Linux, macOS or Windows.
+      </p>
+    </div>
+
+    <div class="stage">
+      <div class="window terminal" role="img" aria-label="wayfare-cli running a collection in a terminal: 2 requests passed, 1 failed">
+        <div class="head"><span class="lights"><i></i><i></i><i></i></span>Terminal</div>
+        <div class="command"><span class="prompt">$</span> wayfare-cli run "My Shop" --env Staging<span class="caret"></span></div>
+        {
+          results.map(({ method, name, status, passed }) => (
+            <div class:list={['result', { failed: !passed }]}>
+              <span class="mark"><Icon name={passed ? 'check' : 'x'} size={14} /></span>
+              <b class={method.toLowerCase()}>{method}</b>
+              <span class="name">{name}</span>
+              <span class="mark">{status}</span>
+            </div>
+          ))
+        }
+        <div class="reason">status is 201: expected 500 to equal 201</div>
+        <div class="muted">2 passed, 1 failed. 3 of 4 tests passed.</div>
+      </div>
+      <div class="window workflow">
+        <div class="head"><Icon name="github" size={16} />GitHub Actions</div>
+        <pre><code>{workflow.map(([key, rest]) => <Fragment><span class="key">{key}</span>{rest + '\n'}</Fragment>)}</code></pre>
+      </div>
+      <ol class="pipeline" aria-label="A pipeline where the API tests fail, so the deploy is skipped">
+        {
+          pipeline.map(({ name, state, icon }) => (
+            <li class={state.toLowerCase()}>
+              <span class="dot"><Icon name={icon} size={16} /></span>
+              <span><b>{name}</b>{state}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <ul class="points">
+      {
+        points.map(({ icon, title, text, code }) => (
+          <li>
+            <h3><span class="badge"><Icon name={icon} size={17} /></span>{title}</h3>
+            <p>{text}</p>
+            <code>{code}</code>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="center">
+      <a class="guide" href={site.cliGuide}>Read the command line guide <Icon name="arrow-up-right" size={16} /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+    margin-top: 48px;
+    padding: clamp(14px, 4vw, 52px);
+    border-radius: 36px;
+    overflow: clip;
+    background:
+      radial-gradient(60% 80% at 100% 0%, rgba(255, 189, 144, 0.75), rgba(255, 189, 144, 0)),
+      radial-gradient(60% 90% at 0% 100%, rgba(160, 235, 200, 0.7), rgba(160, 235, 200, 0)),
+      linear-gradient(135deg, #c5d3ff, #ecdff6);
+  }
+  .window {
+    padding: 0 24px 24px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, var(--navy-top) 0%, var(--navy) 100%);
+    box-shadow:
+      0 30px 60px rgba(20, 28, 80, 0.32),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    color: var(--navy-text);
+    font: 400 13px/1.7 var(--font-mono);
+    overflow-wrap: anywhere;
+  }
+  .terminal {
+    position: relative;
+    z-index: 1;
+  }
+  /* The workflow sits lower and tucks in behind the terminal. */
+  .workflow {
+    margin: 64px 0 0 -22px;
+    padding-left: 46px;
+    background: linear-gradient(160deg, #22357f 0%, var(--navy-top) 100%);
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    margin-bottom: 14px;
+    color: var(--on-dark);
+    font: 600 13px/1 var(--font-sans);
+  }
+  .lights {
+    display: flex;
+    gap: 7px;
+    margin-right: 4px;
+  }
+  .lights i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ff5f57;
+  }
+  .lights i:nth-child(2) {
+    background: #febc2e;
+  }
+  .lights i:nth-child(3) {
+    background: #28c840;
+  }
+  .prompt {
+    color: var(--green);
+  }
+  .caret {
+    display: inline-block;
+    width: 8px;
+    height: 1.15em;
+    margin-left: 6px;
+    background: var(--navy-label);
+    vertical-align: text-bottom;
+  }
+  .key {
+    color: var(--blue-light);
+  }
+  .command {
+    padding-bottom: 10px;
+  }
+  .muted {
+    color: var(--navy-muted);
+  }
+  .result {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 8px;
+    border-radius: 8px;
+  }
+  .result.failed {
+    background: color-mix(in srgb, var(--red) 12%, transparent);
+  }
+  .result b {
+    width: 40px;
+  }
+  .name {
+    flex: 1;
+  }
+  .mark,
+  .get {
+    color: var(--green);
+  }
+  .post {
+    color: var(--orange);
+  }
+  .failed .mark,
+  .reason {
+    color: var(--red);
+  }
+  .reason {
+    padding: 10px 8px;
+  }
+  pre {
+    margin: 0;
+    white-space: pre-wrap;
+  }
+  pre,
+  code {
+    font: inherit;
+  }
+  .pipeline {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr auto;
+    margin: 32px 0 0;
+    padding: 20px 28px;
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: 0 18px 40px rgba(40, 50, 110, 0.16);
+    list-style: none;
+  }
+  .pipeline li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .pipeline b {
+    display: block;
+    color: var(--ink);
+    font-size: 15px;
+  }
+  /* The line to the next step, dashed where the pipeline stops. */
+  .pipeline li:not(:last-child)::after {
+    flex: 1;
+    margin-right: 20px;
+    border-top: 2px solid var(--method-get);
+    content: '';
+  }
+  .pipeline .failed:not(:last-child)::after {
+    border-top: 2px dashed #b3b8c9;
+  }
+  .dot {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--method-get);
+    color: var(--on-dark);
+  }
+  .failed .dot {
+    background: #c8323c;
+    box-shadow: 0 0 0 6px rgba(200, 50, 60, 0.14);
+  }
+  .skipped .dot {
+    border: 2px dashed #b3b8c9;
+    background: none;
+    color: var(--muted);
+  }
+  .points {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    margin: 44px 0 0;
+    padding: 0 clamp(0px, 2vw, 24px);
+    list-style: none;
+  }
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font: 700 16px/1.4 var(--font-sans);
+  }
+  .points p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .points code {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: #e3e8fa;
+    color: var(--ink);
+    font: 500 12px/1.5 var(--font-mono);
+  }
+  .guide {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 48px;
+    margin-top: 44px;
+    padding: 0 26px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  @media (max-width: 1000px) {
+    .stage {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .workflow {
+      margin: -14px 0 0;
+      padding: 14px 24px 24px;
+    }
+  }
+  @media (max-width: 700px) {
+    .stage {
+      border-radius: 28px;
+    }
+    .window {
+      padding-inline: 16px;
+      font-size: 12px;
+    }
+    .pipeline {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 26px;
+      margin-top: 16px;
+      padding: 20px;
+    }
+    /* The steps stack, so the line runs down. */
+    .pipeline li:not(:last-child)::after {
+      position: absolute;
+      top: 42px;
+      left: 18px;
+      height: 18px;
+      margin: 0;
+      border-top: 0;
+      border-left: 2px solid var(--method-get);
+    }
+    .pipeline .failed:not(:last-child)::after {
+      border-left: 2px dashed #b3b8c9;
+    }
+    .points {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+  }
+</style>
