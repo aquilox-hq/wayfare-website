@@ -1,12 +1,20 @@
 ---
+import { Image } from 'astro:assets';
 import Logo from './Logo.astro';
 import { footerColumns, site } from '@/config/site';
-import scene from '@/assets/scenes/footer-scene-wide.png';
+import scene from '@/assets/scenes/footer-scene.webp';
 import overlay from '@/assets/scenes/footer-overlay.svg?raw';
 ---
 
 <footer>
-  <img class="scene" src={scene.src} width={scene.width} height={scene.height} alt="" loading="lazy" />
+  <Image
+    class="scene"
+    src={scene}
+    alt=""
+    widths={[960, 1600, 2560, 3840, 5120]}
+    sizes="max(110vw, min(183vw, 1756px))"
+    quality={82}
+  />
   <div class="overlay" aria-hidden="true" set:html={overlay} />
   <div class="content">
     <div class="top">
@@ -41,8 +49,11 @@ import overlay from '@/assets/scenes/footer-overlay.svg?raw';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function applyMotion() {
-    if (reduced.matches) svg?.pauseAnimations();
-    else svg?.unpauseAnimations();
+    if (reduced.matches) {
+      // a still that tells the story: the response is on its way back
+      svg?.setCurrentTime(5.4);
+      svg?.pauseAnimations();
+    } else svg?.unpauseAnimations();
   }
 
   reduced.addEventListener('change', applyMotion);
@@ -51,15 +62,13 @@ import overlay from '@/assets/scenes/footer-overlay.svg?raw';
 
 <style>
   footer {
-    /* Width of the 350-cell artwork: it grows with the page, then stops at its design size. */
     container-type: inline-size;
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    min-height: 970px;
     overflow: hidden;
-    background: var(--bg-footer);
+    background: var(--bg);
     color: var(--footer-ink);
   }
   /* Reserve room under the links for the scene. */
@@ -72,7 +81,8 @@ import overlay from '@/assets/scenes/footer-overlay.svg?raw';
   .content,
   .scene,
   .overlay {
-    --art: min(100cqw, 1400px);
+    /* The middle 1400 of the picture's 2560 units. It stops growing at 960px, so wider screens show more of the picture's width instead of a taller one. */
+    --art: max(min(100cqw, 960px), 60cqw);
   }
   .scene,
   .overlay {
@@ -81,13 +91,11 @@ import overlay from '@/assets/scenes/footer-overlay.svg?raw';
     left: 50%;
     translate: -50%;
   }
-  /* 1280 cells wide: the original scene in the middle, extra scenery either side. */
   .scene {
-    width: calc(var(--art) * 1280 / 350);
+    width: calc(var(--art) * 2560 / 1400);
     max-width: none;
     height: auto;
-    image-rendering: pixelated;
-    mask-image: linear-gradient(180deg, transparent 0, #000 14%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 16%);
   }
   .overlay {
     width: var(--art);
@@ -98,6 +106,12 @@ import overlay from '@/assets/scenes/footer-overlay.svg?raw';
     display: block;
     width: 100%;
     height: 100%;
+  }
+  /* Too small to read on a phone. */
+  @container (max-width: 700px) {
+    .overlay :global(.result) {
+      display: none;
+    }
   }
   .overlay :global(text) {
     font-family: var(--font-mono);
@@ -200,9 +214,6 @@ import overlay from '@/assets/scenes/footer-overlay.svg?raw';
     gap: 0.3em;
   }
   @media (max-width: 1000px) {
-    footer {
-      min-height: 0;
-    }
     .content {
       padding-inline: 32px;
     }
