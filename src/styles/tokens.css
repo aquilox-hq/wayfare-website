@@ -7,9 +7,7 @@
   /* page */
   --bg: #f4f6fb;
   --bg-fade: rgba(244, 246, 251, 0);
-  --bg-footer: #f3f5f9;
   --surface: #ffffff;
-  --surface-warm: #fbfaf7;
   --surface-hero: #f8f6f1;
   --surface-chip: #ece7dc;
   --surface-row: #f3f1ec;
@@ -19,7 +17,7 @@
   --line-hero: #dcd6ca;
   --line-soft: #eceae4;
   --sky: #8fcbff;
-  --sky-top: #4a93ff; /* top row of the hero artwork */
+  --sky-top: #5c9ef6; /* top row of the hero artwork */
 
   /* text */
   --ink: #0e1a3f;
@@ -30,7 +28,7 @@
   --body-soft: #4a5572;
   --muted: #566077;
   --chip-ink: #2a3350;
-  --lead: #2f3850;
+  --lead: #27304a;
   --tab-ink: #4a4f60;
   --on-dark: #ffffff;
   --cream: #f6f0e7;
@@ -52,7 +50,6 @@
   --navy: #0b1440;
   --navy-top: #14246a;
   --navy-runner: #16286f;
-  --navy-panel: #0e1a45;
   --navy-deep: #0a1235;
   --navy-line: #1d2a66;
   --navy-border: #3a4a8c;
@@ -70,14 +67,7 @@
   --red: #ff8a8f;
   --cyan: #5fd6dd;
 
-  /* roadmap and warning */
-  --peach: #fde9db;
-  --peach-line: #f3dccb;
-  --peach-icon-line: #f0d6c2;
+  /* labels for what isn't finished */
   --peach-badge: #fff1e6;
   --peach-badge-line: #f6c9a8;
-  --warn-bg: #fff4e0;
-  --warn-line: #f1d9a8;
-  --warn-text: #5a3a06;
-  --warn-icon: #a8630b;
 }
