@@ -1,19 +1,23 @@
 ---
 import Eyebrow from '../ui/Eyebrow.astro';
 import Icon from '../ui/Icon.astro';
+import Logo from '../Logo.astro';
 
 const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'QUERY'];
 const bodies = ['JSON', 'Text', 'Form', 'File', 'Binary'];
+// Drawn to scale: each step starts where the one before it ends.
 const timings = [
-  { label: 'DNS', width: 10, time: '18 ms', colour: 'var(--cyan)' },
-  { label: 'TCP', width: 22, time: '42 ms', colour: 'var(--blue)' },
-  { label: 'TLS', width: 38, time: '96 ms', colour: 'var(--purple)' },
-  { label: 'TTFB', width: 84, time: '387 ms', colour: 'var(--orange)' },
+  { label: 'DNS', start: 0, ms: 18, colour: 'var(--cyan)' },
+  { label: 'TCP', start: 18, ms: 42, colour: 'var(--blue)' },
+  { label: 'TLS', start: 60, ms: 96, colour: 'var(--purple)' },
+  { label: 'TTFB', start: 156, ms: 387, colour: 'var(--orange)' },
 ];
+const total = 543;
+const sources = ['Postman', 'OpenAPI 3', 'Bruno', 'cURL'];
+const signIns = ['Bearer token', 'Basic auth', 'API key', 'OAuth 2.0'];
 const history = [
-  { method: 'POST', path: '/posts', status: 201 },
-  { method: 'GET', path: '/posts/4', status: 200 },
-  { method: 'GET', path: '/posts', status: 200 },
+  { method: 'POST', path: '/posts', status: 201, time: '14:02' },
+  { method: 'GET', path: '/posts/4', status: 200, time: '13:58' },
 ];
 ---
 
@@ -30,52 +34,94 @@ const history = [
           <div class="methods">{methods.map((m) => <span class={m.toLowerCase()}>{m}</span>)}</div>
           <div class="bodies">{bodies.map((b) => <span>{b}</span>)}</div>
         </div>
-        <div>
+        <div class="request-text">
           <h3>Every method, every body</h3>
           <p>
-            Send HTTP requests, including QUERY, with JSON, text, form, file and binary bodies. Methods are
-            colour-coded so you spot them at a glance.
+            Send HTTP requests, including QUERY, with JSON, text, form, file and binary bodies. They go out from the
+            app, not a browser, so there's no CORS in the way. Set redirects, retries and a timeout for all of them.
           </p>
+        </div>
+        <div class="request" aria-hidden="true">
+          <div class="url"><b class="post">POST</b> /posts</div>
+          <div class="muted">{'{'}</div>
+          <div class="in1">"title": <span class="green">"Hello"</span>,</div>
+          <div class="in1">"draft": <span class="orange">true</span></div>
+          <div class="muted">{'}'}</div>
+          <div class="status"><span class="green">201 Created</span><span class="muted">543 ms</span></div>
         </div>
       </article>
 
       <article>
-        <div class="mock timings" aria-hidden="true">
-          {
-            timings.map(({ label, width, time, colour }) => (
-              <div class="timing">
-                <span class="muted label">{label}</span>
-                <span class="track"><i style={`width:${width}%;background:${colour}`} /></span>
-                <span class="time">{time}</span>
-              </div>
-            ))
-          }
+        <div class="visual" aria-hidden="true">
+          <div class="mock response">
+            <div class="tabs facts"><span class="ok-status">200 OK</span><span>{total} ms</span><span>1.2 MB</span></div>
+            {
+              timings.map(({ label, start, ms, colour }) => (
+                <div class="timing">
+                  <span class="muted label">{label}</span>
+                  <span class="track">
+                    <i style={`left:${(start / total) * 100}%;width:${(ms / total) * 100}%;background:${colour}`} />
+                  </span>
+                  <span class="time">{ms} ms</span>
+                </div>
+              ))
+            }
+            <div class="filter"><Icon name="search" size={13} /><b>$..id</b>128 matches</div>
+          </div>
         </div>
         <div>
           <h3>See the whole response</h3>
-          <p>Status, time and size at a glance, a timing breakdown from DNS to first byte, headers, cookies, test results and the body.</p>
+          <p>Status, time and size at a glance, a timing breakdown from DNS to first byte, headers, cookies and test results. Search bodies up to 200 MB, filter JSON with JSONPath, and preview images, PDFs and HTML.</p>
         </div>
       </article>
 
       <article>
-        <div class="mock tree" aria-hidden="true">
-          <div><Icon name="chevron-down" size={13} /> Blogpost</div>
-          <div class="in1"><Icon name="chevron-down" size={13} /> posts</div>
-          <div class="in2 muted">create-post.yaml</div>
-          <div class="in2 muted">get-posts.yaml</div>
+        <div class="visual sign-in" aria-hidden="true">
+          <div class="choices">
+            {signIns.map((name) => <span class={name === 'OAuth 2.0' ? 'chosen' : ''}>{name}</span>)}
+          </div>
+          <div class="mock token">
+            <Icon name="lock" size={13} />··········<span class="green"><Icon name="check" size={12} />Refreshed</span>
+          </div>
+        </div>
+        <div>
+          <h3>Sign in your way</h3>
+          <p>Bearer token, Basic auth, an API key, or OAuth 2.0 client credentials, fetched and refreshed for you. Set it on a folder or collection and its requests inherit it.</p>
+        </div>
+      </article>
+
+      <article>
+        <div class="visual files" aria-hidden="true">
+          <div class="mock folders">
+            <div><Icon name="chevron-down" size={13} />Blogpost</div>
+            <div class="in1"><Icon name="chevron-down" size={13} />posts</div>
+            <div class="open"><b class="orange">POST</b>create-post</div>
+            <div class="closed"><b class="green">GET</b>get-posts</div>
+          </div>
+          <div class="diff">
+            <div class="name">create-post.yaml</div>
+            <div>{'  '}method: POST</div>
+            <div class="minus">- url: /posts</div>
+            <div class="plus">+ url: /v2/posts</div>
+          </div>
         </div>
         <div>
           <h3>Collections and folders</h3>
-          <p>One YAML file per request, kept where you can read it. Rename, move and duplicate, and set sign-in once on a folder.</p>
+          <p>Each request is its own readable YAML file, so git shows what changed in a diff. Pull a teammate's work, and it's there when you return to Wayfare.</p>
         </div>
       </article>
 
       <article>
-        <div class="mock tree" aria-hidden="true">
-          <div><b class="green">GET</b> {'{{base_url}}/posts'}</div>
-          <div class="muted">token <span class="plain">··········</span></div>
-          <div class="muted">Active: <span class="alert">production</span></div>
-          <div class="protected"><Icon name="send" size={13} />Send to production</div>
+        <div class="visual" aria-hidden="true">
+          <div class="mock envs">
+            <div class="tabs">
+              <span>local</span><span>staging</span><span class="guarded"><Icon name="shield-check" size={13} />production</span>
+            </div>
+            <div class="variable"><span class="muted">base_url</span>api.example.com</div>
+            <div class="variable"><span class="muted">user</span>release-bot</div>
+            <div class="variable"><span class="muted">token</span>··········</div>
+            <div class="protected"><Icon name="send" size={14} />Send to production</div>
+          </div>
         </div>
         <div>
           <h3>Environments</h3>
@@ -84,11 +130,17 @@ const history = [
       </article>
 
       <article>
-        <div class="mock" aria-hidden="true">
-          <div class="muted">// after the response</div>
-          <div>{'pm.test("created", () => {'}</div>
-          <div class="in1">pm.response.to.have.status(201);</div>
-          <div>{'});'}</div>
+        <div class="visual" aria-hidden="true">
+          <div class="mock scripts">
+            <div class="tabs"><span>Before</span><span class="on">Tests</span></div>
+            <div class="code">
+              <div><b class="blue">wa.test</b>(<span class="green">"created"</span>, () {'=> {'}</div>
+              <div class="in1">wa.response.to.have</div>
+              <div class="in1">{'  '}.<b class="blue">status</b>(<span class="orange">201</span>);</div>
+              <div>{'});'}</div>
+            </div>
+            <div class="passed"><Icon name="check" size={13} />created<span>Passed</span></div>
+          </div>
         </div>
         <div>
           <h3>Scripts and tests</h3>
@@ -97,27 +149,35 @@ const history = [
       </article>
 
       <article>
-        <div class="mock" aria-hidden="true">
-          <div><span class="muted">$</span> curl -X POST \</div>
-          <div class="in1">-d @post.json \</div>
-          <div class="in1">https://api.example.com/posts</div>
+        <div class="visual import" aria-hidden="true">
+          <div class="sources">{sources.map((name) => <span>{name}</span>)}</div>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            {[11, 37, 63, 89].map((y) => <path d={`M0 ${y} C 55 ${y}, 45 50, 100 50`} />)}
+          </svg>
+          <div class="target"><Logo height={10} /><span class="green"><Icon name="check" size={12} />Imported</span></div>
         </div>
         <div>
-          <h3>cURL, Postman and more</h3>
-          <p>Import Postman, OpenAPI 3, Bruno and cURL. Export Postman v2.1 or Wayfare JSON. Paste a cURL command, or copy any request as one.</p>
+          <h3>Bring your work with you</h3>
+          <p>Import from Postman, OpenAPI 3, Bruno and cURL, and export to Postman v2.1. Imported files are treated as untrusted, so they can't read files from your disk.</p>
         </div>
       </article>
 
       <article>
-        <div class="mock history" aria-hidden="true">
-          {
-            history.map(({ method, path, status }) => (
-              <div>
-                <span><b class={method === 'GET' ? 'green' : 'orange'}>{method}</b> {path}</span>
-                <span class="green">{status}</span>
-              </div>
-            ))
-          }
+        <div class="visual" aria-hidden="true">
+          <div class="mock sent">
+            <div class="day">Today</div>
+            {
+              history.map(({ method, path, status, time }) => (
+                <div class="entry">
+                  <b class={method === 'GET' ? 'green' : 'orange'}>{method}</b>
+                  {path}
+                  <span class="green">{status}</span>
+                  <span class="ms">{time}</span>
+                </div>
+              ))
+            }
+            <div class="stripped"><Icon name="lock" size={13} /><s>Authorization</s><span>Not saved</span></div>
+          </div>
         </div>
         <div>
           <h3>Look back at what you sent</h3>
@@ -126,10 +186,53 @@ const history = [
       </article>
 
       <article>
-        <div class="mock keys" aria-hidden="true"><kbd>Ctrl K</kbd><i class="swatch light"></i><i class="swatch"></i></div>
+        <div class="visual" aria-hidden="true">
+          <div class="mock console">
+            <div class="tabs"><span class="on">All</span><span>Requests</span><span>Logs</span><span>Errors</span></div>
+            <div class="entry"><b class="green">GET</b>/posts<span class="orange">301</span><span class="ms">62 ms</span></div>
+            <div class="entry"><b class="green">GET</b>/v2/posts<span class="green">200</span><span class="ms">141 ms</span></div>
+            <div class="entry"><b class="blue">log</b>postId = 101</div>
+            <div class="entry failed"><b class="alert">error</b>title is missing</div>
+          </div>
+        </div>
+        <div>
+          <h3>A console for what really happened</h3>
+          <p>Every request as it went over the wire, with redirects and full headers, plus script logs and test counts. It is never written to disk.</p>
+        </div>
+      </article>
+
+      <article>
+        <div class="visual themes" aria-hidden="true">
+          {
+            ['light', 'dark', 'jetbrains-light', 'jetbrains-dark'].map((theme, layer) => (
+              <div class={`window ${theme}`} style={`--layer:${layer}`}>
+                <div class="bar"><i /><i /><i /></div>
+                <div><b>GET</b> /posts</div>
+                <div class="ok">200 OK</div>
+                <div class="send">Send</div>
+              </div>
+            ))
+          }
+        </div>
+        <div>
+          <h3>Make it yours</h3>
+          <p>Wayfare's own theme and one inspired by JetBrains IDEs, each dark or light, or following your system. More themes are available as <a href="#extensions">extensions</a>.</p>
+        </div>
+      </article>
+
+      <article>
+        <div class="visual" aria-hidden="true">
+          <div class="mock search">
+            <div class="field"><Icon name="search" size={14} />Search or run a command</div>
+            <div class="found"><b class="orange">POST</b>create-post</div>
+            <div class="found">New tab<kbd>Ctrl T</kbd></div>
+            <div class="found">Save request<kbd>Ctrl S</kbd></div>
+            <div class="caps"><kbd>Ctrl</kbd><kbd>K</kbd></div>
+          </div>
+        </div>
         <div>
           <h3>Keyboard first</h3>
-          <p>Find requests and run commands from one search, with a shortcut for nearly everything. Dark and light themes, with several colour palettes for each.</p>
+          <p>Find requests and run commands from one search, with a shortcut for nearly everything. Every shortcut is listed in Settings.</p>
         </div>
       </article>
     </div>
@@ -146,21 +249,46 @@ const history = [
   article {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    padding: 20px;
-    border: 1px solid var(--line);
+    padding: 10px 10px 24px;
     border-radius: 28px;
-    background: var(--surface-warm);
+    background: var(--surface);
+    box-shadow:
+      0 18px 44px rgba(40, 50, 110, 0.1),
+      0 0 0 1px rgba(14, 26, 63, 0.05);
   }
   h3 {
-    font-size: 28px;
-    line-height: 1.1;
+    margin: 22px 14px 0;
+    font-size: 26px;
+    line-height: 1.15;
   }
   p {
-    margin-top: 8px;
+    margin: 8px 14px 0;
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: 14px;
     line-height: 1.6;
+  }
+  /* The same colour panels as in the comparison: four, in turn, so that neighbours differ. */
+  .visual {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 196px;
+    padding: 20px;
+    border-radius: 20px;
+    background: linear-gradient(150deg, #c5d3ff 0%, #e4e6fc 55%, #f3e7ee 100%);
+  }
+  article:nth-child(4n + 3) .visual {
+    background: linear-gradient(150deg, #ffd2b3 0%, #fde6d6 50%, #f0e4fa 100%);
+  }
+  article:nth-child(4n) .visual {
+    background: linear-gradient(150deg, #bfeed5 0%, #e2f6ea 55%, #eaf0ff 100%);
+  }
+  article:nth-child(4n + 1) .visual {
+    background: linear-gradient(150deg, #dccbfa 0%, #ece3fc 55%, #fdeae0 100%);
+  }
+  p a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   code,
   kbd {
@@ -168,23 +296,66 @@ const history = [
     font-size: 12.5px;
   }
   .hero-card {
+    container-type: inline-size;
+    position: relative;
     grid-column: span 2;
     justify-content: space-between;
     gap: 36px;
     min-height: 340px;
+    overflow: hidden;
     padding: 32px;
-    border: 0;
-    background: linear-gradient(160deg, var(--navy-top) 0%, var(--navy) 100%);
+    background:
+      radial-gradient(60% 90% at 100% 0%, rgba(110, 140, 255, 0.38), transparent),
+      radial-gradient(50% 80% at 78% 110%, rgba(255, 150, 90, 0.26), transparent),
+      linear-gradient(160deg, var(--navy-top) 0%, var(--navy) 100%);
     color: var(--on-dark);
   }
   .hero-card h3 {
+    margin: 0;
     font-size: 38px;
   }
   .hero-card p {
-    max-width: 440px;
-    margin-top: 10px;
+    max-width: 400px;
+    margin: 10px 0 0;
     color: var(--navy-body);
     font-size: 14.5px;
+  }
+  /* A request window that runs off the card's right edge, when the card has room for it. */
+  .request {
+    display: none;
+    position: absolute;
+    top: 50%;
+    right: -20px;
+    width: 300px;
+    padding: 18px 40px 18px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    background: rgba(8, 15, 48, 0.72);
+    box-shadow: 0 24px 50px rgba(4, 8, 30, 0.45);
+    color: var(--navy-text);
+    font: 400 13px/1.9 var(--font-mono);
+    translate: 0 -50%;
+  }
+  @container (min-width: 640px) {
+    .request {
+      display: block;
+    }
+    .chips,
+    .request-text {
+      max-width: calc(100% - 270px);
+    }
+  }
+  .url {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .status {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
   }
   .chips {
     display: flex;
@@ -234,19 +405,17 @@ const history = [
     border-radius: 999px;
   }
   .mock {
-    padding: 16px;
+    padding: 14px 16px;
     overflow: hidden;
-    border-radius: 16px;
-    background: var(--navy-panel);
+    border-radius: 14px;
+    background: linear-gradient(120deg, var(--navy-top), var(--navy));
+    box-shadow: 0 12px 26px rgba(40, 50, 110, 0.24);
     color: var(--navy-text);
     font: 400 12px/1.7 var(--font-mono);
     overflow-wrap: anywhere;
   }
   .muted {
     color: var(--navy-muted);
-  }
-  .plain {
-    color: var(--navy-text);
   }
   .green {
     color: var(--green);
@@ -257,91 +426,476 @@ const history = [
   .alert {
     color: var(--red);
   }
+  /* An environment's variables, with the red Send of a protected one on the corner. */
+  .envs {
+    position: relative;
+    padding: 6px 6px 22px;
+    overflow: visible;
+  }
+  .tabs .guarded {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: color-mix(in srgb, var(--red) 20%, transparent);
+    color: var(--red);
+  }
+  .variable {
+    padding: 0 10px;
+    white-space: nowrap;
+  }
+  .variable span {
+    display: inline-block;
+    width: 76px;
+  }
   .protected {
-    display: inline-flex;
+    position: absolute;
+    right: -8px;
+    bottom: -14px;
+    display: flex;
     align-items: center;
     gap: 7px;
-    margin-top: 10px;
-    padding: 5px 12px;
-    border-radius: 8px;
+    padding: 7px 14px;
+    border-radius: 10px;
     background: var(--red);
+    box-shadow: 0 10px 22px rgba(150, 30, 50, 0.34);
     color: var(--navy-deep);
-    font: 600 12px/1.5 var(--font-sans);
+    font: 600 12.5px/1.6 var(--font-sans);
   }
   .in1 {
     padding-left: 14px;
   }
-  .in2 {
-    padding-left: 28px;
+  /* A response at a glance, its timing, and a JSONPath filter on the corner. */
+  .response {
+    position: relative;
+    padding: 6px 6px 24px;
+    overflow: visible;
   }
-  .timings,
-  .history {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+  .facts .ok-status {
+    background: color-mix(in srgb, var(--green) 18%, transparent);
+    color: var(--green);
+    font-weight: 600;
   }
   .timing {
     display: flex;
     align-items: center;
     gap: 10px;
+    padding: 0 10px;
+    line-height: 20px;
   }
   .label {
-    width: 44px;
+    width: 32px;
   }
   .track {
+    position: relative;
     flex: 1;
-    height: 6px;
-    border-radius: 3px;
+    height: 8px;
+    border-radius: 4px;
     background: var(--navy-line);
   }
   .track i {
-    display: block;
+    position: absolute;
     height: 100%;
-    border-radius: 3px;
+    border-radius: 4px;
   }
   .time {
     width: 48px;
     text-align: right;
   }
-  .history div {
-    display: flex;
-    justify-content: space-between;
-  }
-  .keys {
+  .filter {
+    position: absolute;
+    right: -8px;
+    bottom: -14px;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: 0 10px 22px rgba(14, 26, 63, 0.28);
+    color: var(--body-soft);
+    font: 500 12px/1.6 var(--font-sans);
   }
-  .keys kbd {
-    padding: 7px 12px;
-    border: 1px solid var(--navy-border);
-    border-radius: 8px;
+  .filter b {
+    color: var(--ink);
+    font: 700 12px var(--font-mono);
+  }
+  .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .choices span {
+    padding: 8px 11px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.62);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 21px;
+  }
+  .choices .chosen {
+    background: var(--surface);
+    box-shadow:
+      0 0 0 2px var(--navy-top),
+      0 8px 18px rgba(120, 70, 30, 0.2);
+  }
+  .token,
+  .token .green {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .token .green {
+    gap: 5px;
+    margin-left: auto;
+    font: 600 12px/1.7 var(--font-sans);
+  }
+  .scripts {
+    position: relative;
+    padding: 6px;
+    overflow: visible;
+  }
+  .code {
+    padding: 0 10px 6px;
+    white-space: pre;
+  }
+  .passed {
+    position: absolute;
+    right: -8px;
+    bottom: -14px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: 0 10px 22px rgba(14, 26, 63, 0.28);
+    color: var(--ink);
+    font: 600 12px/1.6 var(--font-sans);
+  }
+  .passed span,
+  .passed :global(svg) {
+    color: var(--method-get);
+  }
+  .sent {
+    padding: 8px 6px 6px;
+  }
+  .day {
+    padding: 0 10px 4px;
+    color: var(--navy-muted);
+    font: 600 11.5px/1.7 var(--font-sans);
+  }
+  /* A secret header, crossed out. */
+  .stripped {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 6px 10px;
+    border: 1px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 9px;
+    color: var(--navy-muted);
+  }
+  .stripped span {
+    margin-left: auto;
+    color: var(--orange);
+    font: 600 11.5px/1.7 var(--font-sans);
+  }
+  /* What can be imported, on its way into Wayfare. */
+  .import {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .import svg {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+  }
+  .import path {
+    fill: none;
+    stroke: rgba(14, 26, 63, 0.38);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+    vector-effect: non-scaling-stroke;
+  }
+  .sources {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 86px;
+  }
+  .sources span {
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: 0 6px 16px rgba(120, 70, 30, 0.16);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 21px;
+  }
+  .target {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: center;
+    gap: 12px;
+    width: 104px;
+    padding: 24px 0 20px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, var(--navy-top), var(--navy));
+    box-shadow: 0 12px 26px rgba(40, 50, 110, 0.28);
+    color: var(--on-dark);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .target .green {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+  }
+  /* The app's console, with a failed line on its red ground. */
+  .console {
+    padding: 6px;
+  }
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 5px;
+    padding: 2px 2px 7px;
+    border-bottom: 1px solid var(--navy-line);
+    color: var(--navy-muted);
+    font: 500 11.5px/1.5 var(--font-sans);
+  }
+  .tabs span {
+    padding: 3px 9px;
+    border-radius: 7px;
+  }
+  .tabs .on {
+    background: rgba(255, 255, 255, 0.13);
+    color: var(--on-dark);
+  }
+  .entry {
+    display: flex;
+    padding: 2px 10px;
+    border-radius: 7px;
+  }
+  .entry b {
+    width: 46px;
+  }
+  .entry span:first-of-type {
+    margin-left: auto;
+  }
+  .ms {
+    width: 58px;
+    color: var(--navy-muted);
+    text-align: right;
+  }
+  .blue {
+    color: var(--blue-light);
+  }
+  .failed {
+    background: color-mix(in srgb, var(--red) 16%, transparent);
+  }
+  /* The app's search, with the keys that open it on its corner. */
+  .search {
+    position: relative;
+    padding: 6px;
+    overflow: visible;
+    font: 500 12.5px/1.5 var(--font-sans);
+  }
+  .field,
+  .found {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 10px;
+  }
+  .field {
+    margin-bottom: 5px;
+    padding-block: 8px 10px;
+    border-bottom: 1px solid var(--navy-line);
+    color: var(--navy-muted);
+  }
+  .found {
+    border-radius: 9px;
+  }
+  .found:nth-child(2) {
+    background: rgba(255, 255, 255, 0.11);
+  }
+  .found b {
+    font: 700 11px var(--font-mono);
+  }
+  .found kbd {
+    margin-left: auto;
+    color: var(--navy-muted);
+    font-size: 11.5px;
+  }
+  .caps {
+    position: absolute;
+    top: -20px;
+    right: -9px;
+    display: flex;
+    gap: 6px;
+  }
+  .caps kbd {
+    padding: 7px 12px 8px;
+    border-radius: 9px;
+    background: linear-gradient(180deg, #ffffff, #eef0f8);
+    box-shadow:
+      0 3px 0 #c3c9de,
+      0 10px 18px rgba(14, 26, 63, 0.35);
+    color: var(--ink);
     font-weight: 700;
   }
-  .swatch {
-    width: 34px;
-    height: 34px;
-    border: 1px solid var(--navy-border);
-    border-radius: 8px;
-    background: var(--navy);
+  /* The sidebar's folders, and what git shows for one request's file. */
+  .files {
+    position: relative;
+    justify-content: flex-start;
+    padding-top: 12px;
   }
-  .swatch.light {
+  .folders {
+    width: 74%;
+    padding: 9px 6px 14px;
+    font: 500 12.5px/1.6 var(--font-sans);
+  }
+  .folders div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding-block: 3px;
+    padding-right: 8px;
+    border-radius: 8px;
+  }
+  .folders div:first-child {
+    padding-left: 8px;
+  }
+  .folders .in1 {
+    padding-left: 22px;
+  }
+  .folders .open,
+  .folders .closed {
+    padding-left: 32px;
+  }
+  .folders .open {
+    background: rgba(255, 255, 255, 0.11);
+  }
+  .folders b {
+    font: 700 10.5px var(--font-mono);
+  }
+  .diff {
+    position: absolute;
+    right: 12px;
+    bottom: 8px;
+    padding: 6px 0 7px;
+    border-radius: 12px;
     background: var(--surface);
+    box-shadow: 0 12px 26px rgba(14, 26, 63, 0.26);
+    color: var(--ink);
+    font: 400 11.5px/1.65 var(--font-mono);
+    white-space: pre;
+  }
+  .diff div {
+    padding: 0 14px 0 12px;
+  }
+  .diff .name {
+    margin-bottom: 3px;
+    font: 600 11.5px/1.7 var(--font-sans);
+  }
+  .minus {
+    background: #fde4e4;
+    color: #a3211b;
+  }
+  .plus {
+    background: #ddf5e6;
+    color: #0b6630;
+  }
+  /* The app's default theme and its JetBrains one, light and dark, in their own colours. Each layer steps right and
+     down, from the top left corner of the panel to the bottom right. */
+  .themes {
+    position: relative;
+  }
+  .window {
+    --win: #ffffff;
+    --win-ink: #47423c;
+    --win-line: #d3cbbf;
+    --win-get: #047a2e;
+    --win-ok: #237a43;
+    --win-accent: #a65526;
+    --win-on-accent: #fffaf3;
+    position: absolute;
+    top: calc(16px + var(--layer) * 16px);
+    left: calc(20px + var(--layer) * (56% - 40px) / 3);
+    width: 44%;
+    padding: 12px 14px 14px;
+    border: 1px solid var(--win-line);
+    border-radius: 14px;
+    background: var(--win);
+    box-shadow: 0 12px 26px rgba(40, 50, 110, 0.24);
+    color: var(--win-ink);
+    font: 400 12px/1.8 var(--font-mono);
+  }
+  .window.dark {
+    --win: #1c1a18;
+    --win-ink: #c9c3bb;
+    --win-line: #3d3832;
+    --win-get: #2ee06f;
+    --win-ok: #7cc98f;
+    --win-accent: #cc7744;
+    --win-on-accent: #231003;
+  }
+  .window.jetbrains-light {
+    --win-ink: #27282e;
+    --win-line: #c9ccd6;
+    --win-ok: #1f7536;
+    --win-accent: #3574f0;
+    --win-on-accent: #ffffff;
+  }
+  .window.jetbrains-dark {
+    --win: #1e1f22;
+    --win-ink: #dfe1e5;
+    --win-line: #4e5157;
+    --win-get: #2ee06f;
+    --win-ok: #5fad65;
+    --win-accent: #3574f0;
+    --win-on-accent: #ffffff;
+  }
+  .window b {
+    color: var(--win-get);
+  }
+  .ok {
+    color: var(--win-ok);
+  }
+  .bar {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .bar i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--win-line);
+  }
+  .send {
+    width: fit-content;
+    margin-top: 6px;
+    padding: 2px 12px;
+    border-radius: 6px;
+    background: var(--win-accent);
+    color: var(--win-on-accent);
+    font: 600 11px/1.7 var(--font-sans);
   }
   @media (max-width: 1000px) {
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    article:last-child {
-      grid-column: span 2;
-    }
   }
   @media (max-width: 700px) {
     .grid {
       grid-template-columns: minmax(0, 1fr);
-    }
-    article:last-child {
-      grid-column: auto;
     }
     .hero-card {
       grid-column: auto;
