@@ -38,10 +38,6 @@ const platforms = [
         The builds aren't signed yet, so macOS and Windows will show a warning the first time you open
         Wayfare. <a href="#open-warning">How to open it</a>
       </p>
-      <p>
-        Still on 1.0? Install the new version by hand. From 1.1, Wayfare can update itself on macOS, Windows and with the
-        AppImage. To be offered betas too, choose the Beta channel in Settings → About.
-      </p>
     </div>
   </div>
 </section>
@@ -114,9 +110,6 @@ const platforms = [
     line-height: 1.55;
   }
   .notes {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 48px;
     margin-top: 24px;
     padding: 0 clamp(0px, 5vw, 64px);
     color: var(--muted);
@@ -139,11 +132,8 @@ const platforms = [
       align-items: stretch;
       gap: 32px;
     }
-    dl,
-    .notes {
-      grid-template-columns: minmax(0, 1fr);
-    }
     dl {
+      grid-template-columns: minmax(0, 1fr);
       gap: 20px;
     }
   }
