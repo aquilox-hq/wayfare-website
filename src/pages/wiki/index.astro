@@ -1,0 +1,71 @@
+---
+import WikiLayout from '@/layouts/WikiLayout.astro';
+import { getWikiSections } from '@/data/wiki';
+
+const description = 'How to install Wayfare, send and test requests, run collections and set up an AI agent.';
+const sections = await getWikiSections();
+---
+
+<WikiLayout title="Wiki" description={description} path="/wiki/">
+  <h1>Wiki</h1>
+  <p class="lead">{description}</p>
+  {
+    sections.map(({ title, pages }) => (
+      <section>
+        <h2>{title}</h2>
+        <ul>
+          {pages.map((page) => (
+            <li>
+              <a href={page.href}>
+                <b>{page.title}</b>
+                <span>{page.description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</WikiLayout>
+
+<style>
+  h1 {
+    font-size: clamp(38px, 5vw, 56px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .lead {
+    margin-top: 16px;
+    color: var(--body);
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  h2 {
+    margin: 48px 0 8px;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    border-bottom: 1px solid var(--line-strong);
+  }
+  li a {
+    display: block;
+    padding: 14px 0;
+  }
+  li a:hover b {
+    text-decoration: underline;
+  }
+  b {
+    display: block;
+    font-weight: 600;
+  }
+  span {
+    color: var(--muted);
+    font-size: 15px;
+  }
+</style>

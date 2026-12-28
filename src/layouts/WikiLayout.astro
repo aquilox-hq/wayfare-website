@@ -1,0 +1,120 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Footer from '@/components/Footer.astro';
+import SiteNav from '@/components/SiteNav.astro';
+import { site } from '@/config/site';
+import { getWikiSections } from '@/data/wiki';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+}
+
+const { title, description, path } = Astro.props;
+const sections = await getWikiSections();
+---
+
+<BaseLayout title={`${title} · ${site.name}`} description={description} path={path}>
+  <header id="top"><SiteNav /></header>
+  <div class="columns">
+    <nav class="sidebar" aria-label="Wiki">
+      <a href="/wiki/" aria-current={path === '/wiki/' ? 'page' : undefined}>Wiki home</a>
+      {
+        sections.map(({ title, pages }) => (
+          <>
+            <b>{title}</b>
+            {pages.map((page) => (
+              <a href={page.href} aria-current={page.href === path ? 'page' : undefined}>
+                {page.title}
+              </a>
+            ))}
+          </>
+        ))
+      }
+    </nav>
+    <main id="main"><slot /></main>
+  </div>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 760px);
+    gap: 72px;
+    max-width: 1290px;
+    margin: 0 auto;
+    padding: 64px 0 72px;
+  }
+  .sidebar {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    font-size: 15px;
+  }
+  .sidebar b {
+    margin: 22px 0 6px;
+    padding-left: 14px;
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .sidebar a {
+    display: flex;
+    flex: none;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    color: var(--body-soft);
+  }
+  .sidebar a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+  .sidebar a[aria-current] {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .sidebar a:focus-visible {
+    outline-offset: -3px;
+  }
+  @media (pointer: fine) {
+    .sidebar a {
+      min-height: 34px;
+    }
+  }
+  @media (max-width: 1400px) {
+    .columns {
+      padding-inline: 64px;
+    }
+  }
+  @media (max-width: 1100px) {
+    .columns {
+      gap: 48px;
+      padding-inline: 40px;
+    }
+  }
+  /* No room for the list beside the text: the link above each title leads to the wiki's home, which has it too. */
+  @media (max-width: 1000px) {
+    .columns {
+      grid-template-columns: minmax(0, 760px);
+      justify-content: center;
+      padding: 40px 24px 56px;
+    }
+    .sidebar {
+      display: none;
+    }
+  }
+  @media (max-width: 700px) {
+    .columns {
+      padding: 28px 20px 48px;
+    }
+  }
+</style>

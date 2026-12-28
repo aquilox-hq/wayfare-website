@@ -23,6 +23,15 @@ The page has these sections, in order:
 9. **Download** (`#download`)
 10. **Footer**: links and the scene: a high-resolution picture of a planet at sunrise, with an animated SVG request travelling over it
 
+### Wiki
+
+`/wiki/` is the documentation. Its sidebar mixes two kinds of pages:
+
+- **Pages kept here:** Markdown files in `src/content/wiki/`. To add one, add a file with `title`, `description`, `section` and `order` in its frontmatter; the address is the file's name. Start the text below the title, with `##` headings. Link to other pages as `/wiki/<name>/`.
+- **Pages from the app repo:** the guides, privacy policy and license, listed in `src/data/docs.ts`. Their text is fetched from that repo's default branch when the dev server starts and at each build, so change it there, not here. A build fails if one can't be fetched. The dev server uses its last copy.
+
+The sections and their order are `wikiSections` in `src/data/docs.ts`. The sitemap lists every page by itself. The content rules below apply to the pages kept here.
+
 ### Content rules
 
 - Claim only what `docs/features.md` lists. Items under "Coming soon" must be labelled as such.
@@ -44,7 +53,7 @@ Artwork is in `src/assets/scenes/`.
 - **Light only.** The design has no dark theme. Do not add one without a design.
 - **Fonts:** Sentient (headings and footer column titles), Switzer (body), JetBrains Mono (code), self-hosted by Astro's `fonts` config.
 - **Colours** are tokens in `src/styles/tokens.css`. Exceptions: gradients, shadows and translucent whites, and the app window mock, which keeps the app's own colours scoped to itself.
-- **Breakpoints:** 1000px (app window hides) and 700px (one column, nav links hide). Check at 1440, 960 and 390 px.
+- **Breakpoints:** 1000px (app window and wiki sidebar hide) and 700px (one column, nav links hide). Check at 1440, 960 and 390 px.
 - **Accessibility:** real `<a>`/`<button>`, a skip link, a visible focus ring, 4.5:1 text contrast, 44px minimum touch targets (32px rows in the footer lists on phones), and animations stopped under `prefers-reduced-motion`.
 
 ---
@@ -102,10 +111,17 @@ src/
     SiteNav.astro      the top navigation, on every page
     Footer.astro
   config/site.ts       site name, tagline, description, URL, store link, repo and download links, nav and footer links
+  content/wiki/        the wiki pages kept in this repo
+  content.config.ts    the wiki's two collections; fetches the app repo's documents
   data/compare.ts      the comparison table
+  data/docs.ts         the wiki's sections, and which documents of the app repo are in it
+  data/wiki.ts         all wiki pages in order, from both places
   layouts/BaseLayout.astro   <head>, SEO and Open Graph tags, fonts, skip link
+  layouts/WikiLayout.astro   the wiki's sidebar
   pages/
     index.astro        composes the sections
+    wiki/              the wiki's home, and the page of each document
+    sitemap.xml.ts     the sitemap
   styles/
     tokens.css         design tokens, light and dark
     global.css         reset, base type, .wrap, shared section styles
