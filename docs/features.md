@@ -122,7 +122,23 @@ A fast, private, open-source desktop API client for macOS, Windows and Linux. Yo
 - Built in Go, so it's small and starts quickly. It uses the system's own webview instead of bundling a browser.
 - The 1.1.1 download is about 11 MB on macOS and as an `.rpm`, and 10 MB on Windows and as a `.deb`. The AppImage is 86 MB.
 - On a Mac that is over 19 times smaller than Postman's download (212 MB on 2026-12-26).
-- TODO: the comparison's headline also says "faster" than Postman. Startup and memory are not measured yet: measure them before publishing.
+- Opens faster and uses less memory than Postman and Bruno, on the Mac it was measured on. See "Measured" below.
+
+### Measured
+
+Medians of 5 launches each, in rotated order, on 2026-12-29. The range is in brackets.
+
+| | Wayfare 1.1.1 | Bruno 4.4.0 | Postman 12.42.3 |
+|---|---|---|---|
+| First window | 0.49 s (0.46–0.68) | 2.11 s (1.69–2.22) | 0.88 s (0.70–1.18) |
+| Content on screen | 0.75 s (0.72–0.95) | 2.54 s (2.08–2.71) | 3.28 s (2.63–3.57) |
+| Memory, 20 s after launch | 151 MB (147–167) | 464 MB (455–481) | 772 MB (758–814) |
+
+- An M1 Mac with 8 GB of memory, macOS 27.4 beta, on battery. Repeat launches, not the first one after a restart.
+- The Wayfare QA collection (59 requests) in all three, with the same request open. Wayfare and Bruno had clean profiles. Postman was signed in, with three other collections in its workspace.
+- "Content on screen" is when 90% of the text, icons and lines are in place. Memory is the physical footprint of all of an app's processes, the system webview's included.
+- Say "opens faster", and give the setup and date with any figure. Sending requests and showing responses were not measured, nor were Windows and Linux.
+- Measure again with each release.
 
 ## Make it yours
 
