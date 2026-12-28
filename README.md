@@ -4,7 +4,7 @@
 
 A fast, private, open-source desktop API client for macOS, Windows and Linux. Your requests are plain files you can read, diff and keep in git. No account, no cloud, no sign-up.
 
-**[Website](https://wayfare.aquilox.com)** · **[Download](https://github.com/aquilox-hq/wayfare/releases/latest)** · **[1.1 beta](https://github.com/aquilox-hq/wayfare/releases/tag/v1.1.0-beta.1)** · **[App source](https://github.com/aquilox-hq/wayfare)**
+**[Website](https://wayfare.aquilox.com)** · **[Download](https://github.com/aquilox-hq/wayfare/releases/latest)** · **[App source](https://github.com/aquilox-hq/wayfare)**
 
 > This repository holds the Wayfare website. The app lives in [aquilox-hq/wayfare](https://github.com/aquilox-hq/wayfare).
 
@@ -25,21 +25,21 @@ A fast, private, open-source desktop API client for macOS, Windows and Linux. Yo
 | **Scripts and tests** | JavaScript with the `wa.*` API, in a sandbox. Most Postman `pm.*` scripts run as they are. |
 | **Collection runner** | Iterations, delays, a live log and JSON or JUnit XML export for CI. |
 | **Command line** | `wayfare-cli` runs a saved collection in a terminal or CI, with JSON or JUnit XML reports. |
+| **AI agents** | A built-in MCP server, off by default, lets an agent build, send and test requests on the servers you allow. |
 | **Console** | Every request as it went over the wire, redirects included. |
 | **Import and export** | Import Postman, OpenAPI 3, Bruno and cURL. Export to Postman v2.1 or Wayfare JSON, or copy as cURL. |
-| **Comfort** | Command palette, keyboard shortcuts, dark and light themes. |
+| **Comfort** | Command palette, keyboard shortcuts, dark and light themes, with more to install. |
 
 ## Coming soon
 
 - Load testing
-- MCP servers
+- Testing MCP servers
 - Mock server
-- Themes as extensions
 - GraphQL, gRPC and WebSocket requests
 
 ## Download
 
-Get the [stable release](https://github.com/aquilox-hq/wayfare/releases/latest) or the [1.1 beta](https://github.com/aquilox-hq/wayfare/releases/tag/v1.1.0-beta.1).
+Get the [stable release](https://github.com/aquilox-hq/wayfare/releases/latest). From 1.1, Wayfare can update itself on macOS, Windows and with the AppImage.
 
 | Platform | Supported |
 | --- | --- |
@@ -59,7 +59,7 @@ Requests, environments, history and runs are kept in a `wayfare` folder on your 
 | Windows | `%AppData%/wayfare` |
 | Linux | `~/.config/wayfare` |
 
-**Heads up:** environment values are stored as plain text, API keys included.
+**Heads up:** mark API keys as Secret to have them encrypted on disk. Other environment values are stored as plain text.
 
 ## Working on the website
 
