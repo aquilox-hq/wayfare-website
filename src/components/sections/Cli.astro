@@ -1,8 +1,15 @@
 ---
 import Eyebrow from '../ui/Eyebrow.astro';
 import Icon from '../ui/Icon.astro';
+import WorksWith from '../ui/WorksWith.astro';
 import { site } from '@/config/site';
 
+// Where it runs: the pipelines are those with an example in the guide.
+const places = [
+  { icon: 'terminal', name: 'Terminal' },
+  { icon: 'github-actions', name: 'GitHub Actions' },
+  { icon: 'gitlab', name: 'GitLab CI' },
+] as const;
 const results = [
   { method: 'POST', name: '01 Log in', status: '200', passed: true },
   { method: 'POST', name: 'Create a user', status: '500', passed: false },
@@ -39,6 +46,7 @@ const points = [
         wayfare-cli runs a saved collection without opening the app, in a terminal or in CI. Install it from Settings →
         Extensions, or download one file for Linux, macOS or Windows.
       </p>
+      <WorksWith label="Where wayfare-cli runs" items={places} note="Or any CI that can run a command" />
     </div>
 
     <div class="stage">
@@ -59,7 +67,7 @@ const points = [
         <div class="muted">2 passed, 1 failed. 3 of 4 tests passed.</div>
       </div>
       <div class="window workflow">
-        <div class="head"><Icon name="github" size={16} />GitHub Actions</div>
+        <div class="head"><Icon name="github-actions" size={16} />GitHub Actions</div>
         <pre><code>{workflow.map(([key, rest]) => <Fragment><span class="key">{key}</span>{rest + '\n'}</Fragment>)}</code></pre>
       </div>
       <ol class="pipeline" aria-label="A pipeline where the API tests fail, so the deploy is skipped">
