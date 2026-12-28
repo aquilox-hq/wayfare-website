@@ -18,7 +18,7 @@ const sizes = [
   <div class="wrap">
     <div class="center">
       <Eyebrow>How it compares</Eyebrow>
-      <h2 class="h2">Faster and <mark>19x smaller</mark><br />than Postman</h2>
+      <h2 class="h2"><mark>4x faster</mark> and <mark>19x smaller</mark> <br />than Postman</h2>
       <p class="sub">
         Extensible and open source, with your requests as files and no account to create. Here's how Wayfare
         compares with Postman and Bruno.
@@ -359,6 +359,9 @@ const sizes = [
     text-align: center;
   }
   @media (max-width: 700px) {
+    .h2 br {
+      display: none;
+    }
     .pitch {
       grid-template-columns: 1fr;
     }
