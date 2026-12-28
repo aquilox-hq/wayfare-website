@@ -33,7 +33,7 @@ export const site = {
   },
 };
 
-/** The header's links. The footer has the full list. */
+/** The header's links. */
 export const nav = [
   { label: 'Features', href: '/#features' },
   { label: 'Wiki', href: '/wiki/' },
@@ -46,24 +46,26 @@ export const footerColumns = [
     links: [
       { label: 'Features', href: '/#features' },
       { label: 'Test runner', href: '/#test-runner' },
-      { label: 'CLI', href: '/#cli' },
-      { label: 'MCP', href: '/#mcp' },
       { label: 'FAQ', href: '/#faq' },
-      { label: 'Wiki', href: '/wiki/' },
       { label: 'Download', href: download },
+    ],
+  },
+  {
+    title: 'Wiki',
+    links: [
+      { label: 'Install', href: '/wiki/install/' },
+      { label: 'CLI', href: cliGuide },
+      { label: 'MCP', href: agentGuide },
+      { label: 'Agent safety', href: agentSafety },
     ],
   },
   {
     title: 'Project',
     links: [
       { label: 'Source code', href: repo },
-      { label: 'Releases', href: releases },
-      { label: 'Command line guide', href: cliGuide },
-      { label: 'AI agent guide', href: agentGuide },
-      { label: 'Agent safety', href: agentSafety },
-      { label: 'App privacy policy', href: privacy },
-      { label: 'License', href: license },
       { label: 'Report a bug', href: `${repo}/issues/new/choose` },
+      { label: 'App privacy', href: privacy },
+      { label: 'License', href: license },
     ],
   },
 ];

@@ -21,10 +21,6 @@ import overlay from '@/assets/scenes/footer-overlay.svg?raw';
       <div class="brand">
         <a class="home" href="/#top" aria-label="Wayfare home"><Logo height={17} /></a>
         <p>{site.tagline}</p>
-        <div class="pills">
-          <a href={site.repo}>GitHub</a>
-          <a href={site.releases}>Releases</a>
-        </div>
       </div>
       <div class="columns">
         {
@@ -123,6 +119,8 @@ import overlay from '@/assets/scenes/footer-overlay.svg?raw';
     gap: 48px;
   }
   .brand {
+    /* Narrows before the link columns have to wrap below it. */
+    flex: 1 1 280px;
     max-width: 440px;
   }
   .home {
@@ -135,26 +133,6 @@ import overlay from '@/assets/scenes/footer-overlay.svg?raw';
     color: var(--footer-text);
     font-size: 19px;
     line-height: 1.35;
-  }
-  .pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 28px;
-  }
-  .pills a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 22px;
-    border: 1.5px solid var(--ink-deep);
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 500;
-  }
-  .pills a:hover {
-    background: var(--ink-deep);
-    color: var(--cream);
   }
   .columns {
     display: flex;
@@ -226,9 +204,8 @@ import overlay from '@/assets/scenes/footer-overlay.svg?raw';
       gap: 36px;
     }
     .columns {
-      display: grid;
-      grid-template-columns: 1fr max-content;
-      gap: 24px;
+      justify-content: space-between;
+      gap: 24px 16px;
       width: 100%;
     }
     .columns nav {
