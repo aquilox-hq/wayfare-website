@@ -1,5 +1,6 @@
 // Overview comparison on the main page.
-// Postman and Bruno cells were checked on 2026-12-22, the ones on builds, size, command line and extensions on 2026-12-26. Their products
+// Postman and Bruno cells were checked on 2026-12-22, the ones on builds, size, command line and extensions on 2026-12-26,
+// the ones on MCP on 2026-12-29. Their products
 // change often: check them again before each release of the site, and update the date in the section.
 //   Postman: https://learning.postman.com/docs/getting-started/basics/using-scratch-pad/
 //            https://support.postman.com/hc/en-us/articles/115003356485-Can-I-use-Postman-locally
@@ -7,12 +8,14 @@
 //            https://learning.postman.com/docs/use/native-git/setup
 //            https://learning.postman.com/docs/getting-started/installation/settings/add-ons
 //            https://learning.postman.com/docs/postman-cli/postman-cli-installation
+//            https://learning.postman.com/docs/developer/postman-api/postman-mcp-server/overview/
 //            https://www.postman.com/downloads/ (Electron: its framework is inside the app)
 //   Bruno:   https://www.usebruno.com/
 //            https://docs.usebruno.com/opencollection-yaml/overview
 //            https://docs.usebruno.com/get-started/import-export-data/postman-migration
 //            https://docs.usebruno.com/license-overview.md
 //            https://docs.usebruno.com/bru-cli/quick-start
+//            https://docs.usebruno.com/ai/mcp/overview.md and /ai/mcp/setup.md
 //            https://github.com/usebruno/bruno/releases
 //            https://github.com/usebruno/bruno/blob/main/packages/bruno-electron/package.json
 //            https://docs.usebruno.com/vs-code-extension/overview
@@ -76,6 +79,15 @@ export const comparison: { label: string; edge?: boolean; cells: [Cell, Cell, Ce
       { text: 'One small file, nothing else to install', mark: 'yes' },
       { text: 'Installs from the app, npm or a script', mark: 'yes' },
       { text: 'Installs with npm, needs Node.js', mark: 'yes' },
+    ],
+  },
+  {
+    label: 'MCP server for AI agents',
+    edge: true,
+    cells: [
+      { text: 'Built in, nothing else to install', mark: 'yes' },
+      { text: 'Yes, needs a Postman account', mark: 'yes' },
+      { text: 'Separate npm package, needs Node.js', mark: 'yes' },
     ],
   },
   {
