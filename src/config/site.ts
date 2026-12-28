@@ -13,10 +13,10 @@ const license = '/wiki/license/';
 
 export const site = {
   name: 'Wayfare',
-  title: 'Wayfare: a private, open-source desktop API client',
+  title: 'Wayfare: open-source API client and Postman alternative',
   tagline: 'The open-source API client for your desktop and your CI.',
   description:
-    'A fast, private, open-source desktop API client for macOS, Windows and Linux. Your requests are plain files you can read, diff and keep in git.',
+    'A fast, open-source alternative to Postman for macOS, Windows and Linux. No account to create, and your requests are plain files you can keep in git.',
   author: 'Amit Chaudhary',
   repo,
   websiteRepo: 'https://github.com/aquilox-hq/wayfare-website',

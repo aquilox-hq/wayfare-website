@@ -55,6 +55,7 @@ const appRepo: Loader = {
 
 const page = z.object({
   title: z.string(),
+  searchTitle: z.string().optional(),
   description: z.string(),
   section: z.enum(wikiSections),
   order: z.number(),

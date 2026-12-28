@@ -1,5 +1,6 @@
 ---
 title: Your files
+searchTitle: Where Wayfare keeps your files
 description: Where Wayfare keeps your work, what is encrypted, and how to back it up or put it in git.
 section: Your data
 order: 1

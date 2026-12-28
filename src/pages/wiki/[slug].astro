@@ -15,7 +15,7 @@ const { page, previous, next } = Astro.props;
 const { Content } = await render(page.entry);
 ---
 
-<WikiLayout title={page.title} description={page.description} path={page.href}>
+<WikiLayout title={page.title} searchTitle={page.searchTitle} description={page.description} path={page.href}>
   <p class="place"><a href="/wiki/">Wiki</a> / {page.section}</p>
   <article class="doc">
     {!page.ownTitle && <h1>{page.title}</h1>}

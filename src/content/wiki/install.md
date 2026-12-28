@@ -1,5 +1,6 @@
 ---
 title: Install Wayfare
+searchTitle: Install Wayfare on macOS, Windows and Linux
 description: Which download to choose on macOS, Windows and Linux, and how to open it the first time.
 section: Get started
 order: 1

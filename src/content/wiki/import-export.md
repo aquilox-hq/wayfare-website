@@ -1,5 +1,6 @@
 ---
 title: Import and export
+searchTitle: Import from Postman, OpenAPI, Bruno and cURL
 description: Bring collections from Postman, OpenAPI, Bruno or cURL, and take yours elsewhere.
 section: Get started
 order: 3

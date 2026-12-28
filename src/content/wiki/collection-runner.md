@@ -1,5 +1,6 @@
 ---
 title: Run a collection
+searchTitle: Run and test an API collection
 description: Send a folder or a whole collection in order, and see which tests failed.
 section: Everyday use
 order: 3

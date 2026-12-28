@@ -1,5 +1,6 @@
 ---
 title: Send your first request
+searchTitle: Send your first API request
 description: Send a request, read the response, save it and add a test.
 section: Get started
 order: 2

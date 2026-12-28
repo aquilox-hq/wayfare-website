@@ -1,5 +1,6 @@
 ---
 title: Updates
+searchTitle: Update Wayfare and get betas
 description: How Wayfare updates itself, how to get betas, and how to turn the check off.
 section: Your data
 order: 2

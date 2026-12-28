@@ -27,7 +27,7 @@ The page has these sections, in order:
 
 `/wiki/` is the documentation. Its sidebar mixes two kinds of pages:
 
-- **Pages kept here:** Markdown files in `src/content/wiki/`. To add one, add a file with `title`, `description`, `section` and `order` in its frontmatter; the address is the file's name. Start the text below the title, with `##` headings. Link to other pages as `/wiki/<name>/`.
+- **Pages kept here:** Markdown files in `src/content/wiki/`. To add one, add a file with `title`, `description`, `section` and `order` in its frontmatter, and a `searchTitle` where the title says too little in search results; the address is the file's name. Start the text below the title, with `##` headings. Link to other pages as `/wiki/<name>/`.
 - **Pages from the app repo:** the guides, privacy policy and license, listed in `src/data/docs.ts`. Their text is fetched from that repo's default branch when the dev server starts and at each build, so change it there, not here. A build fails if one can't be fetched. The dev server uses its last copy.
 
 The sections and their order are `wikiSections` in `src/data/docs.ts`. The sitemap lists every page by itself. The content rules below apply to the pages kept here.

@@ -1,5 +1,6 @@
 ---
 title: Environments and variables
+searchTitle: API environments and variables
 description: Keep base URLs and keys in one place, encrypt the secret ones and protect production.
 section: Everyday use
 order: 1

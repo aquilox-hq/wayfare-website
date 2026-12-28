@@ -9,9 +9,13 @@ interface Props {
   description?: string;
   /** The page's address, from the root of the site. */
   path?: string;
+  /** Structured data for search engines. */
+  jsonLd?: object;
+  /** Keeps the page out of search engines. */
+  noindex?: boolean;
 }
 
-const { title = site.title, description = site.description, path = '/' } = Astro.props;
+const { title = site.title, description = site.description, path = '/', jsonLd, noindex = false } = Astro.props;
 
 // The site is served from a sub-path on GitHub Pages.
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -20,20 +24,29 @@ const home = new URL(`${base}/`, Astro.site).href;
 const url = new URL(`${base}${path}`, Astro.site).href;
 const image = new URL(`${base}${site.ogImage.path}`, Astro.site).href;
 
-const jsonLd = {
+// What the home page is about, for search engines. Other pages pass their own.
+const about = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: site.name,
-  description: site.description,
-  url: home,
-  image,
-  applicationCategory: 'DeveloperApplication',
-  operatingSystem: 'macOS 12+ (Apple silicon), Windows 10/11, Linux',
-  offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
-  license: 'https://www.gnu.org/licenses/gpl-3.0.html',
-  downloadUrl: site.download,
-  author: { '@type': 'Person', name: site.author },
+  '@graph': [
+    { '@type': 'WebSite', name: site.name, url: home },
+    {
+      '@type': 'SoftwareApplication',
+      name: site.name,
+      description: site.description,
+      url: home,
+      image,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'macOS 12+ (Apple silicon), Windows 10/11, Linux',
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+      license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+      downloadUrl: site.download,
+      sameAs: site.repo,
+      author: { '@type': 'Person', name: site.author },
+      publisher: { '@type': 'Organization', name: site.company.name, url: site.company.href },
+    },
+  ],
 };
+const structured = jsonLd ?? (url === home ? about : undefined);
 ---
 
 <!doctype html>
@@ -44,7 +57,8 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#4a93ff" />
-    <link rel="canonical" href={url} />
+    <meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'} />
+    {!noindex && <link rel="canonical" href={url} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:url" content={url} />
@@ -58,9 +72,10 @@ const jsonLd = {
     <link rel="icon" href={`${base}/favicon.ico`} sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
-    {url === home && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
-    <Font cssVariable="--font-sentient" preload />
-    <Font cssVariable="--font-switzer" preload />
+    {structured && <script type="application/ld+json" is:inline set:html={JSON.stringify(structured)} />}
+    {/* Only what the top of the page uses. The other weights load when they are needed. */}
+    <Font cssVariable="--font-sentient" preload={[{ weight: 400, style: 'normal' }]} />
+    <Font cssVariable="--font-switzer" preload={[{ weight: 400 }, { weight: 500 }]} />
     <Font cssVariable="--font-jetbrains" />
   </head>
   <body>
