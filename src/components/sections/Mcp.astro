@@ -1,0 +1,256 @@
+---
+import Eyebrow from '../ui/Eyebrow.astro';
+import Icon from '../ui/Icon.astro';
+import WorksWith from '../ui/WorksWith.astro';
+import { site } from '@/config/site';
+
+// The agents whose setup the app has ready to copy.
+const agents = [
+  { icon: 'claude-code', name: 'Claude Code' },
+  { icon: 'codex', name: 'Codex' },
+  { icon: 'gemini-cli', name: 'Gemini CLI' },
+  { icon: 'vs-code', name: 'VS Code' },
+] as const;
+// The tools are the server's own: docs/mcp.md in the app repo lists them.
+const steps = [
+  { tool: 'import_collection', result: '12 requests', passed: true },
+  { tool: 'save_request', result: 'tests added', passed: true },
+  { tool: 'run_collection', result: '1 failed', passed: false },
+  { tool: 'save_request', result: 'test fixed', passed: true },
+  { tool: 'run_collection', result: '12 passed', passed: true },
+];
+const servers = [
+  { name: 'localhost', allowed: true },
+  { name: 'staging.example.com', allowed: true },
+  { name: 'api.example.org', allowed: false },
+];
+const points = [
+  { icon: 'shield-check', title: 'Only the servers you allow', text: 'Any other server is refused until you allow it. Environments you mark as protected are always refused.' },
+  { icon: 'lock', title: 'Secrets kept out of view', text: 'An agent sees the name of a Secret variable, not its value, and can still use it in a request.' },
+  { icon: 'undo-2', title: 'Changes you can undo', text: 'Wayfare keeps the newest 200 changes that agents make to your saved work, each with its own Undo.' },
+] as const;
+---
+
+<section class="section" id="mcp">
+  <div class="wrap">
+    <div class="center">
+      <Eyebrow>MCP server</Eyebrow>
+      <h2 class="h2">Hand the legwork<br />to your AI agent</h2>
+      <p class="sub">
+        With the built-in MCP server, your agent can build requests, write tests, run collections and fix what fails.
+        It's off until you turn it on.
+      </p>
+      <WorksWith label="Agents with a ready-made setup" items={agents} note="Or any agent that reaches an MCP server over HTTP" />
+    </div>
+
+    <div class="stage">
+      <div class="window agent" role="img" aria-label="An agent imports an OpenAPI file, adds tests, runs the collection, fixes a failing test and runs it again until all 12 requests pass">
+        <div class="head"><Icon name="terminal" size={16} />Your agent</div>
+        <p class="ask">Here is our OpenAPI file. Make a collection, write tests for every request, and run it until it passes.</p>
+        {
+          steps.map(({ tool, result, passed }) => (
+            <div class:list={['step', { failed: !passed }]}>
+              <span class="mark"><Icon name={passed ? 'check' : 'x'} size={14} /></span>
+              <span class="name">{tool}</span>
+              <span class="mark">{result}</span>
+            </div>
+          ))
+        }
+      </div>
+      <div class="window server" role="img" aria-label="Wayfare's MCP server is on: two servers are allowed, one is waiting for you to allow it, and the agent's last change can be undone">
+        <div class="head"><Icon name="plug" size={16} />MCP server<span class="on">On</span></div>
+        <div class="label">Servers</div>
+        {
+          servers.map(({ name, allowed }) => (
+            <div class:list={['line', { asked: !allowed }]}>
+              <span class="name">{name}</span>
+              {allowed ? <span class="mark"><Icon name="check" size={14} /></span> : <span class="action">Allow</span>}
+            </div>
+          ))
+        }
+        <div class="label">Changes</div>
+        <div class="line"><span class="name">Create a user</span><span class="action">Undo</span></div>
+      </div>
+    </div>
+
+    <ul class="points">
+      {
+        points.map(({ icon, title, text }) => (
+          <li>
+            <h3><span class="badge"><Icon name={icon} size={17} /></span>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="center">
+      <p class="note">
+        What an agent reads, responses included, can go to the company that runs it. Use test accounts, and protect
+        production. Wayfare isn't affiliated with or endorsed by the makers of these agents.
+      </p>
+      <div class="guides">
+        <a href={site.agentGuide}>Set up an agent <Icon name="arrow-up-right" size={16} /></a>
+        <a href={site.agentSafety}>What agents can and can't do <Icon name="arrow-up-right" size={16} /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+    margin-top: 48px;
+    padding: clamp(14px, 4vw, 52px);
+    border-radius: 36px;
+    background:
+      radial-gradient(60% 80% at 0% 0%, rgba(196, 161, 255, 0.55), rgba(196, 161, 255, 0)),
+      radial-gradient(60% 90% at 100% 100%, rgba(255, 189, 144, 0.7), rgba(255, 189, 144, 0)),
+      linear-gradient(135deg, #ecdff6, #c5d3ff);
+  }
+  .window {
+    padding: 0 24px 24px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, var(--navy-top) 0%, var(--navy) 100%);
+    box-shadow:
+      0 30px 60px rgba(20, 28, 80, 0.32),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    color: var(--navy-text);
+    font: 400 13px/1.7 var(--font-mono);
+    overflow-wrap: anywhere;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    margin-bottom: 8px;
+    color: var(--on-dark);
+    font: 600 13px/1 var(--font-sans);
+  }
+  .on {
+    margin-left: auto;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--green) 16%, transparent);
+    color: var(--green);
+    font-size: 12px;
+  }
+  .ask {
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    border-radius: 4px 16px 16px;
+    background: var(--surface);
+    color: var(--ink);
+    font: 400 14px/1.55 var(--font-sans);
+  }
+  .step,
+  .line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 38px;
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+  .failed {
+    background: color-mix(in srgb, var(--red) 12%, transparent);
+  }
+  .asked {
+    background: color-mix(in srgb, var(--orange) 14%, transparent);
+  }
+  .name {
+    flex: 1;
+  }
+  .mark {
+    color: var(--green);
+  }
+  .failed .mark {
+    color: var(--red);
+  }
+  .label {
+    padding: 10px 8px 4px;
+    color: var(--navy-muted);
+    font: 600 12px/1.6 var(--font-sans);
+  }
+  .action {
+    padding: 4px 12px;
+    border: 1px solid var(--navy-border);
+    border-radius: 8px;
+    color: var(--on-dark);
+    font: 600 12px/1.5 var(--font-sans);
+  }
+  .points {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    margin: 44px 0 0;
+    padding: 0 clamp(0px, 2vw, 24px);
+    list-style: none;
+  }
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font: 700 16px/1.4 var(--font-sans);
+  }
+  .points p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .note {
+    max-width: 520px;
+    margin: 44px auto 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.65;
+    text-wrap: balance;
+  }
+  .guides {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .guides a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 48px;
+    padding: 0 26px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  @media (max-width: 1000px) {
+    .points {
+      gap: 28px;
+    }
+  }
+  @media (max-width: 700px) {
+    .stage {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      border-radius: 28px;
+    }
+    .window {
+      padding: 0 16px 16px;
+      font-size: 12px;
+    }
+    .points {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+    .guides a {
+      width: 100%;
+    }
+  }
+</style>

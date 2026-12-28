@@ -1,0 +1,62 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+
+// A centred row of tools, each with its icon, and a line on what else works.
+interface Props {
+  label: string;
+  items: readonly { icon: IconName; name: string }[];
+  note: string;
+}
+
+const { label, items, note } = Astro.props;
+---
+
+<ul aria-label={label}>
+  {items.map(({ icon, name }) => <li><Icon name={icon} size={22} />{name}</li>)}
+</ul>
+<p>{note}</p>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 20px;
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow:
+      0 10px 24px rgba(40, 50, 110, 0.08),
+      0 0 0 1px rgba(14, 26, 63, 0.05);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  p {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  @media (max-width: 700px) {
+    ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    li {
+      padding-inline: 14px;
+      font-size: 14px;
+    }
+    /* An odd one out fills its row. */
+    li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      justify-content: center;
+    }
+  }
+</style>

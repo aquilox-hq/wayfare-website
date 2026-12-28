@@ -13,7 +13,7 @@ const settings = [
 const extensions = [
   { icon: 'palette', tags: 'featured themes', name: 'JetBrains theme', text: 'Dark and light colours, inspired by JetBrains IDEs.', status: 'Uninstall', installed: true },
   { icon: 'terminal', tags: 'featured', name: 'Command line tool', text: 'Runs a saved collection in a terminal or a CI pipeline.', status: 'Uninstall', installed: true, href: '#cli' },
-  { icon: 'plug', tags: 'ai', name: 'MCP', text: 'Work with MCP servers, next to your requests.', status: 'Coming soon' },
+  { icon: 'plug', tags: 'featured ai', name: 'MCP server', text: 'Lets AI agents use Wayfare, within limits you set.', status: 'Disable', installed: true, label: 'Enabled', href: '#mcp' },
   { icon: 'server', tags: '', name: 'Mock server', text: "Stands in for an API that isn't ready yet.", status: 'Coming soon' },
 ] as const;
 const filters = ['All', 'Featured', 'Themes', 'AI'];
@@ -25,8 +25,8 @@ const filters = ['All', 'Featured', 'Themes', 'AI'];
       <Eyebrow>Extensions</Eyebrow>
       <h2 class="h2">Stay in charge.<br />Add only what you need.</h2>
       <p class="sub">
-        Wayfare starts small. Extra tools stay out of the app until you install them, and you can remove them again from
-        Settings → Extensions.
+        Wayfare starts small. Themes and extra tools stay out of your way until you add them, and you can remove them or
+        turn them off again in Settings.
       </p>
     </div>
 
@@ -62,7 +62,7 @@ const filters = ['All', 'Featured', 'Themes', 'AI'];
                   <div class="about">
                     <h3>
                       {'href' in rest ? <a href={rest.href}>{name}</a> : name}
-                      {'installed' in rest && <span class="installed">Installed</span>}
+                      {'installed' in rest && <span class="installed">{'label' in rest ? rest.label : 'Installed'}</span>}
                     </h3>
                     <p>{text}</p>
                   </div>
@@ -230,7 +230,7 @@ const filters = ['All', 'Featured', 'Themes', 'AI'];
     padding: 8px 12px;
     border-radius: 16px;
   }
-  /* Each row to come slides in from the right end of the screen, and its tail fades into light. Later ones are further out. */
+  /* A row to come slides in from the right end of the screen, and its tail fades into light. */
   li {
     --out: 190px;
     z-index: 0;
@@ -262,13 +262,9 @@ const filters = ['All', 'Featured', 'Themes', 'AI'];
   .installed-row:has(a:hover)::before {
     background: var(--a-line);
   }
-  li:nth-child(3) {
-    --tail: #c78cf0;
-    margin-left: 14px;
-  }
-  li:nth-child(4) {
+  .soon {
     --tail: #7aa0ff;
-    margin-left: 46px;
+    margin-left: 14px;
   }
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
@@ -277,17 +273,11 @@ const filters = ['All', 'Featured', 'Themes', 'AI'];
         animation-timeline: view();
         animation-range: entry 0% cover 38%;
       }
-      li:nth-child(3) {
-        --from: 190px;
-      }
-      li:nth-child(4) {
-        --from: 260px;
-      }
     }
   }
   @keyframes arrive {
     from {
-      transform: translateX(var(--from, 120px));
+      transform: translateX(190px);
     }
   }
   .tile {
@@ -403,15 +393,9 @@ const filters = ['All', 'Featured', 'Themes', 'AI'];
       margin-right: -54px;
       padding-right: 60px;
     }
-    li:nth-child(-n + 2) {
+    li.installed-row:nth-child(n) {
       margin-right: 0;
       padding-right: 14px;
-    }
-    li:nth-child(3) {
-      margin-left: 0;
-    }
-    li:nth-child(4) {
-      margin-left: 14px;
     }
     .about {
       flex-basis: calc(100% - 48px);

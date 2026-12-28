@@ -13,22 +13,24 @@ You write clean, simple, maintainable code. Prefer plain HTML, CSS and a little 
 The page has these sections, in order:
 
 1. **Hero**: nav, headline, download card and the app window between two layers of a lightly pixelated landscape
-2. **Features** (`#features`): eleven cards, each with a small mock UI. Only what is in the stable release, apart from themes as extensions, labelled as coming soon
+2. **Features** (`#features`): eleven cards, each with a small mock UI. Only what is in the stable release
 3. **How it compares** (`#compare`): the pitch, three cards and a table of Wayfare, Postman and Bruno
-4. **Extensions** (`#extensions`): the app's Extensions screen, listing the command line tool, the JetBrains theme and what is coming, each with its status
+4. **Extensions** (`#extensions`): the app's Extensions screen, listing the JetBrains theme, the command line tool, the MCP server and what is coming, each with its status
 5. **Test runner** (`#test-runner`)
 6. **Command line** (`#cli`): `wayfare-cli`, with a CI example
-7. **FAQ** (`#faq`)
-8. **Download** (`#download`)
-9. **Footer**: links and the scene: a high-resolution picture of a planet at sunrise, with an animated SVG request travelling over it
+7. **MCP server** (`#mcp`): what an AI agent can do in Wayfare, and its limits
+8. **FAQ** (`#faq`)
+9. **Download** (`#download`)
+10. **Footer**: links and the scene: a high-resolution picture of a planet at sunrise, with an animated SVG request travelling over it
 
 ### Content rules
 
 - Claim only what `docs/features.md` lists. Items under "Coming soon" must be labelled as such.
-- **Theme names:** name only the default theme and the JetBrains one, in the "Make it yours" card and the "JetBrains theme" row in Extensions, as plain text, with the note under Extensions that Wayfare isn't affiliated with JetBrains: no logos. Don't name the app's Apple Music and Spotify palettes. More themes will come as extensions: label them as coming soon.
+- **Theme names:** name only the default theme and the JetBrains one, in the "Make it yours" card and the "JetBrains theme" row in Extensions, as plain text, with the note under Extensions that Wayfare isn't affiliated with JetBrains: no logos. Don't name the app's Apple Music and Spotify palettes. Other themes can be mentioned, but not named.
+- **Agent logos:** the MCP section shows the marks of the agents whose setup the app has (Claude Code, Codex, Gemini CLI, VS Code), in one colour, with a note that Wayfare isn't affiliated with their makers. Add one only when the app has its setup.
 - **No promises about the future of storage:** don't say that everything stays on the computer. Collaboration may come later. Say where files are kept today.
 - **Unsigned builds:** the builds, stable ones included, are not signed yet, so macOS and Windows show a warning. The Download or FAQ section must say so.
-- **Stable and beta:** the stable release is the main focus, and every download button goes to it. The beta is linked only in the Download section, the footer and the FAQ, and anything not in the stable release is labelled with the beta that has it. Update `beta` in `src/config/site.ts` and the beta links in `README.md` with each beta.
+- **Stable and beta:** the stable release is the main focus, and every download button goes to it. Link a beta only while it is newer than the stable release, and only in the Download section, the footer and the FAQ. Label anything not in the stable release with the beta that has it.
 - Platforms: macOS 12+ on Apple silicon (do not imply Intel support), Windows 10/11, Linux (`.deb`, `.rpm`, AppImage).
 
 ---
@@ -94,8 +96,8 @@ npx astro check        # type-check .astro and .ts files
 src/
   assets/scenes/       the hero landscape (back and front layers, drawn at half size and scaled up), the footer picture and its animated overlay
   components/
-    ui/                AppWindow, Eyebrow, Icon
-    sections/          one component per page section: Hero, Features, Compare, Extensions, TestRunner, Cli, Faq, Download
+    ui/                AppWindow, Eyebrow, Icon, WorksWith
+    sections/          one component per page section: Hero, Features, Compare, Extensions, TestRunner, Cli, Mcp, Faq, Download
     Logo.astro         the Wayfare mark
     Footer.astro
   config/site.ts       site name, tagline, description, URL, store link, repo and download links, nav and footer links

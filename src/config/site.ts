@@ -32,6 +32,7 @@ export const nav = [
   { label: 'Features', href: '#features' },
   { label: 'Test runner', href: '#test-runner' },
   { label: 'CLI', href: '#cli' },
+  { label: 'MCP', href: '#mcp' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Download', href: download },
 ];
@@ -39,7 +40,7 @@ export const nav = [
 export const footerColumns = [
   {
     title: 'Product',
-    links: [...nav.slice(0, 4), { label: 'Download', href: download }],
+    links: [...nav.slice(0, 5), { label: 'Download', href: download }],
   },
   {
     title: 'Project',
