@@ -1,4 +1,4 @@
-![Wayfare: a private, open-source desktop API client for macOS, Windows and Linux](public/og.png)
+![Wayfare: a private, open-source desktop API client for macOS, Windows and Linux](public/og.jpg)
 
 # Wayfare
 

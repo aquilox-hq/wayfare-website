@@ -28,8 +28,8 @@ export const site = {
   privacy,
   company: { name: 'Aquilox', href: 'https://aquilox.com' },
   ogImage: {
-    path: '/og.png',
-    alt: 'Wayfare: a private, open-source desktop API client for macOS, Windows and Linux',
+    path: '/og.jpg',
+    alt: 'Wayfare, an open-source alternative to Postman: its window over a landscape of mountains and hot-air balloons',
   },
 };
 
