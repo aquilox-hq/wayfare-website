@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Footer from '@/components/Footer.astro';
+import SiteNav from '@/components/SiteNav.astro';
+import { site } from '@/config/site';
+---
+
+<BaseLayout title={`Page not found · ${site.name}`} path="/404.html" noindex>
+  <header id="top"><SiteNav /></header>
+  <main id="main" class="section center">
+    <h1 class="h2">Page not found</h1>
+    <p class="sub">There is nothing at this address. It may have moved, or the link may have a mistake in it.</p>
+    <div class="row">
+      <a class="cta" href="/">Go to the home page</a>
+      <a class="cta" href="/wiki/">Open the wiki</a>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  main {
+    padding-block: 96px 120px;
+  }
+  .row {
+    justify-content: center;
+    margin-top: 36px;
+  }
+</style>

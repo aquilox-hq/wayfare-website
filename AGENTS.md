@@ -121,6 +121,7 @@ src/
   pages/
     index.astro        composes the sections
     wiki/              the wiki's home, and the page of each document
+    404.astro          the page for a wrong address
     sitemap.xml.ts     the sitemap
   styles/
     tokens.css         design tokens, light and dark
