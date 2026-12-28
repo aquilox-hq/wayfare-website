@@ -3,9 +3,9 @@ const releases = `${repo}/releases`;
 // Always the newest stable release: GitHub leaves pre-releases out of this address.
 const download = `${releases}/latest`;
 const cliGuide = `${repo}/blob/HEAD/docs/cli.md`;
-
-// GitHub has no "latest beta" address: update `beta` with each one.
-const beta = { label: '1.1 beta', href: `${releases}/tag/v1.1.0-beta.1` };
+const agentGuide = `${repo}/blob/HEAD/docs/mcp.md`;
+const agentSafety = `${repo}/blob/HEAD/docs/agent-safety.md`;
+const privacy = `${repo}/blob/HEAD/docs/privacy.md`;
 
 export const site = {
   name: 'Wayfare',
@@ -17,8 +17,10 @@ export const site = {
   repo,
   releases,
   download,
-  beta,
   cliGuide,
+  agentGuide,
+  agentSafety,
+  privacy,
   company: { name: 'Aquilox', href: 'https://aquilox.com' },
   ogImage: {
     path: '/og.png',
@@ -44,8 +46,9 @@ export const footerColumns = [
     links: [
       { label: 'Source code', href: repo },
       { label: 'Releases', href: releases },
-      { label: beta.label, href: beta.href },
       { label: 'Command line guide', href: cliGuide },
+      { label: 'AI agent guide', href: agentGuide },
+      { label: 'App privacy policy', href: privacy },
       { label: 'License', href: `${repo}/blob/HEAD/LICENSE` },
       { label: 'Report a bug', href: `${repo}/issues/new/choose` },
     ],

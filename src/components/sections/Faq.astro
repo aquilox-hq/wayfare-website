@@ -49,8 +49,10 @@ import { site } from '@/config/site';
           <li>Linux: <code>~/.config/wayfare</code></li>
         </ul>
         <p>
-          Environment values, including API keys, are stored as plain text and are not encrypted. Values marked as secret
-          are hidden on screen and left out of exports. Take care before adding this folder to git.
+          Environment values you mark as Secret are encrypted, and so are the tokens, passwords and keys typed in a saved
+          request, which are kept apart from its file. Other environment values are stored as plain text, so mark your API
+          keys as Secret. The encryption key is in the same folder, so don't share the whole folder or add it to git.
+          The <a href={site.privacy}>app's privacy policy</a> lists what is kept and what is sent.
         </p>
       </details>
       <details id="open-warning">
@@ -69,11 +71,27 @@ import { site } from '@/config/site';
         </p>
       </details>
       <details>
+        <summary>Can an AI agent use Wayfare?<Icon name="chevron-down" size={18} /></summary>
+        <p>
+          Yes, through its MCP server, which is off until you enable it in Settings → Extensions and turn it on. It works
+          with agents that reach an MCP server over HTTP, such as Claude Code, Codex, Gemini CLI and VS Code. The <a href={site.agentGuide}>agent guide</a> shows
+          how to set one up.
+        </p>
+        <p>
+          What an agent reads, responses included, can go to the company that runs it. Use test accounts, and mark
+          production environments as protected: agents can't use those. <a href={site.agentSafety}>Agent safety</a> lists
+          every limit, and what Wayfare can't prevent.
+        </p>
+      </details>
+      <details>
         <summary>Does Wayfare update itself?<Icon name="chevron-down" size={18} /></summary>
         <p>
-          Version 1.0 does not. New versions are published on the <a href={site.releases}>releases page</a>. The <a href={site.beta.href}>{site.beta.label}</a> can
-          update itself on macOS, Windows and with the AppImage. It checks GitHub at start and once a day, which can be
-          turned off in Settings.
+          Yes, from version 1.1, on macOS, Windows and with the AppImage. It shows what's new, downloads the update when
+          you ask, and restarts into it. The .deb and .rpm only say when there is a new version. Wayfare checks GitHub at
+          start and once a day, which can be turned off in Settings → About.
+        </p>
+        <p>
+          Version 1.0 can't update itself: install the new one by hand from the <a href={site.releases}>releases page</a>.
         </p>
       </details>
     </div>
