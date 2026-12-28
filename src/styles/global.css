@@ -65,6 +65,18 @@ a:hover {
   flex-wrap: wrap;
   gap: 18px;
 }
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: var(--ink-deep);
+  color: var(--cream);
+  font-weight: 600;
+  white-space: nowrap;
+}
 .badge {
   display: flex;
   flex: none;

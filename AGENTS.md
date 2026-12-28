@@ -44,7 +44,7 @@ Artwork is in `src/assets/scenes/`.
 - **Light only.** The design has no dark theme. Do not add one without a design.
 - **Fonts:** Sentient (headings and footer column titles), Switzer (body), JetBrains Mono (code), self-hosted by Astro's `fonts` config.
 - **Colours** are tokens in `src/styles/tokens.css`. Exceptions: gradients, shadows and translucent whites, and the app window mock, which keeps the app's own colours scoped to itself.
-- **Breakpoints:** 1000px (app window and nav links hide) and 700px (one column). Check at 1440, 960 and 390 px.
+- **Breakpoints:** 1000px (app window hides) and 700px (one column, nav links hide). Check at 1440, 960 and 390 px.
 - **Accessibility:** real `<a>`/`<button>`, a skip link, a visible focus ring, 4.5:1 text contrast, 44px minimum touch targets (32px rows in the footer lists on phones), and animations stopped under `prefers-reduced-motion`.
 
 ---
@@ -99,6 +99,7 @@ src/
     ui/                AppWindow, Eyebrow, Icon, WorksWith
     sections/          one component per page section: Hero, Features, Compare, Extensions, TestRunner, Cli, Mcp, Faq, Download
     Logo.astro         the Wayfare mark
+    SiteNav.astro      the top navigation, on every page
     Footer.astro
   config/site.ts       site name, tagline, description, URL, store link, repo and download links, nav and footer links
   data/compare.ts      the comparison table

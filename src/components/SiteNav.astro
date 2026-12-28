@@ -1,0 +1,96 @@
+---
+import Icon from './ui/Icon.astro';
+import Logo from './Logo.astro';
+import { nav, site } from '@/config/site';
+---
+
+<nav aria-label="Main">
+  <a class="home" href="/#top" aria-label="Wayfare home"><Logo /></a>
+  <div class="links">
+    {nav.map(({ label, href }) => <a href={href}>{label}</a>)}
+  </div>
+  <div class="actions">
+    <a class="github" href={site.repo}><Icon name="github" size={18} />GitHub</a>
+    <a class="cta" href={site.download}>Download <Icon name="download" size={16} /></a>
+  </div>
+</nav>
+
+<style>
+  nav {
+    position: relative;
+    z-index: 5;
+    display: grid;
+    /* Equal sides keep the links in the middle of the page. */
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 24px;
+    padding: 40px max(64px, calc(50% - 645px)) 0;
+    color: var(--ink-nav);
+    font-weight: 500;
+  }
+  .home {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink-deep);
+  }
+  .links {
+    display: flex;
+    gap: 40px;
+  }
+  .links a,
+  .github {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+  }
+  .actions {
+    display: flex;
+    justify-self: end;
+    align-items: center;
+    gap: 22px;
+  }
+  @media (max-width: 1100px) {
+    nav {
+      padding-inline: 40px;
+    }
+  }
+  @media (max-width: 1000px) {
+    .links {
+      gap: 28px;
+    }
+    nav {
+      padding-inline: 24px;
+    }
+  }
+  /* Without it, the links have room to stay in the middle. */
+  @media (max-width: 799px) {
+    .github {
+      display: none;
+    }
+  }
+  @media (max-width: 700px) {
+    .links {
+      display: none;
+    }
+    nav {
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      padding: 24px 20px 0;
+    }
+    .cta {
+      padding-inline: 18px;
+    }
+  }
+  @media (max-width: 360px) {
+    nav {
+      padding-inline: 14px;
+    }
+    .cta {
+      padding-inline: 14px;
+      font-size: 14px;
+    }
+  }
+</style>

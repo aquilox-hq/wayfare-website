@@ -28,19 +28,23 @@ export const site = {
   },
 };
 
+/** The header's links. The footer has the full list. */
 export const nav = [
-  { label: 'Features', href: '#features' },
-  { label: 'Test runner', href: '#test-runner' },
-  { label: 'CLI', href: '#cli' },
-  { label: 'MCP', href: '#mcp' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Download', href: download },
+  { label: 'Features', href: '/#features' },
+  { label: 'FAQ', href: '/#faq' },
 ];
 
 export const footerColumns = [
   {
     title: 'Product',
-    links: [...nav.slice(0, 5), { label: 'Download', href: download }],
+    links: [
+      { label: 'Features', href: '/#features' },
+      { label: 'Test runner', href: '/#test-runner' },
+      { label: 'CLI', href: '/#cli' },
+      { label: 'MCP', href: '/#mcp' },
+      { label: 'FAQ', href: '/#faq' },
+      { label: 'Download', href: download },
+    ],
   },
   {
     title: 'Project',

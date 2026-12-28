@@ -1,8 +1,8 @@
 ---
 import AppWindow from '../ui/AppWindow.astro';
 import Icon from '../ui/Icon.astro';
-import Logo from '../Logo.astro';
-import { nav, site } from '@/config/site';
+import SiteNav from '../SiteNav.astro';
+import { site } from '@/config/site';
 import back from '@/assets/scenes/hero-back.webp';
 import front from '@/assets/scenes/hero-front.webp';
 ---
@@ -14,16 +14,7 @@ import front from '@/assets/scenes/hero-front.webp';
     <img class="scene front" src={front.src} width={front.width} height={front.height} alt="" />
     <div class="fade" aria-hidden="true"></div>
 
-    <nav aria-label="Main">
-      <a class="home" href="#top" aria-label="Wayfare home"><Logo /></a>
-      <div class="links">
-        {nav.map(({ label, href }) => <a href={href}>{label}</a>)}
-      </div>
-      <div class="actions">
-        <a class="github" href={site.repo}><Icon name="github" size={18} />GitHub</a>
-        <a class="button" href={site.download}>Download <Icon name="download" size={16} /></a>
-      </div>
-    </nav>
+    <SiteNav />
 
     <div class="copy">
       <h1>Send and test<br />your APIs<br />in one place.</h1>
@@ -35,7 +26,7 @@ import front from '@/assets/scenes/hero-front.webp';
         <div class="url"><b>POST</b><span>https://api.example.com/posts</span></div>
         <div class="card-row">
           <div class="tabs" aria-hidden="true"><span class="on">Params</span><span>Headers</span><span>Body</span></div>
-          <a class="button" href={site.download}>Download Wayfare <Icon name="arrow-right" size={16} /></a>
+          <a class="cta" href={site.download}>Download Wayfare <Icon name="arrow-right" size={16} /></a>
         </div>
       </div>
       <p class="note">Free and open source (GPL-3.0-or-later).</p>
@@ -78,51 +69,6 @@ import front from '@/assets/scenes/hero-front.webp';
     inset: auto 0 0;
     height: 110px;
     background: linear-gradient(180deg, var(--bg-fade), var(--bg) 96%);
-  }
-  nav {
-    position: relative;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 40px max(64px, calc(50% - 645px)) 0;
-    color: var(--ink-nav);
-    font-weight: 500;
-  }
-  .home {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--ink-deep);
-  }
-  .links {
-    display: flex;
-    gap: 40px;
-  }
-  .links a,
-  .github {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-  }
-  .actions {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-  }
-  .button {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    min-height: 48px;
-    padding: 0 26px;
-    border-radius: 999px;
-    background: var(--ink-deep);
-    color: var(--cream);
-    font-weight: 600;
-    white-space: nowrap;
   }
   .copy {
     position: relative;
@@ -212,17 +158,10 @@ import front from '@/assets/scenes/hero-front.webp';
       scale: 0.64;
     }
   }
-  /* Keep the links on one line and the window clear of the text. */
+  /* Keep the window clear of the text. */
   @media (max-width: 1100px) {
-    nav,
     .copy {
       padding-inline: 40px;
-    }
-    .links {
-      gap: 22px;
-    }
-    .links a {
-      white-space: nowrap;
     }
     .lead,
     .card {
@@ -237,11 +176,9 @@ import front from '@/assets/scenes/hero-front.webp';
     .scene {
       object-position: 56% 100%;
     }
-    .window,
-    .links {
+    .window {
       display: none;
     }
-    nav,
     .copy {
       padding-inline: 24px;
     }
@@ -263,16 +200,6 @@ import front from '@/assets/scenes/hero-front.webp';
     }
   }
   @media (max-width: 700px) {
-    .github {
-      display: none;
-    }
-    nav {
-      gap: 12px;
-      padding: 24px 20px 0;
-    }
-    nav .button {
-      padding-inline: 18px;
-    }
     .copy {
       padding: 40px 20px 0;
     }
@@ -297,15 +224,6 @@ import front from '@/assets/scenes/hero-front.webp';
       height: 340px;
       object-position: 74% 100%;
       mask-image: linear-gradient(180deg, transparent, #000 22%);
-    }
-  }
-  @media (max-width: 360px) {
-    nav {
-      padding-inline: 14px;
-    }
-    nav .button {
-      padding-inline: 14px;
-      font-size: 14px;
     }
   }
 </style>
