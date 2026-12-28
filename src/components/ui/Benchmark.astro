@@ -1,0 +1,152 @@
+---
+import { benchmarks } from '@/data/compare';
+---
+
+<div class="bench">
+  <div class="charts">
+    {
+      benchmarks.map(({ title, label, unit, live, values }) => {
+        const max = Math.max(...values.map(({ value }) => value));
+        return (
+          <div class="chart">
+            <h3>{title}</h3>
+            <p>{label}</p>
+            <ul data-live={live || undefined}>
+              {values.map(({ name, value }) => (
+                <li>
+                  <span>{name}</span>
+                  <b>
+                    {value} {unit}
+                  </b>
+                  <i style={`width: ${(value / max) * 100}%; --wait: ${value}s`} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })
+    }
+  </div>
+  <p class="method">
+    Medians of 5 repeat launches on an M1 Mac with 8 GB of memory, on 29 December 2026, with the same 59-request collection
+    open. Wayfare 1.1.1, Bruno 4.4.0 and Postman 12.42.3. Memory is for all of each app's processes. Postman was signed in,
+    with three other collections in its workspace.
+  </p>
+</div>
+
+<script>
+  // Fills the opening bars in real time, once, when they scroll into view. Without this they are simply full.
+  const live = document.querySelector<HTMLElement>('.bench [data-live]');
+  if (live && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    live.classList.add('waiting');
+    new IntersectionObserver(
+      ([entry], observer) => {
+        if (!entry?.isIntersecting) return;
+        live.classList.replace('waiting', 'running');
+        observer.disconnect();
+      },
+      { threshold: 0.8 },
+    ).observe(live);
+  }
+</script>
+
+<style>
+  .bench {
+    max-width: 1040px;
+    margin: 18px auto 0;
+    padding: 40px 44px 30px;
+    border-radius: 28px;
+    background: linear-gradient(160deg, var(--navy-top), var(--navy) 60%);
+    color: var(--on-dark);
+  }
+  .charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 56px;
+  }
+  /* Shares its rows with the other chart, so the bars line up when only one title wraps. */
+  .chart {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+  h3 {
+    font-size: 30px;
+    line-height: 1.15;
+  }
+  .chart p {
+    margin-top: 8px;
+    color: var(--navy-body);
+    font-size: 14px;
+  }
+  ul {
+    display: grid;
+    gap: 18px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 7px;
+    color: var(--navy-text);
+    font-size: 14px;
+  }
+  li b {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  li i {
+    grid-column: 1 / -1;
+    height: 14px;
+    border-radius: 0 4px 4px 0;
+    background: #6b7cc0;
+    transform-origin: left;
+  }
+  li:first-child {
+    color: var(--on-dark);
+    font-weight: 600;
+  }
+  li:first-child i {
+    background: var(--green);
+  }
+  .waiting i {
+    transform: scaleX(0);
+  }
+  .running i {
+    animation: fill var(--wait) linear;
+  }
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  .method {
+    margin-top: 34px;
+    padding-top: 20px;
+    border-top: 1px solid var(--navy-line);
+    color: var(--navy-body);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  @media (max-width: 700px) {
+    .bench {
+      padding: 30px 24px 24px;
+    }
+    .charts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .chart + .chart {
+      margin-top: 40px;
+    }
+    h3 {
+      font-size: 28px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .running i {
+      animation: none;
+    }
+  }
+</style>

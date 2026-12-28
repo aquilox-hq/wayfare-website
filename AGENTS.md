@@ -14,7 +14,7 @@ The page has these sections, in order:
 
 1. **Hero**: nav, headline, download card and the app window between two layers of a lightly pixelated landscape
 2. **Features** (`#features`): eleven cards, each with a small mock UI. Only what is in the stable release
-3. **How it compares** (`#compare`): the pitch, three cards and a table of Wayfare, Postman and Bruno
+3. **How it compares** (`#compare`): the pitch, three cards, a benchmark of opening time and memory, and a table of Wayfare, Postman and Bruno
 4. **Extensions** (`#extensions`): the app's Extensions screen, listing the JetBrains theme, the command line tool, the MCP server and what is coming, each with its status
 5. **Test runner** (`#test-runner`)
 6. **Command line** (`#cli`): `wayfare-cli`, with a CI example
@@ -64,7 +64,7 @@ Artwork is in `src/assets/scenes/`.
 - TypeScript (strict), `@/*` path alias for `src/*`
 - Plain CSS: global tokens in `src/styles/`, plus scoped `<style>` in components
 - `astro:assets` for images
-- Vanilla JS in `<script>` tags only where needed (pausing the footer animation)
+- Vanilla JS in `<script>` tags only where needed (pausing the footer animation, the benchmark bars)
 
 No UI framework (React, Vue…), no Tailwind and no CSS-in-JS. Do not add libraries without asking (see "Decision Making").
 
@@ -105,7 +105,7 @@ npx astro check        # type-check .astro and .ts files
 src/
   assets/scenes/       the hero landscape (back and front layers, drawn at half size and scaled up), the footer picture and its animated overlay
   components/
-    ui/                AppWindow, Eyebrow, Icon, WorksWith
+    ui/                AppWindow, Benchmark, Eyebrow, Icon, WorksWith
     sections/          one component per page section: Hero, Features, Compare, Extensions, TestRunner, Cli, Mcp, Faq, Download
     Logo.astro         the Wayfare mark
     SiteNav.astro      the top navigation, on every page
@@ -113,7 +113,7 @@ src/
   config/site.ts       site name, tagline, description, URL, store link, repo and download links, nav and footer links
   content/wiki/        the wiki pages kept in this repo
   content.config.ts    the wiki's two collections; fetches the app repo's documents
-  data/compare.ts      the comparison table
+  data/compare.ts      the comparison table and the benchmark numbers
   data/docs.ts         the wiki's sections, and which documents of the app repo are in it
   data/wiki.ts         all wiki pages in order, from both places
   layouts/BaseLayout.astro   <head>, SEO and Open Graph tags, fonts, skip link

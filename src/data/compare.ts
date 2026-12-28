@@ -104,3 +104,29 @@ export const comparison: { label: string; edge?: boolean; cells: [Cell, Cell, Ce
     cells: [{ text: 'Planned', mark: 'soon' }, { text: 'Yes', mark: 'yes' }, { text: 'Yes', mark: 'yes' }],
   },
 ];
+
+/** Medians of 5 on an M1 Mac, 2026-12-29. The method is in docs/features.md, "Measured". `live` fills the bars in real time, so its values are in seconds. */
+export const benchmarks = [
+  {
+    title: 'Opens 4x faster than Postman',
+    label: 'From launch until its content shows',
+    unit: 's',
+    live: true,
+    values: [
+      { name: 'Wayfare', value: 0.8 },
+      { name: 'Bruno', value: 2.5 },
+      { name: 'Postman', value: 3.3 },
+    ],
+  },
+  {
+    title: "A fifth of Postman's memory",
+    label: 'In use 20 seconds after launch',
+    unit: 'MB',
+    live: false,
+    values: [
+      { name: 'Wayfare', value: 150 },
+      { name: 'Bruno', value: 465 },
+      { name: 'Postman', value: 770 },
+    ],
+  },
+];
