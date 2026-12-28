@@ -4,10 +4,10 @@ import Icon from '../ui/Icon.astro';
 import Logo from '../Logo.astro';
 import { comparison, tools } from '@/data/compare';
 
-// Mac downloads in MB on 2026-12-26: Wayfare 1.0.0 is 9.6, Postman 212 and Bruno 4.4.0 175. Measure them again with each
+// Mac downloads in MB: Wayfare 1.1.1 is 10.8 (2026-12-29), Postman 212 and Bruno 4.4.0 175 (2026-12-26). Measure them again with each
 // release. The bars are drawn to scale.
 const sizes = [
-  { name: 'Wayfare', mb: 10 },
+  { name: 'Wayfare', mb: 11 },
   { name: 'Bruno', mb: 175 },
   { name: 'Postman', mb: 210 },
 ];
@@ -17,7 +17,7 @@ const sizes = [
   <div class="wrap">
     <div class="center">
       <Eyebrow>How it compares</Eyebrow>
-      <h2 class="h2">Faster and <mark>20x smaller</mark><br />than Postman</h2>
+      <h2 class="h2">Faster and <mark>19x smaller</mark><br />than Postman</h2>
       <p class="sub">
         Extensible and open source, with your requests as files and no account to create. Here's how Wayfare
         compares with Postman and Bruno.
@@ -36,7 +36,7 @@ const sizes = [
             ))
           }
         </div>
-        <h3>10 MB, not 210</h3>
+        <h3>11 MB, not 210</h3>
         <p>Wayfare's Mac download next to Postman's. Bruno's is about 175 MB.</p>
       </li>
       <li>

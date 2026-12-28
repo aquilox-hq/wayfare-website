@@ -64,10 +64,10 @@ export const comparison: { label: string; edge?: boolean; cells: [Cell, Cell, Ce
     ],
   },
   {
-    // Sizes are the .zip for Apple silicon: Wayfare 1.0.0, Postman (latest on 2026-12-26) and Bruno 4.4.0.
+    // Sizes are the .zip for Apple silicon: Wayfare 1.1.1, Postman (latest on 2026-12-26) and Bruno 4.4.0.
     label: 'Built with, and Mac download',
     edge: true,
-    cells: [{ text: 'Go, about 10 MB' }, { text: 'Electron, about 210 MB' }, { text: 'Electron, about 175 MB' }],
+    cells: [{ text: 'Go, about 11 MB' }, { text: 'Electron, about 210 MB' }, { text: 'Electron, about 175 MB' }],
   },
   {
     label: 'Command line tool',
