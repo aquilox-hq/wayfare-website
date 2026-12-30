@@ -11,6 +11,7 @@ import overlay from '@/assets/scenes/footer-overlay.svg?raw';
     class="scene"
     src={scene}
     alt=""
+    loading="lazy"
     widths={[960, 1600, 2560, 3840, 5120]}
     sizes="max(110vw, min(183vw, 1756px))"
     quality={82}
@@ -54,6 +55,36 @@ import overlay from '@/assets/scenes/footer-overlay.svg?raw';
 
   reduced.addEventListener('change', applyMotion);
   applyMotion();
+
+  // The picture loads lazily. Hide it until it is ready and in view, then fade it in. Without JS it is never hidden.
+  const footer = document.querySelector('footer');
+  const scene = footer?.querySelector<HTMLImageElement>('.scene');
+
+  if (footer && scene && !reduced.matches) {
+    footer.classList.add('waiting');
+
+    const loaded = new Promise<void>((resolve) => {
+      if (scene.complete) return resolve();
+      scene.addEventListener('load', () => resolve(), { once: true });
+      scene.addEventListener('error', () => resolve(), { once: true });
+    });
+    const seen = new Promise<void>((resolve) => {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          observer.disconnect();
+          resolve();
+        },
+        { threshold: 0.15 },
+      );
+      observer.observe(scene);
+    });
+
+    Promise.all([loaded, seen])
+      .then(() => scene.decode())
+      .catch(() => {}) // a picture that fails must not keep the overlay hidden
+      .then(() => footer.classList.remove('waiting'));
+  }
 </script>
 
 <style>
@@ -86,6 +117,21 @@ import overlay from '@/assets/scenes/footer-overlay.svg?raw';
     bottom: 0;
     left: 50%;
     translate: -50%;
+    /* Both grow from the same point, so the overlay stays on the picture. */
+    transform-origin: 50% 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .scene,
+    .overlay {
+      transition:
+        opacity 1.2s ease-out,
+        transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    footer:global(.waiting) :is(.scene, .overlay) {
+      opacity: 0;
+      transform: scale(1.04);
+      transition: none;
+    }
   }
   .scene {
     width: calc(var(--art) * 2560 / 1400);
