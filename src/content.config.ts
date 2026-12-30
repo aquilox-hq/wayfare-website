@@ -15,6 +15,30 @@ function fixLinks(html: string, file: string) {
   });
 }
 
+async function fetchFile(url: string) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(15_000) });
+  if (!response.ok) throw new Error(`status ${response.status} for ${url}`);
+  return response;
+}
+
+/** Puts the pictures of the app repo into the page itself, as their paths lead nowhere on this site. They are small icons. */
+async function embedImages(html: string, file: string) {
+  const image = /(<img\s[^>]*?src=")([^"]+)"/g;
+  const sources = new Set([...html.matchAll(image)].map(([, , src]) => src).filter((src) => !/^(https?:|data:)/.test(src)));
+  const embedded = new Map(
+    await Promise.all(
+      [...sources].map(async (src) => {
+        const response = await fetchFile(new URL(src, raw + file).href);
+        const type = response.headers.get('content-type');
+        if (!type?.startsWith('image/')) throw new Error(`${src} is not a picture, but ${type}`);
+        const bytes = Array.from(new Uint8Array(await response.arrayBuffer()), (byte) => String.fromCharCode(byte));
+        return [src, `data:${type};base64,${btoa(bytes.join(''))}`] as const;
+      }),
+    ),
+  );
+  return html.replace(image, (_, start: string, src: string) => `${start}${embedded.get(src) ?? src}"`);
+}
+
 /** Keeps a plain text file as it is, with one element for each paragraph. */
 function textToHtml(text: string) {
   const escaped = text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -33,13 +57,11 @@ const appRepo: Loader = {
       docs.map(async ({ id, ...doc }) => {
         const { file } = doc;
         try {
-          const response = await fetch(raw + file, { signal: AbortSignal.timeout(15_000) });
-          if (!response.ok) throw new Error(`status ${response.status}`);
-          const text = await response.text();
+          const text = await (await fetchFile(raw + file)).text();
           const data = await parseData({ id, data: doc });
           if (!file.endsWith('.md')) return { id, data, rendered: { html: textToHtml(text) } };
           const rendered = await renderMarkdown(text);
-          return { id, data, rendered: { ...rendered, html: fixLinks(rendered.html, file) } };
+          return { id, data, rendered: { ...rendered, html: await embedImages(fixLinks(rendered.html, file), file) } };
         } catch (error) {
           // A build must not publish an old or missing page. The dev server can work offline with the last copy.
           if (import.meta.env.PROD) throw new Error(`Could not load ${raw}${file}`, { cause: error });
