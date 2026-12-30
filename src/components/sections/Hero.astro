@@ -5,9 +5,14 @@ import SiteNav from '../SiteNav.astro';
 import { site } from '@/config/site';
 import back from '@/assets/scenes/hero-back.webp';
 import front from '@/assets/scenes/hero-front.webp';
+
+const hitCounter =
+  'https://hitscounter.dev/api/hit?url=https%3A%2F%2Fwayfare.aquilox.com%2F&label=wayfare&icon=person-walking&color=%23198754&message=&style=flat&tz=UTC';
 ---
 
 <header id="top">
+  {/* Counts visits. Hidden, but still fetched, so don't make it lazy. Left out of the dev server, so our own visits don't count. */}
+  {import.meta.env.PROD && <img src={hitCounter} alt="" hidden />}
   <div class="hero">
     <img class="scene" src={back.src} width={back.width} height={back.height} alt="" />
     <div class="window"><AppWindow /></div>
