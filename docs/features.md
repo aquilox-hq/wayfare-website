@@ -145,6 +145,7 @@ Medians of 5 launches each, in rotated order, on 2026-12-29. The range is in bra
 - Dark and light, or follow the system, in Wayfare's own colours.
 - More themes to install from Settings → Extensions, one of them inspired by JetBrains IDEs. Name only Wayfare's and that one on the site. (The app calls it PyCharm, and also lists Apple Music and Spotify ones.)
 - Install a theme from a file, or make one: `docs/themes.md` in the app repo.
+- The website has a theme creator (`/theme-creator/`): pick the 13 colours a theme needs, and optional ones such as those of the methods, see them in a preview of the app, and download the theme file to install.
 - Animations can be turned off.
 
 ## Extensions

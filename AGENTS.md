@@ -23,6 +23,10 @@ The page has these sections, in order:
 9. **Download** (`#download`)
 10. **Footer**: links and the scene: a high-resolution picture of a planet at sunrise, with an animated SVG request travelling over it
 
+### Theme creator
+
+`/theme-creator/` is a tool, without the site's navigation and footer: a toolbar, the app, a drawer of controls under it and a colour chooser at the side. Both can be collapsed. The app takes the height that is left, so the page doesn't scroll, except on phones. It has a swatch for each of the 13 colours that a theme of the app must set, more for the optional ones (written to the file only when changed) and fields for the theme's details, a simplified preview of the app with sample data, and a download of the theme file. The format and its rules are the app repo's `docs/themes.md`; the colours are in `src/data/theme.ts`.
+
 ### Wiki
 
 `/wiki/` is the documentation. Its sidebar mixes two kinds of pages:
@@ -105,8 +109,8 @@ npx astro check        # type-check .astro and .ts files
 src/
   assets/scenes/       the hero landscape (back and front layers, drawn at half size and scaled up), the footer picture and its animated overlay
   components/
-    ui/                AppWindow, Benchmark, Eyebrow, Icon, WorksWith
-    sections/          one component per page section: Hero, Features, Compare, Extensions, TestRunner, Cli, Mcp, Faq, Download
+    ui/                AppWindow, Benchmark, Eyebrow, Icon, ThemePreview, WorksWith
+    sections/          one component per page section: Hero, Features, Compare, Extensions, TestRunner, Cli, Mcp, Faq, Download; and ThemeCreator, for its own page
     Logo.astro         the Wayfare mark
     SiteNav.astro      the top navigation, on every page
     Footer.astro
@@ -115,11 +119,13 @@ src/
   content.config.ts    the wiki's two collections; fetches the app repo's documents
   data/compare.ts      the comparison table and the benchmark numbers
   data/docs.ts         the wiki's sections, and which documents of the app repo are in it
+  data/theme.ts        the colours of a theme of the app, and how those left out are made, for the theme creator
   data/wiki.ts         all wiki pages in order, from both places
   layouts/BaseLayout.astro   <head>, SEO and Open Graph tags, fonts, skip link
   layouts/WikiLayout.astro   the wiki's sidebar
   pages/
     index.astro        composes the sections
+    theme-creator.astro  the theme creator
     wiki/              the wiki's home, and the page of each document
     404.astro          the page for a wrong address
     sitemap.xml.ts     the sitemap

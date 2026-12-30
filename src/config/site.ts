@@ -10,6 +10,7 @@ const agentGuide = '/wiki/mcp/';
 const agentSafety = '/wiki/agent-safety/';
 const privacy = '/wiki/privacy/';
 const license = '/wiki/license/';
+const themeCreator = '/theme-creator/';
 
 export const site = {
   name: 'Wayfare',
@@ -26,6 +27,7 @@ export const site = {
   agentGuide,
   agentSafety,
   privacy,
+  themeCreator,
   company: { name: 'Aquilox', href: 'https://aquilox.com' },
   ogImage: {
     path: '/og.jpg',

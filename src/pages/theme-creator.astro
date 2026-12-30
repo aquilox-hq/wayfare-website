@@ -1,0 +1,13 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ThemeCreator from '@/components/sections/ThemeCreator.astro';
+import { site } from '@/config/site';
+---
+
+<BaseLayout
+  title={`Theme creator · ${site.name}`}
+  description="Make a theme for the Wayfare API client: pick its colours, see them in the app, and download a file to install."
+  path={site.themeCreator}
+>
+  <main id="main"><ThemeCreator /></main>
+</BaseLayout>

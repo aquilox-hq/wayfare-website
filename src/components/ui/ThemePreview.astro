@@ -1,0 +1,511 @@
+---
+import Icon from './Icon.astro';
+import Logo from '../Logo.astro';
+
+// Enough of both to scroll through.
+const folders = [
+  {
+    title: 'Books',
+    requests: [
+      { method: 'POST', name: 'Add a book' },
+      { method: 'GET', name: 'Get a book' },
+      { method: 'GET', name: 'List books', active: true },
+      { method: 'PUT', name: 'Update a book' },
+      { method: 'PATCH', name: 'Change a price' },
+      { method: 'DELETE', name: 'Delete a book' },
+    ],
+  },
+  {
+    title: 'Orders',
+    requests: [
+      { method: 'GET', name: 'List orders' },
+      { method: 'POST', name: 'Place an order' },
+      { method: 'PATCH', name: 'Change address' },
+      { method: 'DELETE', name: 'Cancel an order' },
+    ],
+  },
+  {
+    title: 'Authors',
+    requests: [
+      { method: 'GET', name: 'List authors' },
+      { method: 'GET', name: 'Get an author' },
+      { method: 'POST', name: 'Add an author' },
+      { method: 'PUT', name: 'Update an author' },
+    ],
+  },
+  {
+    title: 'Customers',
+    requests: [
+      { method: 'GET', name: 'List customers' },
+      { method: 'POST', name: 'Add a customer' },
+      { method: 'DELETE', name: 'Remove one' },
+    ],
+  },
+];
+const params = [
+  { key: 'genre', value: 'travel' },
+  { key: 'sort', value: 'title' },
+];
+const books = [
+  { title: 'Night Trains', price: 9.99 },
+  { title: 'The Long Road North', price: 12.5 },
+  { title: 'A Walk Along the Coast', price: 11 },
+  { title: 'Slow Boats', price: 8.75 },
+  { title: 'Maps of Small Islands', price: 21 },
+  { title: 'The Last Ferry', price: 10.25 },
+  { title: 'Over the Pass', price: 14 },
+  { title: 'Letters from the Harbour', price: 7.5 },
+];
+// Start and width are percentages of the whole request.
+const timings = [
+  { label: 'DNS', name: 'dns', start: 0, width: 8 },
+  { label: 'TCP', name: 'tcp', start: 8, width: 18 },
+  { label: 'TLS', name: 'tls', start: 26, width: 24 },
+  { label: 'Waiting', name: 'waiting', start: 50, width: 40 },
+  { label: 'Download', name: 'download', start: 90, width: 10 },
+];
+// The colours are the custom properties --t-<name>, set around this by the theme creator.
+---
+
+<div class="app" role="group" aria-label="A preview of Wayfare in your colours, with sample data">
+  <div class="bar">
+    <Logo height={12} />
+    <span class="search"><Icon name="search" size={13} />Search or run a command</span>
+    <Icon name="settings" size={16} />
+  </div>
+  <div class="body">
+    <div class="side" tabindex="0" role="group" aria-label="Sample requests">
+      <b>Bookshop</b>
+      {
+        folders.map(({ title, requests }) => (
+          <details open>
+            <summary class="folder"><Icon name="chevron-down" size={12} />{title}</summary>
+            {requests.map(({ method, name, active }) => (
+              <div class:list={['req', { active }]}>
+                <span class:list={['method', method.toLowerCase()]}>{method}</span>
+                {name}
+              </div>
+            ))}
+          </details>
+        ))
+      }
+    </div>
+    <div class="main">
+      <div class="tabs"><span class="current"><span class="method get">GET</span>List books</span></div>
+      <div class="urlrow">
+        <div class="url"><span class="method get">GET</span><span class="address"><span class="variable">{'{{baseUrl}}'}</span>/stores/42/books{params.map(({ key, value }, i) => <>{i ? '&' : '?'}<span class="name">{key}</span>=<span class="value">{value}</span></>)}</span></div>
+        <span class="send"><Icon name="send" size={14} />Send</span>
+      </div>
+      <div class="panes">
+        <div class="request">
+          <div class="options"><span class="chosen">Params</span><span>Headers</span><span>Body</span></div>
+          <div class="table">
+            {
+              params.map(({ key, value }) => (
+                <div><i class="box"><Icon name="check" size={11} /></i><span>{key}</span><span>{value}</span></div>
+              ))
+            }
+            <div class="faint"><i class="box empty"></i><span>Key</span><span>Value</span></div>
+          </div>
+          <div class="menu"><span class="chosen">Duplicate</span><span>Copy as cURL</span><span class="bad">Delete</span></div>
+        </div>
+        <div class="response">
+          <div class="options"><span class="ok">● 200 OK</span><span>63 ms</span><span>536 B</span></div>
+          <div class="timings">
+            {
+              timings.map(({ label, name, start, width }) => (
+                <div>{label}<span class="track"><i style={`left:${start}%;width:${width}%;background:var(--t-timing-${name})`} /></span></div>
+              ))
+            }
+          </div>
+          <div class="json" tabindex="0" role="group" aria-label="Sample response">
+            <div>[</div>
+            {
+              books.map(({ title, price }, i) => (
+                <>
+                  <div>{'  {'}</div>
+                  <div>{'    '}<span class="key">"id"</span>: <span class="number">{i + 1}</span>,</div>
+                  <div>{'    '}<span class="key">"title"</span>: <span class="ok">"{title}"</span>,</div>
+                  <div>{'    '}<span class="key">"price"</span>: <span class="number">{price}</span></div>
+                  <div>{i < books.length - 1 ? '  },' : '  }'}</div>
+                </>
+              ))
+            }
+            <div>]</div>
+          </div>
+          <div class="tests">
+            <div><span class="ok">Passed</span>status is 200</div>
+            <div><span class="bad">Failed</span>has 3 books</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .app {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--t-border);
+    border-radius: 18px;
+    background: var(--t-ground);
+    box-shadow: 0 24px 60px rgba(12, 22, 54, 0.25);
+    color: var(--t-text);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    flex: none;
+    justify-content: space-between;
+    gap: 16px;
+    height: 44px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--t-border);
+    background: var(--t-surface);
+  }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 260px;
+    padding: 4px 10px;
+    border: 1px solid var(--t-border);
+    border-radius: 7px;
+    background: var(--t-field-soft);
+    color: var(--t-text-muted);
+    font-size: 12px;
+  }
+  .body {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+  .side,
+  .json {
+    overflow: auto;
+  }
+  /* When the app is too low for its fixed parts. */
+  .panes > .request,
+  .panes > .response {
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .side:focus-visible,
+  .json:focus-visible {
+    outline-color: var(--t-accent);
+    outline-offset: -3px;
+  }
+  /* Always in sight, so that it shows there is more. */
+  .side::-webkit-scrollbar,
+  .json::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .side::-webkit-scrollbar-thumb,
+  .json::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background: var(--t-border-strong);
+  }
+  .side::-webkit-scrollbar-corner,
+  .json::-webkit-scrollbar-corner {
+    background: none;
+  }
+  .side {
+    flex: none;
+    width: 196px;
+    padding: 14px 8px;
+    border-right: 1px solid var(--t-border);
+    background: var(--t-surface);
+  }
+  .side b {
+    padding: 0 8px;
+  }
+  .folder,
+  .req {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 6px;
+  }
+  .folder {
+    margin-top: 8px;
+    color: var(--t-text-muted);
+    cursor: pointer;
+    list-style: none;
+  }
+  .folder::-webkit-details-marker {
+    display: none;
+  }
+  .folder:focus-visible {
+    outline-color: var(--t-accent);
+    outline-offset: -3px;
+  }
+  details:not([open]) .folder :global(svg) {
+    rotate: -90deg;
+  }
+  .req .method {
+    width: 48px;
+  }
+  .active,
+  .chosen {
+    background: var(--t-selected);
+  }
+  .method,
+  .url,
+  .table,
+  .json {
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .get {
+    color: var(--t-method-get);
+  }
+  .post {
+    color: var(--t-method-post);
+  }
+  .put {
+    color: var(--t-method-put);
+  }
+  .patch {
+    color: var(--t-method-patch);
+  }
+  .delete {
+    color: var(--t-method-delete);
+  }
+  .main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .tabs {
+    height: 36px;
+    border-bottom: 1px solid var(--t-border);
+    background: var(--t-surface);
+  }
+  .current {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 14px;
+    border-top: 2px solid var(--t-method-get);
+    border-right: 1px solid var(--t-border);
+    background: var(--t-pane);
+  }
+  .urlrow {
+    display: flex;
+    gap: 8px;
+    padding: 14px;
+    border-bottom: 1px solid var(--t-border);
+    background: var(--t-pane);
+  }
+  .url {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    height: 36px;
+    padding: 0 12px;
+    overflow: hidden;
+    border: 1px solid var(--t-border-strong);
+    border-radius: 7px;
+    background: var(--t-field);
+  }
+  .address {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .name {
+    color: color-mix(in srgb, var(--t-text) 50%, var(--t-text-muted));
+  }
+  .value {
+    color: var(--t-brand);
+  }
+  .variable {
+    padding: 2px 3px;
+    border-radius: 4px;
+    background: var(--t-accent-wash);
+    color: var(--t-accent);
+  }
+  .send {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 16px;
+    border-radius: 7px;
+    background: var(--t-accent);
+    color: var(--t-accent-ink);
+    font-weight: 600;
+  }
+  .panes {
+    display: grid;
+    flex: 1;
+    grid-template: minmax(0, 1fr) / 1fr 1fr;
+    min-height: 0;
+  }
+  .panes > div {
+    min-width: 0;
+    padding: 10px 12px;
+    overflow: hidden;
+  }
+  .request {
+    background: var(--t-pane);
+  }
+  .response {
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--t-border);
+    background: var(--t-well);
+  }
+  .options {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    margin-bottom: 12px;
+    color: var(--t-text-muted);
+  }
+  .options span {
+    padding: 3px 7px;
+    border-radius: 6px;
+  }
+  .options .chosen {
+    color: var(--t-text);
+  }
+  .ok,
+  .options .ok {
+    color: var(--t-success);
+  }
+  .bad {
+    color: var(--t-danger);
+  }
+  .key {
+    color: var(--t-info);
+  }
+  .number {
+    color: var(--t-warning);
+  }
+  .table {
+    border: 1px solid var(--t-border);
+    border-radius: 7px;
+  }
+  .table div {
+    display: grid;
+    grid-template-columns: 16px 1fr 1fr;
+    align-items: center;
+    gap: 12px;
+    height: 32px;
+    padding: 0 10px;
+  }
+  .table div + div {
+    border-top: 1px solid var(--t-border);
+  }
+  .box {
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: var(--t-accent);
+    color: var(--t-accent-ink);
+  }
+  .empty {
+    border: 1px solid var(--t-border-strong);
+    background: none;
+  }
+  .faint {
+    color: var(--t-text-faint);
+  }
+  .timings {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--t-border);
+    color: var(--t-text-muted);
+    font-size: 12px;
+  }
+  .timings div {
+    display: grid;
+    grid-template-columns: 62px 1fr;
+    align-items: center;
+    line-height: 20px;
+  }
+  .track {
+    position: relative;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--t-selected);
+  }
+  .track i {
+    position: absolute;
+    height: 100%;
+    border-radius: 3px;
+  }
+  .menu {
+    display: flex;
+    flex-direction: column;
+    width: 160px;
+    margin: 28px 0 0 24px;
+    padding: 5px;
+    border: 1px solid var(--t-border);
+    border-radius: 9px;
+    background: var(--t-raised);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  }
+  .menu span {
+    padding: 5px 10px;
+    border-radius: 6px;
+  }
+  .json {
+    flex: 1;
+    min-height: 80px;
+    line-height: 1.7;
+    white-space: pre;
+  }
+  .tests {
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 1px solid var(--t-border);
+    line-height: 1.9;
+  }
+  .tests span {
+    display: inline-block;
+    width: 58px;
+    font-weight: 600;
+  }
+  /* On a phone, the request and its response, one above the other. */
+  @media (max-width: 700px) {
+    .side {
+      display: none;
+    }
+    .bar {
+      gap: 8px;
+      padding: 0 10px;
+    }
+    .search {
+      flex: 0 1 auto;
+      width: auto;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .panes {
+      grid-template: none / minmax(0, 1fr);
+    }
+    .json {
+      flex: none;
+      height: 220px;
+    }
+    .response {
+      border-top: 1px solid var(--t-border);
+      border-left: 0;
+    }
+  }
+</style>
