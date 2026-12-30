@@ -6,6 +6,8 @@ A fast, private, open-source desktop API client for macOS, Windows and Linux. Yo
 
 **[Website](https://wayfare.aquilox.com)** · **[Download](https://github.com/aquilox-hq/wayfare/releases/latest)** · **[App source](https://github.com/aquilox-hq/wayfare)**
 
+![Website visits](https://hitscounter.dev/api/hit?url=https%3A%2F%2Fwayfare.aquilox.com%2F&label=wayfare&icon=person-walking&color=%23198754&message=&style=flat&tz=UTC)
+
 > This repository holds the Wayfare website. The app lives in [aquilox-hq/wayfare](https://github.com/aquilox-hq/wayfare).
 
 ## Why Wayfare
