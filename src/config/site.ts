@@ -48,6 +48,7 @@ export const footerColumns = [
     links: [
       { label: 'Features', href: '/#features' },
       { label: 'Test runner', href: '/#test-runner' },
+      { label: 'Theme creator', href: themeCreator },
       { label: 'FAQ', href: '/#faq' },
       { label: 'Download', href: download },
     ],
